@@ -1002,6 +1002,49 @@ function drawCabin(u, v, o) {
   }
   if (o.label && z > .45 && k >= 1) tag(B[0] - 40 * z, B[1] - H - RH - 120 * z, "🏡 BENNY'S CABIN", '#8a5c34', 1);
 }
+
+/* ===== Christmas lights on every house (poll winner 30.11.2026) ===== */
+const XMAS_COLS = ['#ff4d4d', '#ffd23f', '#46e08a', '#4da3ff', '#ff8fd0'];
+function xmasOn() { return !!TOWN.milestones.xmasLights && !/nolights/.test(location.hash); }
+function drawXmasLights(h, sx, sy, zz) {   // garland along the eaves of house h (screen anchor sx,sy, scale zz = map zoom)
+  const st = STY[styleOf(h.v)], f = st.f, hw = TW / 2 * zz, hh = TH / 2 * zz, H = st.wall * zz, dy = 3 * zz;
+  const P = [[sx - f * hw, sy - H + dy], [sx, sy + f * hh - H + dy], [sx + f * hw, sy - H + dy]], n = 7, night = nightAmount(), tw = S.T * 2.2;
+  ctx.save(); ctx.lineWidth = Math.max(.6, 1.1 * zz); ctx.strokeStyle = 'rgba(30,30,30,.75)';
+  for (let s = 0; s < 2; s++) { const [a, b] = [P[s], P[s + 1]], mx = (a[0] + b[0]) / 2, my = (a[1] + b[1]) / 2 + 5 * zz;
+    ctx.beginPath(); ctx.moveTo(a[0], a[1]); ctx.quadraticCurveTo(mx, my, b[0], b[1]); ctx.stroke();
+    for (let q = 0; q <= n; q++) { if (s === 1 && q === 0) continue; const t = q / n, x = (1 - t) * (1 - t) * a[0] + 2 * (1 - t) * t * mx + t * t * b[0], y = (1 - t) * (1 - t) * a[1] + 2 * (1 - t) * t * my + t * t * b[1] + 1.6 * zz;
+      const ci = (q + s * 3 + h.idx) % XMAS_COLS.length, on = .55 + .45 * Math.sin(tw + q * 1.7 + h.idx), r = Math.max(1.1, 1.35 * zz);
+      if (night > .2 && zz > .3) { ctx.globalAlpha = .3 * night * on; circle(ctx, x, y, r * 2.3, XMAS_COLS[ci]); }
+      ctx.globalAlpha = .6 + .4 * on; circle(ctx, x, y, r, XMAS_COLS[ci], 'rgba(20,20,20,.5)', Math.max(.4, .35 * zz)); } }
+  ctx.restore();
+}
+/* ===== Advent calendar: a gift for the town every day until Christmas ===== */
+const ADVENT = [['⛄', 'Snowman'], ['🍪', 'Cookies'], ['🛷', 'Sled hill'], ['🎶', 'Christmas music'], ['🧦', 'Stockings'], ['🎅', 'St. Nicholas'], ['❄️', 'Ice sculpture'], ['☕', 'Hot drinks stand'],
+  ['🦌', 'Reindeer statue'], ['🧣', "Benny's scarf"], ['🕊️', 'Pigeon hat'], ['🌟', 'Star on the roof'], ['🛝', 'Ice slide'], ['📮', 'North Pole mailbox'], ['🎁', 'Gift pile'], ['🔔', 'Gate bells'],
+  ['🍫', 'Hot chocolate'], ['🌲', 'Street trees'], ['🐱', "Mittens' xmas bed"], ['🎆', 'Fireworks test'], ['🚂', 'Toy train'], ['🧑‍🎄', 'Elf workshop'], ['✨', 'Glitter roofs'], ['🎄', 'Christmas Eve party']];
+function adventDay() {   // how many doors are open today (Vienna date); #advday=N to preview
+  const m = location.hash.match(/advday=(\d+)/); if (m) return Math.min(24, +m[1]);
+  const p = new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Vienna', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date()).split('-').map(Number);
+  if (p[0] < 2026 || (p[0] === 2026 && p[1] < 12)) return 0; if (p[0] > 2026) return 24; return Math.min(24, p[2]);
+}
+function openAdvent() {
+  const n = adventDay(), g = $('advGrid'); g.innerHTML = '';
+  ADVENT.forEach(([e, name], i) => { const d = document.createElement('div'), k = i + 1;
+    d.className = 'advD' + (k > n ? ' lock' : '') + (k === n ? ' today' : '');
+    d.innerHTML = k > n ? k + '<small>Dec ' + k + '</small>' : '<b>' + e + '</b><small>' + k + ' · ' + name + '</small>'; g.appendChild(d); });
+  $('advSub').textContent = n ? (n >= 24 ? 'Merry Christmas! 🎄 All 24 gifts are in the town' : 'Door ' + n + ' is open! A new gift every day 🎁') : 'Door 1 opens on December 1st 🎅';
+  $('adv').classList.add('on');
+}
+function drawMapSnowman(u, v) {   // advent door 1
+  const z = cam.z; if (z < .3) return; const [x, y] = uvS(u, v), s = z * .55;
+  ctx.save(); ctx.translate(x, y); ctx.scale(s, s); ellipse(ctx, 0, 2, 30, 9, 'rgba(0,0,0,.18)');
+  circle(ctx, 0, -22, 26, '#ffffff', '#9aa6c0', 2.5); circle(ctx, 0, -62, 19, '#ffffff', '#9aa6c0', 2.5); circle(ctx, 0, -92, 14, '#ffffff', '#9aa6c0', 2.5);
+  rrect(ctx, -12, -116, 24, 14, 3); ctx.fillStyle = '#1b1728'; ctx.fill(); rrect(ctx, -17, -104, 34, 5, 2); ctx.fill();
+  poly(ctx, [[0, -92], [16, -89], [0, -86]], '#ff8a3d'); circle(ctx, -5, -96, 2, '#1b1728'); circle(ctx, 5, -96, 2, '#1b1728');
+  ctx.fillStyle = '#d63031'; rrect(ctx, -16, -80, 32, 7, 3); ctx.fill(); rrect(ctx, 6, -80, 7, 20, 3); ctx.fill();
+  for (const yy of [-70, -58, -46]) circle(ctx, 0, yy, 2.2, '#1b1728');
+  ctx.restore();
+}
 function drawMapKitten(u, v) {
   const z = cam.z, [x, y] = uvS(u, v), s = z * .45, ph = (S.T || 0);
   ctx.save(); ctx.translate(x, y); ctx.scale(s, s); ctx.lineJoin = 'round';

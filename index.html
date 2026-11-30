@@ -124,6 +124,21 @@ body.globe #bennyBtn,body.globe #walkBtn,body.globe #card,body.globe #hint,body.
 body.walking .top,body.walking .bottom,body.walking #bennyBtn,body.walking #walkBtn,body.walking #card,body.walking #hint,body.walking #sugg,body.walking #rw{display:none!important}
 body.walking #joy,body.walking #walkExit,body.walking #walkHint,body.walking #walkEnv{display:block}
 #walkEnv{position:fixed;right:12px;top:14px;z-index:4;display:none;font:700 13px Poppins,system-ui,sans-serif;color:#fff;background:rgba(10,12,26,.82);border-radius:12px;padding:9px 12px;white-space:nowrap;pointer-events:none}
+#advBtn{pointer-events:auto;font:800 12.5px Poppins,system-ui,sans-serif;color:#fff;background:linear-gradient(#ff6b6b,#d63031);border:0;border-radius:12px;padding:6px 11px;cursor:pointer;box-shadow:0 2px 0 rgba(0,0,0,.28);white-space:nowrap}
+.erow .lb{display:flex;gap:6px;min-width:0}
+#adv{position:fixed;inset:0;z-index:7;display:none;align-items:center;justify-content:center;background:rgba(4,6,18,.6)}
+#adv.on{display:flex}
+#advBox{width:min(94vw,430px);max-height:86vh;overflow:auto;background:linear-gradient(#1b3a2c,#0e2219);border:3px solid #ffd23f;border-radius:22px;padding:14px 14px 18px;color:#fff;font-family:Poppins,system-ui,sans-serif;position:relative}
+#advBox h3{margin:0;padding:0 26px;font-size:19px;text-align:center}
+#advSub{text-align:center;font-size:12.5px;color:#cfe8d8;margin:2px 0 12px}
+#advClose{position:absolute;right:10px;top:8px;background:none;border:0;color:#fff;font-size:26px;cursor:pointer}
+.advGrid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.advD{aspect-ratio:1;border-radius:12px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;background:#c0392b;border:2px solid #ffd23f;font-weight:800;font-size:19px;text-align:center;line-height:1.05;padding:3px}
+.advD b{font-size:24px}.advD small{font-size:8.5px;font-weight:600;color:#ffe9b0}
+.advD.lock{background:#5a1f1a;border-color:#8a5a3a;color:#e9b8a8;font-size:22px}
+.advD.lock small{color:#c99}
+.advD.today{box-shadow:0 0 0 3px #fff,0 0 18px #ffd23f;animation:advP 1.4s ease-in-out infinite}
+@keyframes advP{50%{transform:scale(1.05)}}
 .erow{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:-3px}
 .erow .envbar{margin-top:0}
 #trBtn{pointer-events:auto;font:800 12.5px Poppins,system-ui,sans-serif;color:#1b1728;background:linear-gradient(#ffe27a,#ffc93c);border:0;border-radius:12px;padding:6px 11px;cursor:pointer;box-shadow:0 2px 0 rgba(0,0,0,.28);white-space:nowrap;max-width:58vw;overflow:hidden;text-overflow:ellipsis}
@@ -174,11 +189,12 @@ body.d3anim .top,body.d3anim .bottom,body.d3anim #bennyBtn,body.d3anim #walkBtn,
   </div>
   <div class="search"><input id="q" placeholder="Find your house: name or @username" autocomplete="off" autocapitalize="off" spellcheck="false"><button id="find">Find</button></div>
   <div class="sugg" id="sugg"></div>
-  <div class="erow"><button id="trBtn">💰 Daily treasure hunt</button><div class="envbar" id="envBar"></div></div>
+  <div class="erow"><div class="lb"><button id="trBtn">💰 Daily treasure hunt</button><button id="advBtn" aria-label="Advent calendar">🎄</button></div><div class="envbar" id="envBar"></div></div>
   <div class="hint" id="hint">Drag to look around · pinch or scroll to zoom · tap a house</div>
 </div>
 <div id="card"><button id="close" aria-label="Close">×</button><div id="cardTitle"></div><div id="cardMeta"></div><div id="cardOg">👑 OG TENANT</div><div id="cardStats"></div><div id="cardUp"></div><button id="view3d">🔍 View house in 3D</button><div id="cardMsg"></div></div>
 <div id="rw"><div id="rwBox"><button id="rwClose" aria-label="Close">×</button><h3>🏆 Loyalty rewards</h3><div id="rwSub"></div><div id="rwList"></div><div id="rwNote">Rewards come only from staying a follower — they can't be bought. If you unfollow, your house goes back to FOR RENT.</div></div></div>
+<div id="adv"><div id="advBox"><button id="advClose" aria-label="Close">×</button><h3>🎄 Benny's Advent Calendar</h3><div id="advSub">Every day until Christmas the town gets a gift 🎁</div><div class="advGrid" id="advGrid"></div></div></div>
 <button id="bennyBtn" aria-label="Go to Benny"><i>🧢</i>Benny</button>
 <button id="walkBtn" aria-label="Walk through the streets"><i>🚶</i>Walk</button>
 <div id="joy"><i></i></div><button id="walkExit">← Map</button><div id="walkEnv"></div><div id="walkHint">Joystick to walk · drag to look around</div>
@@ -1066,6 +1082,49 @@ function drawCabin(u, v, o) {
   }
   if (o.label && z > .45 && k >= 1) tag(B[0] - 40 * z, B[1] - H - RH - 120 * z, "🏡 BENNY'S CABIN", '#8a5c34', 1);
 }
+
+/* ===== Christmas lights on every house (poll winner 30.11.2026) ===== */
+const XMAS_COLS = ['#ff4d4d', '#ffd23f', '#46e08a', '#4da3ff', '#ff8fd0'];
+function xmasOn() { return !!TOWN.milestones.xmasLights && !/nolights/.test(location.hash); }
+function drawXmasLights(h, sx, sy, zz) {   // garland along the eaves of house h (screen anchor sx,sy, scale zz = map zoom)
+  const st = STY[styleOf(h.v)], f = st.f, hw = TW / 2 * zz, hh = TH / 2 * zz, H = st.wall * zz, dy = 3 * zz;
+  const P = [[sx - f * hw, sy - H + dy], [sx, sy + f * hh - H + dy], [sx + f * hw, sy - H + dy]], n = 7, night = nightAmount(), tw = S.T * 2.2;
+  ctx.save(); ctx.lineWidth = Math.max(.6, 1.1 * zz); ctx.strokeStyle = 'rgba(30,30,30,.75)';
+  for (let s = 0; s < 2; s++) { const [a, b] = [P[s], P[s + 1]], mx = (a[0] + b[0]) / 2, my = (a[1] + b[1]) / 2 + 5 * zz;
+    ctx.beginPath(); ctx.moveTo(a[0], a[1]); ctx.quadraticCurveTo(mx, my, b[0], b[1]); ctx.stroke();
+    for (let q = 0; q <= n; q++) { if (s === 1 && q === 0) continue; const t = q / n, x = (1 - t) * (1 - t) * a[0] + 2 * (1 - t) * t * mx + t * t * b[0], y = (1 - t) * (1 - t) * a[1] + 2 * (1 - t) * t * my + t * t * b[1] + 1.6 * zz;
+      const ci = (q + s * 3 + h.idx) % XMAS_COLS.length, on = .55 + .45 * Math.sin(tw + q * 1.7 + h.idx), r = Math.max(1.1, 1.35 * zz);
+      if (night > .2 && zz > .3) { ctx.globalAlpha = .3 * night * on; circle(ctx, x, y, r * 2.3, XMAS_COLS[ci]); }
+      ctx.globalAlpha = .6 + .4 * on; circle(ctx, x, y, r, XMAS_COLS[ci], 'rgba(20,20,20,.5)', Math.max(.4, .35 * zz)); } }
+  ctx.restore();
+}
+/* ===== Advent calendar: a gift for the town every day until Christmas ===== */
+const ADVENT = [['⛄', 'Snowman'], ['🍪', 'Cookies'], ['🛷', 'Sled hill'], ['🎶', 'Christmas music'], ['🧦', 'Stockings'], ['🎅', 'St. Nicholas'], ['❄️', 'Ice sculpture'], ['☕', 'Hot drinks stand'],
+  ['🦌', 'Reindeer statue'], ['🧣', "Benny's scarf"], ['🕊️', 'Pigeon hat'], ['🌟', 'Star on the roof'], ['🛝', 'Ice slide'], ['📮', 'North Pole mailbox'], ['🎁', 'Gift pile'], ['🔔', 'Gate bells'],
+  ['🍫', 'Hot chocolate'], ['🌲', 'Street trees'], ['🐱', "Mittens' xmas bed"], ['🎆', 'Fireworks test'], ['🚂', 'Toy train'], ['🧑‍🎄', 'Elf workshop'], ['✨', 'Glitter roofs'], ['🎄', 'Christmas Eve party']];
+function adventDay() {   // how many doors are open today (Vienna date); #advday=N to preview
+  const m = location.hash.match(/advday=(\d+)/); if (m) return Math.min(24, +m[1]);
+  const p = new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Vienna', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date()).split('-').map(Number);
+  if (p[0] < 2026 || (p[0] === 2026 && p[1] < 12)) return 0; if (p[0] > 2026) return 24; return Math.min(24, p[2]);
+}
+function openAdvent() {
+  const n = adventDay(), g = $('advGrid'); g.innerHTML = '';
+  ADVENT.forEach(([e, name], i) => { const d = document.createElement('div'), k = i + 1;
+    d.className = 'advD' + (k > n ? ' lock' : '') + (k === n ? ' today' : '');
+    d.innerHTML = k > n ? k + '<small>Dec ' + k + '</small>' : '<b>' + e + '</b><small>' + k + ' · ' + name + '</small>'; g.appendChild(d); });
+  $('advSub').textContent = n ? (n >= 24 ? 'Merry Christmas! 🎄 All 24 gifts are in the town' : 'Door ' + n + ' is open! A new gift every day 🎁') : 'Door 1 opens on December 1st 🎅';
+  $('adv').classList.add('on');
+}
+function drawMapSnowman(u, v) {   // advent door 1
+  const z = cam.z; if (z < .3) return; const [x, y] = uvS(u, v), s = z * .55;
+  ctx.save(); ctx.translate(x, y); ctx.scale(s, s); ellipse(ctx, 0, 2, 30, 9, 'rgba(0,0,0,.18)');
+  circle(ctx, 0, -22, 26, '#ffffff', '#9aa6c0', 2.5); circle(ctx, 0, -62, 19, '#ffffff', '#9aa6c0', 2.5); circle(ctx, 0, -92, 14, '#ffffff', '#9aa6c0', 2.5);
+  rrect(ctx, -12, -116, 24, 14, 3); ctx.fillStyle = '#1b1728'; ctx.fill(); rrect(ctx, -17, -104, 34, 5, 2); ctx.fill();
+  poly(ctx, [[0, -92], [16, -89], [0, -86]], '#ff8a3d'); circle(ctx, -5, -96, 2, '#1b1728'); circle(ctx, 5, -96, 2, '#1b1728');
+  ctx.fillStyle = '#d63031'; rrect(ctx, -16, -80, 32, 7, 3); ctx.fill(); rrect(ctx, 6, -80, 7, 20, 3); ctx.fill();
+  for (const yy of [-70, -58, -46]) circle(ctx, 0, yy, 2.2, '#1b1728');
+  ctx.restore();
+}
 function drawMapKitten(u, v) {
   const z = cam.z, [x, y] = uvS(u, v), s = z * .45, ph = (S.T || 0);
   ctx.save(); ctx.translate(x, y); ctx.scale(s, s); ctx.lineJoin = 'round';
@@ -1147,9 +1206,9 @@ function tag(x, y, label, col, alpha, prog) {
 /* ---- DATA: update this block every day (move-in order = tenant number) ---- */
 const TOWN = {
   day: 16,
-  milestones: { park: true, townHall: true, tent: true, van: true, lights: true, cabin: true, kitten: true, plow: true, salt: true },   // 500 followers = park, 1,000 followers = town hall + market (switch on after the video)
+  milestones: { park: true, townHall: true, tent: true, van: true, lights: true, cabin: true, kitten: true, plow: true, salt: true, xmasLights: true },   // 500 followers = park, 1,000 followers = town hall + market (switch on after the video)
   startDate: '2026-11-14',   // date of Day 1 (move-in dates are counted from here)
-  bankCents: 65340,         // Benny's bank in cents (e.g. 210 = €2.10)
+  bankCents: 45340,         // Benny's bank in cents (e.g. 210 = €2.10)
   ogLimit: 100,           // first X tenants get the OG crown
   tiktokUrl: 'https://www.tiktok.com/@bennys.town',
   // optional per tenant: color: cream | lightblue | pink | mint | sand | grey | yellowpurple | blue | red | lavender | peach | white
@@ -8319,7 +8378,7 @@ function worldObjs(objs, movers) {
     if (h.vip) { if (inB(h.oi, h.oj)) objs.push({ d: h.oi + h.oj, f: () => drawMovedSign(h, z) }); if (inB(h.i, h.j)) objs.push({ d: h.vip.u0 + h.vip.v0 + h.vip.s[0] + h.vip.s[1] - .6, f: () => drawVIPHouse(h, z) }); continue; }
     if (!inB(h.i, h.j)) continue; const [sx, sy] = uvS(h.i, h.j);
     const fade = sel && h !== sel && Math.hypot(h.i - sel.i, h.j - sel.j) < 1.9 && h.i + h.j > sel.i + sel.j;
-    objs.push({ d: h.i + h.j, f: () => { const sp_ = sprite(h.v, lo), bk = h.bt ? eBack(clamp((S.T - h.bt) / .9, 0, 1)) : 1; if (bk <= .01) return; const dw = h.gd >= 10 && z > .14 && !fade ? driveway(h) : null; if (z > .14 && (tierOf(h) >= 2 || dw) && !fade) drawFence('back', h, z); const k = z / sp_.sc * bk; ctx.save(); if (fade) ctx.globalAlpha = .35; ctx.translate(sx, sy); if (h.flip) ctx.scale(-1, 1); ctx.drawImage(sp_.c, -sp_.ax * k, -sp_.ay * k, sp_.c.width * k, sp_.c.height * k); ctx.restore(); if (z > .1 && tierOf(h) >= 1 && !fade) { const cl = dw && flowerGap(h, z); drawFlowers(h, z); if (cl) ctx.restore(); } if (dw) { drawDriveway(h, z); drawGate(h, z); } else if (z > .14 && tierOf(h) >= 2 && !fade) drawFence('front', h, z); if (h.trophy && !fade) drawTrophy(h, z); if (h.catbed && !fade) drawHouseCatBed(h, z); if (h.sup && !fade) drawSupporter(h, z); } }); }
+    objs.push({ d: h.i + h.j, f: () => { const sp_ = sprite(h.v, lo), bk = h.bt ? eBack(clamp((S.T - h.bt) / .9, 0, 1)) : 1; if (bk <= .01) return; const dw = h.gd >= 10 && z > .14 && !fade ? driveway(h) : null; if (z > .14 && (tierOf(h) >= 2 || dw) && !fade) drawFence('back', h, z); const k = z / sp_.sc * bk; ctx.save(); if (fade) ctx.globalAlpha = .35; ctx.translate(sx, sy); if (h.flip) ctx.scale(-1, 1); ctx.drawImage(sp_.c, -sp_.ax * k, -sp_.ay * k, sp_.c.width * k, sp_.c.height * k); ctx.restore(); if (z > .22 && !fade && xmasOn()) drawXmasLights(h, sx, sy, z * bk); if (z > .1 && tierOf(h) >= 1 && !fade) { const cl = dw && flowerGap(h, z); drawFlowers(h, z); if (cl) ctx.restore(); } if (dw) { drawDriveway(h, z); drawGate(h, z); } else if (z > .14 && tierOf(h) >= 2 && !fade) drawFence('front', h, z); if (h.trophy && !fade) drawTrophy(h, z); if (h.catbed && !fade) drawHouseCatBed(h, z); if (h.sup && !fade) drawSupporter(h, z); } }); }
   vipObjs(objs, inB); boardObjs(objs, inB);
   if (movers !== false) carObjs(objs);
   d3Objs(objs, inB);
@@ -8360,6 +8419,7 @@ function worldObjs(objs, movers) {
   objs.push({ d: 9.45, f: () => drawVan(4.55, 4.85, { k: 1 }) });
   if (cabinOn()) objs.push({ d: 6.02, f: () => drawCabin(3, 3, { k: window.__cabinK == null ? 1 : window.__cabinK, label: true }) });
   if (TOWN.milestones.kitten) objs.push({ d: 6.9, f: () => drawMapKitten(3.75, 3.05) });
+  if (adventDay() >= 1) objs.push({ d: 6.2, f: () => drawMapSnowman(2.35, 3.75) });
   marketObjs(objs, 1);
 }
 /* ================= District 3 — fog bank, build animation, drawing ================= */
@@ -11449,7 +11509,7 @@ W3D.treasure3D = X => {
   });
   W3D.labelHook = (camera, toScreen) => { const d = TR.d; if (d > 1.6) return; const p = toScreen(S0.u, gy + .55, S0.v, camera); if (!p) return; ctx.globalAlpha = clamp((1.6 - d) / .6, 0, 1); tag(p[0], p[1], TR.found() ? '✅ TREASURE' : '💰 TREASURE', '#ffd23f', 1); ctx.globalAlpha = 1; };
 };
-{ trPill(); $('trBtn').addEventListener('click', trHunt); $('trOk').addEventListener('click', () => $('trCard').classList.remove('on')); $('trHud').addEventListener('click', () => { if (TR.found()) trShowCard(); else trToast('<b>💰 Today\'s treasure</b><br>No hints. Keep looking! 🍀', 4000); }); window.TR = { day: TR.day, found: TR.found, hint: TR.hint }; }
+{ trPill(); $('trBtn').addEventListener('click', trHunt); $('advBtn').addEventListener('click', openAdvent); $('advClose').addEventListener('click', () => $('adv').classList.remove('on')); $('adv').addEventListener('click', e => { if (e.target.id === 'adv') $('adv').classList.remove('on'); }); $('trOk').addEventListener('click', () => $('trCard').classList.remove('on')); $('trHud').addEventListener('click', () => { if (TR.found()) trShowCard(); else trToast('<b>💰 Today\'s treasure</b><br>No hints. Keep looking! 🍀', 4000); }); window.TR = { day: TR.day, found: TR.found, hint: TR.hint }; }
 const go = () => CONTROL ? startControl() : LIVE ? startLive() : start();
 if (document.fonts && document.fonts.load) Promise.race([document.fonts.load(F(20)), new Promise(r => setTimeout(r, 1500))]).then(go, go); else go();
 })();
