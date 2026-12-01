@@ -1036,7 +1036,7 @@ function openAdvent() {
   $('adv').classList.add('on');
 }
 function drawMapSnowman(u, v) {   // advent door 1
-  const z = cam.z; if (z < .3) return; const [x, y] = uvS(u, v), s = z * .55;
+  const z = cam.z; if (z < .3) return; const [x, y] = uvS(u, v), s = z * .9;
   ctx.save(); ctx.translate(x, y); ctx.scale(s, s); ellipse(ctx, 0, 2, 30, 9, 'rgba(0,0,0,.18)');
   circle(ctx, 0, -22, 26, '#ffffff', '#9aa6c0', 2.5); circle(ctx, 0, -62, 19, '#ffffff', '#9aa6c0', 2.5); circle(ctx, 0, -92, 14, '#ffffff', '#9aa6c0', 2.5);
   rrect(ctx, -12, -116, 24, 14, 3); ctx.fillStyle = '#1b1728'; ctx.fill(); rrect(ctx, -17, -104, 34, 5, 2); ctx.fill();

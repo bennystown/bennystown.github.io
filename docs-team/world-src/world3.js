@@ -555,7 +555,7 @@ function worldObjs(objs, movers) {
   bridgeObjs(objs);
   // the Old Town centre — the same objects as the live site
   objs.push({ d: 21, f: () => drawPlayground(14.0, 7.2) }); objs.push({ d: 21.6, f: () => drawBench(15.4, 6.6) }); objs.push({ d: 20.2, f: () => drawBench(17.3, 3.0) });
-  objs.push({ d: 18.5, f: drawTownHall }); objs.push({ d: 7.15, f: () => drawSiteTent(4.75, 2.4) });
+  objs.push({ d: 18.5, f: drawTownHall });
   [[0.95, 16.95, '#ff8a3d'], [2.0, 16.95, '#4da3ff'], [4.1, 16.95, '#3ddc84'], [5.15, 16.95, '#e2483a']].forEach(([u, v, c]) => objs.push({ d: u + v, f: () => drawMarketStall(u, v, c) }));
   objs.push({ d: 6, f: () => drawBench(1.9, 4.2) }); objs.push({ d: 6, f: () => drawBench(4.2, 1.9) });
   for (const [u, v] of [[1.4, 4.6], [4.6, 1.4], [1.4, 1.4]]) { const [tx, ty] = uvS(u, v); objs.push({ d: u + v + .1, f: () => drawTree(ctx, tx, ty, z * .85, 0) }); }

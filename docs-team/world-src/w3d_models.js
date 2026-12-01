@@ -171,6 +171,16 @@ function W3DModels() {
     B.box(-L + .2, H, -.1, -L + .38, H + hy(3), .1, '#b6bccc', { edges: true }); B.cyl(-L + .62, 0, .045, H, H + hy(3), 10, '#d6d2c8', { edges: 'top' });
     return B.mesh(); };
 
+  /* --- advent door 1: snowman on Benny's square --- */
+  M.snowman = (B, x, z) => {
+    B.sphere(x, .16, z, .19, '#ffffff', { hull: O * .6, detail: 2 }); B.sphere(x, .42, z, .14, '#ffffff', { hull: O * .6, detail: 2 }); B.sphere(x, .62, z, .105, '#ffffff', { hull: O * .6, detail: 2 });
+    B.cyl(x, z, .14, .513, .535, 12, '#d63031'); B.tube([x + .06, .52, z + .08], [x + .1, .38, z + .12], .025, '#d63031', { n: 5 });
+    B.cyl(x, z, .13, .7, .715, 12, '#1b1728'); B.cyl(x, z, .085, .715, .83, 12, '#1b1728'); B.cyl(x, z, .087, .73, .755, 12, '#d63031');
+    B.tube([x, .62, z + .1], [x, .615, z + .2], .018, '#ff8a3d', { n: 5 });
+    for (const sd of [-1, 1]) { B.sphere(x + sd * .035, .65, z + .092, .014, '#1b1728', { detail: 0 }); B.tube([x + sd * .13, .44, z], [x + sd * .3, .55, z + .02], .012, '#6b4a2b', { n: 4 }); }
+    for (const yy of [.46, .38, .3]) B.sphere(x, yy, z + (yy > .4 ? .135 : yy > .33 ? .14 : .17), .016, '#1b1728', { detail: 0 });
+  };
+
   /* --- Benny's tent (ridge tent, front door towards +z) --- */
   M.tent = (B, x, z, ry) => { B.push(x, 0, z, ry);
     const w = .34, l = .36, h = .72, hb = .6;

@@ -1116,7 +1116,7 @@ function openAdvent() {
   $('adv').classList.add('on');
 }
 function drawMapSnowman(u, v) {   // advent door 1
-  const z = cam.z; if (z < .3) return; const [x, y] = uvS(u, v), s = z * .55;
+  const z = cam.z; if (z < .3) return; const [x, y] = uvS(u, v), s = z * .9;
   ctx.save(); ctx.translate(x, y); ctx.scale(s, s); ellipse(ctx, 0, 2, 30, 9, 'rgba(0,0,0,.18)');
   circle(ctx, 0, -22, 26, '#ffffff', '#9aa6c0', 2.5); circle(ctx, 0, -62, 19, '#ffffff', '#9aa6c0', 2.5); circle(ctx, 0, -92, 14, '#ffffff', '#9aa6c0', 2.5);
   rrect(ctx, -12, -116, 24, 14, 3); ctx.fillStyle = '#1b1728'; ctx.fill(); rrect(ctx, -17, -104, 34, 5, 2); ctx.fill();
@@ -8412,7 +8412,7 @@ function worldObjs(objs, movers) {
   bridgeObjs(objs);
   // the Old Town centre — the same objects as the live site
   objs.push({ d: 21, f: () => drawPlayground(14.0, 7.2) }); objs.push({ d: 21.6, f: () => drawBench(15.4, 6.6) }); objs.push({ d: 20.2, f: () => drawBench(17.3, 3.0) });
-  objs.push({ d: 18.5, f: drawTownHall }); objs.push({ d: 7.15, f: () => drawSiteTent(4.75, 2.4) });
+  objs.push({ d: 18.5, f: drawTownHall });
   [[0.95, 16.95, '#ff8a3d'], [2.0, 16.95, '#4da3ff'], [4.1, 16.95, '#3ddc84'], [5.15, 16.95, '#e2483a']].forEach(([u, v, c]) => objs.push({ d: u + v, f: () => drawMarketStall(u, v, c) }));
   objs.push({ d: 6, f: () => drawBench(1.9, 4.2) }); objs.push({ d: 6, f: () => drawBench(4.2, 1.9) });
   for (const [u, v] of [[1.4, 4.6], [4.6, 1.4], [1.4, 1.4]]) { const [tx, ty] = uvS(u, v); objs.push({ d: u + v + .1, f: () => drawTree(ctx, tx, ty, z * .85, 0) }); }
@@ -8937,6 +8937,16 @@ function W3DModels() {
     B.box(-L + .2, H, -.1, -L + .38, H + hy(3), .1, '#b6bccc', { edges: true }); B.cyl(-L + .62, 0, .045, H, H + hy(3), 10, '#d6d2c8', { edges: 'top' });
     return B.mesh(); };
 
+  /* --- advent door 1: snowman on Benny's square --- */
+  M.snowman = (B, x, z) => {
+    B.sphere(x, .16, z, .19, '#ffffff', { hull: O * .6, detail: 2 }); B.sphere(x, .42, z, .14, '#ffffff', { hull: O * .6, detail: 2 }); B.sphere(x, .62, z, .105, '#ffffff', { hull: O * .6, detail: 2 });
+    B.cyl(x, z, .14, .513, .535, 12, '#d63031'); B.tube([x + .06, .52, z + .08], [x + .1, .38, z + .12], .025, '#d63031', { n: 5 });
+    B.cyl(x, z, .13, .7, .715, 12, '#1b1728'); B.cyl(x, z, .085, .715, .83, 12, '#1b1728'); B.cyl(x, z, .087, .73, .755, 12, '#d63031');
+    B.tube([x, .62, z + .1], [x, .615, z + .2], .018, '#ff8a3d', { n: 5 });
+    for (const sd of [-1, 1]) { B.sphere(x + sd * .035, .65, z + .092, .014, '#1b1728', { detail: 0 }); B.tube([x + sd * .13, .44, z], [x + sd * .3, .55, z + .02], .012, '#6b4a2b', { n: 4 }); }
+    for (const yy of [.46, .38, .3]) B.sphere(x, yy, z + (yy > .4 ? .135 : yy > .33 ? .14 : .17), .016, '#1b1728', { detail: 0 });
+  };
+
   /* --- Benny's tent (ridge tent, front door towards +z) --- */
   M.tent = (B, x, z, ry) => { B.push(x, 0, z, ry);
     const w = .34, l = .36, h = .72, hb = .6;
@@ -9263,7 +9273,7 @@ function build3D() {
   for (const [u, v] of [[3, .9], [.9, 3], [1.6, 1.6], [4.6, 1.6], [1.6, 4.6]]) MD.lampPlaza(S1, u, v);
   const faceTo = (x, z, tx, tz) => Math.atan2(tx - x, tz - z);
   for (const [u, v] of [[1.9, 4.2], [4.2, 1.9]]) { MD.bench(S1, u, v, faceTo(u, v, 3, 3)); circ(u, v, .2); }
-  MD.tent(S1, 4.75, 2.4, 0); circ(4.75, 2.4, .42);
+  if (adventDay() >= 1) { MD.snowman(S1, 2.35, 3.75); circ(2.35, 3.75, .22); }
   const TH = MD.townHall(S1, TQS); addClocks(TH.clocks, TH.clockR); rect(1.15, 14.55, 4.85, 16.85);
   [[0.95, 16.95, '#ff8a3d'], [2.0, 16.95, '#4da3ff'], [4.1, 16.95, '#3ddc84'], [5.15, 16.95, '#e2483a']].forEach(([u, v, c]) => { MD.hallStall(S1, u, v, c); rect(u - .17, v - .12, u + .17, v + .16); });
   MD.swing(S1, 14.0, 7.2, Math.PI / 4); rect(13.75, 7.0, 14.25, 7.4);
