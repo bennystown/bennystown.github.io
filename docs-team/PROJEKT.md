@@ -504,3 +504,8 @@ Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
 ### 02.12. – REGEL: Alles in jedem Bezirk bauen
 - Kieran: Alles, was gekauft oder geschenkt wird (Umfrage-Käufe, Adventstürchen …), wird in JEDEM Bezirk gebaut: Altstadt (Bennys Platz) UND Bezirk 2 (Insel-Platz mit Uhrturm, W3.C2 / W.C2), später auch Bezirk 3 (ab 10.000).
 - Schneemann steht jetzt auch in Bezirk 2 (2D + 3D), Position C2 + 1.75 bei Winkel 2.35 (zwischen Blütenbaum und Bank).
+
+### 02.12. – Folge 25 „Feuerstelle in jedem Bezirk + Türchen 2“ (1:04)
+- Abendvideo: Ergebnis (Feuerstelle 53 %, Kakao 42 %, Eisbahn 5 %) → Erklärung → −€60 (Bank €393,70) → Kameraflug Altstadt → Bezirk 2 („nobody gets left out“) → Countdown, −15 → +5 °C → Schneemann zittert nicht mehr, Nachbarn wärmen sich → Türchen 2 🍪 Kekse → Mittens kommt raus und liegt am Feuer → Haus des Tages @waltuhred (als Zufall) → Follow. Kein offenes Ende (Kieran-Wunsch).
+- Website: Feuerstelle (milestone firePit) + Keks-Tisch (adventDay ≥ 2) in Altstadt (3.8,2.3 / 3.0,1.7) und Bezirk 2 (C2 + 1.75 @ 5.49 / C2 + 2.0 @ 4.75), 2D + 3D (Flammen in Glow-Farben, Bodenlicht über lamp-pools).
+- Haus des Tages bisher: yopmonster, gordeybilokur, reubenclark16, mahlapakk0, gojoooomyboyyy2, waltuhred.
