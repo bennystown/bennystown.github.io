@@ -191,6 +191,7 @@ function build3D() {
   const faceTo = (x, z, tx, tz) => Math.atan2(tx - x, tz - z);
   for (const [u, v] of [[1.9, 4.2], [4.2, 1.9]]) { MD.bench(S1, u, v, faceTo(u, v, 3, 3)); circ(u, v, .2); }
   if (adventDay() >= 1) { MD.snowman(S1, 2.35, 3.75); circ(2.35, 3.75, .22); }
+  if (adventDay() >= 1) { const u = W.C2[0] + Math.cos(2.35) * 1.75, v = W.C2[1] + Math.sin(2.35) * 1.75; MD.snowman(S1, u, v); circ(u, v, .22); }
   const TH = MD.townHall(S1, TQS); addClocks(TH.clocks, TH.clockR); rect(1.15, 14.55, 4.85, 16.85);
   [[0.95, 16.95, '#ff8a3d'], [2.0, 16.95, '#4da3ff'], [4.1, 16.95, '#3ddc84'], [5.15, 16.95, '#e2483a']].forEach(([u, v, c]) => { MD.hallStall(S1, u, v, c); rect(u - .17, v - .12, u + .17, v + .16); });
   MD.swing(S1, 14.0, 7.2, Math.PI / 4); rect(13.75, 7.0, 14.25, 7.4);

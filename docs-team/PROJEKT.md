@@ -500,3 +500,7 @@ Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
 - Umfrage „The town is freezing. What do we build?“: Hot cocoa stand €50 / Fire pit square €60 / Ice skating rink €90. Bank €453,70.
 - Pipeline: docs-team/video/day18-ep24-door1/ (Stimme ElevenLabs, Flow PZLBOxlx8nuP2KjLdQzj). Anzahl neuer Nachbarn per Umgebungsvariable NNEW beim Rendern.
 - Follower-Export vom 1.12. fehlte beim Rendern noch → neue Follower nachtragen, sobald die Datei da ist.
+
+### 02.12. – REGEL: Alles in jedem Bezirk bauen
+- Kieran: Alles, was gekauft oder geschenkt wird (Umfrage-Käufe, Adventstürchen …), wird in JEDEM Bezirk gebaut: Altstadt (Bennys Platz) UND Bezirk 2 (Insel-Platz mit Uhrturm, W3.C2 / W.C2), später auch Bezirk 3 (ab 10.000).
+- Schneemann steht jetzt auch in Bezirk 2 (2D + 3D), Position C2 + 1.75 bei Winkel 2.35 (zwischen Blütenbaum und Bank).

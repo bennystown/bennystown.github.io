@@ -552,6 +552,8 @@ function worldObjs(objs, movers) {
   { const [cu, cv] = C2, st = STYLE.get(T2); objs.push({ d: cu + cv + .5, f: () => drawTower(cu, cv, 1.1, Object.assign({}, st, { hs: 1.8, clock: true })) });
     for (let q = 0; q < 4; q++) { const a = .12 + Math.PI / 4 + q * Math.PI / 2, u = cu + Math.cos(a) * 2.5, v = cv + Math.sin(a) * 2.5, [x, y] = uvS(u, v); objs.push({ d: u + v, f: () => drawBlossom(x, y, z * .85, BL[q % 2]) });
       const b = .12 + q * Math.PI / 2, lu = cu + Math.cos(b + .32) * 3.0, lv = cv + Math.sin(b + .32) * 3.0, bu = cu + Math.cos(b - .4) * 2.4, bv = cv + Math.sin(b - .4) * 2.4; objs.push({ d: lu + lv, f: () => drawLamp(lu, lv) }); objs.push({ d: bu + bv, f: () => drawBench(bu, bv) }); } }
+  // every district gets the advent gifts too (District 2 island square)
+  if (adventDay() >= 1) { const u = C2[0] + Math.cos(2.35) * 1.75, v = C2[1] + Math.sin(2.35) * 1.75; objs.push({ d: u + v + .2, f: () => drawMapSnowman(u, v) }); }
   bridgeObjs(objs);
   // the Old Town centre — the same objects as the live site
   objs.push({ d: 21, f: () => drawPlayground(14.0, 7.2) }); objs.push({ d: 21.6, f: () => drawBench(15.4, 6.6) }); objs.push({ d: 20.2, f: () => drawBench(17.3, 3.0) });
