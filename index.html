@@ -1125,6 +1125,28 @@ function drawMapSnowman(u, v) {   // advent door 1
   for (const yy of [-70, -58, -46]) circle(ctx, 0, yy, 2.2, '#1b1728');
   ctx.restore();
 }
+function drawMapFirePit(u, v) {   // poll win 2.12.: fire pit (built in every district)
+  const z = cam.z; if (z < .22) return; const [x, y] = uvS(u, v), s = z * .9, t = S.T || 0, n = nightAmount();
+  ctx.save(); ctx.translate(x, y); ctx.scale(s, s);
+  ctx.save(); ctx.globalAlpha = .45 + .45 * n; const g = ctx.createRadialGradient(0, -8, 4, 0, -8, 95); g.addColorStop(0, 'rgba(255,170,60,.85)'); g.addColorStop(1, 'rgba(255,120,40,0)'); ctx.fillStyle = g; ctx.beginPath(); ctx.ellipse(0, -6, 95, 58, 0, 0, 6.2832); ctx.fill(); ctx.restore();
+  ellipse(ctx, 0, 0, 30, 15, '#4a4038');
+  const st = []; for (let k = 0; k < 14; k++) { const a = k / 14 * 6.2832; st.push([Math.cos(a) * 31, Math.sin(a) * 15.5]); }
+  for (const [sx, sy] of st) if (sy <= 0) ellipse(ctx, sx, sy, 7, 5, '#a59c8c', '#1b1728', 1.4);
+  line(ctx, -15, 1, 15, -4, '#6b4a2b', 6); line(ctx, -15, -4, 15, 2, '#7a5532', 6);
+  for (const [c, w, h, ph] of [['#ff5a1a', 17, 42, 0], ['#ffa62e', 12, 31, 1.7], ['#fff1a0', 6, 17, 3.1]]) { const f = 1 + .14 * Math.sin(t * 9 + ph), sw = Math.sin(t * 6 + ph) * 3;
+    ctx.beginPath(); ctx.moveTo(-w, -2); ctx.quadraticCurveTo(-w * 1.05, -h * .55 * f, sw, -h * f); ctx.quadraticCurveTo(w * 1.05, -h * .55 * f, w, -2); ctx.closePath(); ctx.fillStyle = c; ctx.fill(); }
+  for (let k = 0; k < 4; k++) { const p = (t * .7 + k * .25) % 1; ctx.globalAlpha = 1 - p; circle(ctx, Math.sin(k * 2.3 + t * 2) * 10, -30 - p * 60, 2, '#ffd23f'); ctx.globalAlpha = 1; }
+  for (const [sx, sy] of st) if (sy > 0) ellipse(ctx, sx, sy, 7, 5, '#b3aa9a', '#1b1728', 1.4);
+  ctx.restore();
+}
+function drawMapCookies(u, v) {   // advent door 2: a little table with a plate of cookies
+  const z = cam.z; if (z < .3) return; const [x, y] = uvS(u, v), s = z * .9;
+  ctx.save(); ctx.translate(x, y); ctx.scale(s, s); ellipse(ctx, 0, 2, 20, 7, 'rgba(0,0,0,.2)');
+  rrect(ctx, -3, -28, 6, 28, 2); ctx.fillStyle = '#6b4a2b'; ctx.fill(); ellipse(ctx, 0, -29, 22, 10, '#8a5a32', '#1b1728', 1.6);
+  ellipse(ctx, 0, -32, 15, 6.5, '#ffffff', '#9aa6c0', 1.2);
+  for (const [cx, cy] of [[-6, -33], [5, -34], [0, -30.5], [-1, -37]]) { ellipse(ctx, cx, cy, 5, 2.6, '#d9a05b', '#7a4a1f', 1); circle(ctx, cx - 1.5, cy, .9, '#4a2a12'); circle(ctx, cx + 1.6, cy - .4, .9, '#4a2a12'); }
+  ctx.restore();
+}
 function drawMapKitten(u, v) {
   const z = cam.z, [x, y] = uvS(u, v), s = z * .45, ph = (S.T || 0);
   ctx.save(); ctx.translate(x, y); ctx.scale(s, s); ctx.lineJoin = 'round';
@@ -1206,9 +1228,9 @@ function tag(x, y, label, col, alpha, prog) {
 /* ---- DATA: update this block every day (move-in order = tenant number) ---- */
 const TOWN = {
   day: 16,
-  milestones: { park: true, townHall: true, tent: true, van: true, lights: true, cabin: true, kitten: true, plow: true, salt: true, xmasLights: true },   // 500 followers = park, 1,000 followers = town hall + market (switch on after the video)
+  milestones: { park: true, townHall: true, tent: true, van: true, lights: true, cabin: true, kitten: true, plow: true, salt: true, xmasLights: true, firePit: true },   // 500 followers = park, 1,000 followers = town hall + market (switch on after the video)
   startDate: '2026-11-14',   // date of Day 1 (move-in dates are counted from here)
-  bankCents: 45370,         // Benny's bank in cents (e.g. 210 = €2.10)
+  bankCents: 39370,         // Benny's bank in cents (e.g. 210 = €2.10)
   ogLimit: 100,           // first X tenants get the OG crown
   tiktokUrl: 'https://www.tiktok.com/@bennys.town',
   // optional per tenant: color: cream | lightblue | pink | mint | sand | grey | yellowpurple | blue | red | lavender | peach | white
@@ -8411,6 +8433,8 @@ function worldObjs(objs, movers) {
       const b = .12 + q * Math.PI / 2, lu = cu + Math.cos(b + .32) * 3.0, lv = cv + Math.sin(b + .32) * 3.0, bu = cu + Math.cos(b - .4) * 2.4, bv = cv + Math.sin(b - .4) * 2.4; objs.push({ d: lu + lv, f: () => drawLamp(lu, lv) }); objs.push({ d: bu + bv, f: () => drawBench(bu, bv) }); } }
   // every district gets the advent gifts too (District 2 island square)
   if (adventDay() >= 1) { const u = C2[0] + Math.cos(2.35) * 1.75, v = C2[1] + Math.sin(2.35) * 1.75; objs.push({ d: u + v + .2, f: () => drawMapSnowman(u, v) }); }
+  if (TOWN.milestones.firePit) { const u = C2[0] + Math.cos(5.49) * 1.75, v = C2[1] + Math.sin(5.49) * 1.75; objs.push({ d: u + v + .2, f: () => drawMapFirePit(u, v) }); }
+  if (adventDay() >= 2) { const u = C2[0] + Math.cos(4.75) * 2.0, v = C2[1] + Math.sin(4.75) * 2.0; objs.push({ d: u + v + .2, f: () => drawMapCookies(u, v) }); }
   bridgeObjs(objs);
   // the Old Town centre — the same objects as the live site
   objs.push({ d: 21, f: () => drawPlayground(14.0, 7.2) }); objs.push({ d: 21.6, f: () => drawBench(15.4, 6.6) }); objs.push({ d: 20.2, f: () => drawBench(17.3, 3.0) });
@@ -8425,6 +8449,8 @@ function worldObjs(objs, movers) {
   if (cabinOn()) objs.push({ d: 6.02, f: () => drawCabin(3, 3, { k: window.__cabinK == null ? 1 : window.__cabinK, label: true }) });
   if (TOWN.milestones.kitten) objs.push({ d: 6.9, f: () => drawMapKitten(3.75, 3.05) });
   if (adventDay() >= 1) objs.push({ d: 6.2, f: () => drawMapSnowman(2.35, 3.75) });
+  if (TOWN.milestones.firePit) objs.push({ d: 6.2, f: () => drawMapFirePit(3.8, 2.3) });
+  if (adventDay() >= 2) objs.push({ d: 5.3, f: () => drawMapCookies(3.0, 1.7) });
   marketObjs(objs, 1);
 }
 /* ================= District 3 — fog bank, build animation, drawing ================= */
@@ -8949,6 +8975,18 @@ function W3DModels() {
     for (const yy of [.46, .38, .3]) B.sphere(x, yy, z + (yy > .4 ? .135 : yy > .33 ? .14 : .17), .016, '#1b1728', { detail: 0 });
   };
 
+  /* --- poll win 2.12.: fire pit (stone ring, logs, flames) --- */
+  M.firePit = (B, x, z) => {
+    for (let k = 0; k < 12; k++) { const a = k / 12 * 6.2832; B.sphere(x + Math.cos(a) * .3, .04, z + Math.sin(a) * .3, .07, k % 2 ? '#a59c8c' : '#8f877a', { s: [1, .7, 1], detail: 1 }); }
+    B.cyl(x, z, .26, .0, .02, 14, '#3a332d');
+    B.tube([x - .18, .07, z - .05], [x + .18, .07, z + .05], .035, '#6b4a2b', { n: 6 }); B.tube([x - .05, .08, z - .18], [x + .05, .08, z + .18], .035, '#7a5532', { n: 6 });
+    B.sphere(x, .1, z, .13, '#ffc85a', { s: [1, .6, 1] }); B.cone(x, z, .12, 0, .08, .32, 9, '#ffc85a'); B.cone(x + .015, z + .01, .085, 0, .09, .25, 8, '#ffe27a'); B.cone(x, z + .02, .045, 0, .1, .18, 7, '#fff3b0'); for (let k = 0; k < 5; k++) { const a = k * 1.257 + .3; B.cone(x + Math.cos(a) * .09, z + Math.sin(a) * .09, .05, 0, .06, .2 + (k % 2) * .06, 6, k % 2 ? '#ffe27a' : '#ffc85a'); }
+  };
+  M.cookies = (B, x, z) => {
+    B.cyl(x, z, .03, 0, .32, 8, '#6b4a2b'); B.cyl(x, z, .16, .32, .35, 16, '#8a5a32'); B.cyl(x, z, .11, .35, .36, 16, '#ffffff');
+    for (const [dx, dz] of [[-.04, -.03], [.04, -.02], [0, .04], [-.02, .0]]) B.cyl(x + dx, z + dz, .035, .36, .375, 10, '#d9a05b');
+  };
+
   /* --- Benny's tent (ridge tent, front door towards +z) --- */
   M.tent = (B, x, z, ry) => { B.push(x, 0, z, ry);
     const w = .34, l = .36, h = .72, hb = .6;
@@ -9277,6 +9315,8 @@ function build3D() {
   for (const [u, v] of [[1.9, 4.2], [4.2, 1.9]]) { MD.bench(S1, u, v, faceTo(u, v, 3, 3)); circ(u, v, .2); }
   if (adventDay() >= 1) { MD.snowman(S1, 2.35, 3.75); circ(2.35, 3.75, .22); }
   if (adventDay() >= 1) { const u = W.C2[0] + Math.cos(2.35) * 1.75, v = W.C2[1] + Math.sin(2.35) * 1.75; MD.snowman(S1, u, v); circ(u, v, .22); }
+  if (TOWN.milestones.firePit) for (const [u, v] of [[3.8, 2.3], [W.C2[0] + Math.cos(5.49) * 1.75, W.C2[1] + Math.sin(5.49) * 1.75]]) { MD.firePit(S1, u, v); circ(u, v, .4); }
+  if (adventDay() >= 2) for (const [u, v] of [[3.0, 1.7], [W.C2[0] + Math.cos(4.75) * 2.0, W.C2[1] + Math.sin(4.75) * 2.0]]) { MD.cookies(S1, u, v); circ(u, v, .2); }
   const TH = MD.townHall(S1, TQS); addClocks(TH.clocks, TH.clockR); rect(1.15, 14.55, 4.85, 16.85);
   [[0.95, 16.95, '#ff8a3d'], [2.0, 16.95, '#4da3ff'], [4.1, 16.95, '#3ddc84'], [5.15, 16.95, '#e2483a']].forEach(([u, v, c]) => { MD.hallStall(S1, u, v, c); rect(u - .17, v - .12, u + .17, v + .16); });
   MD.swing(S1, 14.0, 7.2, Math.PI / 4); rect(13.75, 7.0, 14.25, 7.4);
@@ -9557,7 +9597,7 @@ function build3D() {
     }
     const rain = precip(2600, false), snow = precip(1900, true);
     // warm light pools under the street lamps at night
-    const pools = (() => { const L = T1.lamps.concat(T2.lamps, MK_LAMPS, [[3, .9], [.9, 3], [1.6, 1.6], [4.6, 1.6], [1.6, 4.6]]), m = new T3.MeshBasicMaterial({ color: '#ffc86e', transparent: true, opacity: 0, blending: T3.AdditiveBlending, depthWrite: false, fog: false });
+    const pools = (() => { const L = T1.lamps.concat(T2.lamps, MK_LAMPS, [[3, .9], [.9, 3], [1.6, 1.6], [4.6, 1.6], [1.6, 4.6]], TOWN.milestones.firePit ? [[3.8, 2.3], [W3.C2[0] + Math.cos(5.49) * 1.75, W3.C2[1] + Math.sin(5.49) * 1.75]] : []), m = new T3.MeshBasicMaterial({ color: '#ffc86e', transparent: true, opacity: 0, blending: T3.AdditiveBlending, depthWrite: false, fog: false });
       const tex = texC(64, (g, w) => { const r = g.createRadialGradient(32, 32, 1, 32, 32, 32); r.addColorStop(0, 'rgba(255,255,255,1)'); r.addColorStop(1, 'rgba(255,255,255,0)'); g.fillStyle = r; g.fillRect(0, 0, w, w); }); m.map = tex;
       const o = new T3.InstancedMesh(new T3.PlaneGeometry(1.5, 1.5).rotateX(-Math.PI / 2), m, L.length); L.forEach(([u, v], k) => { Mx.compose(v3(u, .05, v), Qx.identity(), v3(1, 1, 1)); o.setMatrixAt(k, Mx); }); o.renderOrder = 4; o.frustumCulled = false; scene.add(o); return o; })();
     const st = { kind: 'clear', n: 0, dusk: 0, flash: 0, nextFlash: 3, at: -1, label: '' };

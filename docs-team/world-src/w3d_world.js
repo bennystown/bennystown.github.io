@@ -192,6 +192,8 @@ function build3D() {
   for (const [u, v] of [[1.9, 4.2], [4.2, 1.9]]) { MD.bench(S1, u, v, faceTo(u, v, 3, 3)); circ(u, v, .2); }
   if (adventDay() >= 1) { MD.snowman(S1, 2.35, 3.75); circ(2.35, 3.75, .22); }
   if (adventDay() >= 1) { const u = W.C2[0] + Math.cos(2.35) * 1.75, v = W.C2[1] + Math.sin(2.35) * 1.75; MD.snowman(S1, u, v); circ(u, v, .22); }
+  if (TOWN.milestones.firePit) for (const [u, v] of [[3.8, 2.3], [W.C2[0] + Math.cos(5.49) * 1.75, W.C2[1] + Math.sin(5.49) * 1.75]]) { MD.firePit(S1, u, v); circ(u, v, .4); }
+  if (adventDay() >= 2) for (const [u, v] of [[3.0, 1.7], [W.C2[0] + Math.cos(4.75) * 2.0, W.C2[1] + Math.sin(4.75) * 2.0]]) { MD.cookies(S1, u, v); circ(u, v, .2); }
   const TH = MD.townHall(S1, TQS); addClocks(TH.clocks, TH.clockR); rect(1.15, 14.55, 4.85, 16.85);
   [[0.95, 16.95, '#ff8a3d'], [2.0, 16.95, '#4da3ff'], [4.1, 16.95, '#3ddc84'], [5.15, 16.95, '#e2483a']].forEach(([u, v, c]) => { MD.hallStall(S1, u, v, c); rect(u - .17, v - .12, u + .17, v + .16); });
   MD.swing(S1, 14.0, 7.2, Math.PI / 4); rect(13.75, 7.0, 14.25, 7.4);
@@ -472,7 +474,7 @@ function build3D() {
     }
     const rain = precip(2600, false), snow = precip(1900, true);
     // warm light pools under the street lamps at night
-    const pools = (() => { const L = T1.lamps.concat(T2.lamps, MK_LAMPS, [[3, .9], [.9, 3], [1.6, 1.6], [4.6, 1.6], [1.6, 4.6]]), m = new T3.MeshBasicMaterial({ color: '#ffc86e', transparent: true, opacity: 0, blending: T3.AdditiveBlending, depthWrite: false, fog: false });
+    const pools = (() => { const L = T1.lamps.concat(T2.lamps, MK_LAMPS, [[3, .9], [.9, 3], [1.6, 1.6], [4.6, 1.6], [1.6, 4.6]], TOWN.milestones.firePit ? [[3.8, 2.3], [W3.C2[0] + Math.cos(5.49) * 1.75, W3.C2[1] + Math.sin(5.49) * 1.75]] : []), m = new T3.MeshBasicMaterial({ color: '#ffc86e', transparent: true, opacity: 0, blending: T3.AdditiveBlending, depthWrite: false, fog: false });
       const tex = texC(64, (g, w) => { const r = g.createRadialGradient(32, 32, 1, 32, 32, 32); r.addColorStop(0, 'rgba(255,255,255,1)'); r.addColorStop(1, 'rgba(255,255,255,0)'); g.fillStyle = r; g.fillRect(0, 0, w, w); }); m.map = tex;
       const o = new T3.InstancedMesh(new T3.PlaneGeometry(1.5, 1.5).rotateX(-Math.PI / 2), m, L.length); L.forEach(([u, v], k) => { Mx.compose(v3(u, .05, v), Qx.identity(), v3(1, 1, 1)); o.setMatrixAt(k, Mx); }); o.renderOrder = 4; o.frustumCulled = false; scene.add(o); return o; })();
     const st = { kind: 'clear', n: 0, dusk: 0, flash: 0, nextFlash: 3, at: -1, label: '' };

@@ -1045,6 +1045,28 @@ function drawMapSnowman(u, v) {   // advent door 1
   for (const yy of [-70, -58, -46]) circle(ctx, 0, yy, 2.2, '#1b1728');
   ctx.restore();
 }
+function drawMapFirePit(u, v) {   // poll win 2.12.: fire pit (built in every district)
+  const z = cam.z; if (z < .22) return; const [x, y] = uvS(u, v), s = z * .9, t = S.T || 0, n = nightAmount();
+  ctx.save(); ctx.translate(x, y); ctx.scale(s, s);
+  ctx.save(); ctx.globalAlpha = .45 + .45 * n; const g = ctx.createRadialGradient(0, -8, 4, 0, -8, 95); g.addColorStop(0, 'rgba(255,170,60,.85)'); g.addColorStop(1, 'rgba(255,120,40,0)'); ctx.fillStyle = g; ctx.beginPath(); ctx.ellipse(0, -6, 95, 58, 0, 0, 6.2832); ctx.fill(); ctx.restore();
+  ellipse(ctx, 0, 0, 30, 15, '#4a4038');
+  const st = []; for (let k = 0; k < 14; k++) { const a = k / 14 * 6.2832; st.push([Math.cos(a) * 31, Math.sin(a) * 15.5]); }
+  for (const [sx, sy] of st) if (sy <= 0) ellipse(ctx, sx, sy, 7, 5, '#a59c8c', '#1b1728', 1.4);
+  line(ctx, -15, 1, 15, -4, '#6b4a2b', 6); line(ctx, -15, -4, 15, 2, '#7a5532', 6);
+  for (const [c, w, h, ph] of [['#ff5a1a', 17, 42, 0], ['#ffa62e', 12, 31, 1.7], ['#fff1a0', 6, 17, 3.1]]) { const f = 1 + .14 * Math.sin(t * 9 + ph), sw = Math.sin(t * 6 + ph) * 3;
+    ctx.beginPath(); ctx.moveTo(-w, -2); ctx.quadraticCurveTo(-w * 1.05, -h * .55 * f, sw, -h * f); ctx.quadraticCurveTo(w * 1.05, -h * .55 * f, w, -2); ctx.closePath(); ctx.fillStyle = c; ctx.fill(); }
+  for (let k = 0; k < 4; k++) { const p = (t * .7 + k * .25) % 1; ctx.globalAlpha = 1 - p; circle(ctx, Math.sin(k * 2.3 + t * 2) * 10, -30 - p * 60, 2, '#ffd23f'); ctx.globalAlpha = 1; }
+  for (const [sx, sy] of st) if (sy > 0) ellipse(ctx, sx, sy, 7, 5, '#b3aa9a', '#1b1728', 1.4);
+  ctx.restore();
+}
+function drawMapCookies(u, v) {   // advent door 2: a little table with a plate of cookies
+  const z = cam.z; if (z < .3) return; const [x, y] = uvS(u, v), s = z * .9;
+  ctx.save(); ctx.translate(x, y); ctx.scale(s, s); ellipse(ctx, 0, 2, 20, 7, 'rgba(0,0,0,.2)');
+  rrect(ctx, -3, -28, 6, 28, 2); ctx.fillStyle = '#6b4a2b'; ctx.fill(); ellipse(ctx, 0, -29, 22, 10, '#8a5a32', '#1b1728', 1.6);
+  ellipse(ctx, 0, -32, 15, 6.5, '#ffffff', '#9aa6c0', 1.2);
+  for (const [cx, cy] of [[-6, -33], [5, -34], [0, -30.5], [-1, -37]]) { ellipse(ctx, cx, cy, 5, 2.6, '#d9a05b', '#7a4a1f', 1); circle(ctx, cx - 1.5, cy, .9, '#4a2a12'); circle(ctx, cx + 1.6, cy - .4, .9, '#4a2a12'); }
+  ctx.restore();
+}
 function drawMapKitten(u, v) {
   const z = cam.z, [x, y] = uvS(u, v), s = z * .45, ph = (S.T || 0);
   ctx.save(); ctx.translate(x, y); ctx.scale(s, s); ctx.lineJoin = 'round';

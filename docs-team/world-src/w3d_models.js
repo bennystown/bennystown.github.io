@@ -181,6 +181,18 @@ function W3DModels() {
     for (const yy of [.46, .38, .3]) B.sphere(x, yy, z + (yy > .4 ? .135 : yy > .33 ? .14 : .17), .016, '#1b1728', { detail: 0 });
   };
 
+  /* --- poll win 2.12.: fire pit (stone ring, logs, flames) --- */
+  M.firePit = (B, x, z) => {
+    for (let k = 0; k < 12; k++) { const a = k / 12 * 6.2832; B.sphere(x + Math.cos(a) * .3, .04, z + Math.sin(a) * .3, .07, k % 2 ? '#a59c8c' : '#8f877a', { s: [1, .7, 1], detail: 1 }); }
+    B.cyl(x, z, .26, .0, .02, 14, '#3a332d');
+    B.tube([x - .18, .07, z - .05], [x + .18, .07, z + .05], .035, '#6b4a2b', { n: 6 }); B.tube([x - .05, .08, z - .18], [x + .05, .08, z + .18], .035, '#7a5532', { n: 6 });
+    B.sphere(x, .1, z, .13, '#ffc85a', { s: [1, .6, 1] }); B.cone(x, z, .12, 0, .08, .32, 9, '#ffc85a'); B.cone(x + .015, z + .01, .085, 0, .09, .25, 8, '#ffe27a'); B.cone(x, z + .02, .045, 0, .1, .18, 7, '#fff3b0'); for (let k = 0; k < 5; k++) { const a = k * 1.257 + .3; B.cone(x + Math.cos(a) * .09, z + Math.sin(a) * .09, .05, 0, .06, .2 + (k % 2) * .06, 6, k % 2 ? '#ffe27a' : '#ffc85a'); }
+  };
+  M.cookies = (B, x, z) => {
+    B.cyl(x, z, .03, 0, .32, 8, '#6b4a2b'); B.cyl(x, z, .16, .32, .35, 16, '#8a5a32'); B.cyl(x, z, .11, .35, .36, 16, '#ffffff');
+    for (const [dx, dz] of [[-.04, -.03], [.04, -.02], [0, .04], [-.02, .0]]) B.cyl(x + dx, z + dz, .035, .36, .375, 10, '#d9a05b');
+  };
+
   /* --- Benny's tent (ridge tent, front door towards +z) --- */
   M.tent = (B, x, z, ry) => { B.push(x, 0, z, ry);
     const w = .34, l = .36, h = .72, hb = .6;
