@@ -1147,6 +1147,17 @@ function drawMapCookies(u, v) {   // advent door 2: a little table with a plate 
   for (const [cx, cy] of [[-6, -33], [5, -34], [0, -30.5], [-1, -37]]) { ellipse(ctx, cx, cy, 5, 2.6, '#d9a05b', '#7a4a1f', 1); circle(ctx, cx - 1.5, cy, .9, '#4a2a12'); circle(ctx, cx + 1.6, cy - .4, .9, '#4a2a12'); }
   ctx.restore();
 }
+function drawMapSledHill(u, v) {   // advent door 3: a little sled hill (in every district)
+  const z = cam.z; if (z < .22) return; const [x, y] = uvS(u, v), s = z * .9;
+  ctx.save(); ctx.translate(x, y); ctx.scale(s, s); ctx.lineJoin = 'round';
+  ellipse(ctx, 6, 6, 92, 34, 'rgba(0,0,0,.16)');
+  ctx.beginPath(); ctx.moveTo(-90, 0); ctx.quadraticCurveTo(-40, -6, -18, -58); ctx.quadraticCurveTo(0, -72, 20, -58); ctx.quadraticCurveTo(46, -10, 90, 0); ctx.quadraticCurveTo(0, 34, -90, 0); ctx.closePath();
+  const g = ctx.createLinearGradient(0, -70, 0, 20); g.addColorStop(0, '#ffffff'); g.addColorStop(1, '#cdd9ee'); ctx.fillStyle = g; ctx.fill(); ctx.strokeStyle = '#1b1728'; ctx.lineWidth = 2; ctx.stroke();
+  ctx.strokeStyle = 'rgba(120,150,200,.7)'; ctx.lineWidth = 1.6; for (const o of [-4, 4]) { ctx.beginPath(); ctx.moveTo(o - 2, -64); ctx.quadraticCurveTo(o + 28, -20, o + 70, 8); ctx.stroke(); }
+  ctx.save(); ctx.translate(40, -16); ctx.rotate(.45); rrect(ctx, -12, -6, 24, 8, 3); ctx.fillStyle = '#e74c3c'; ctx.fill(); ctx.strokeStyle = '#1b1728'; ctx.lineWidth = 1.4; ctx.stroke(); line(ctx, -12, 4, 14, 4, '#1b1728', 1.6); ctx.restore();
+  line(ctx, 0, -66, 0, -98, '#6b4a2b', 2.2); ctx.beginPath(); ctx.moveTo(0, -98); ctx.lineTo(18, -92); ctx.lineTo(0, -86); ctx.closePath(); ctx.fillStyle = '#ffd23f'; ctx.fill(); ctx.strokeStyle = '#1b1728'; ctx.lineWidth = 1.2; ctx.stroke();
+  ctx.restore();
+}
 function drawMapKitten(u, v) {
   const z = cam.z, [x, y] = uvS(u, v), s = z * .45, ph = (S.T || 0);
   ctx.save(); ctx.translate(x, y); ctx.scale(s, s); ctx.lineJoin = 'round';
@@ -1227,10 +1238,10 @@ function tag(x, y, label, col, alpha, prog) {
 /* ===================== BENNY'S TOWN — "Find your house" ===================== */
 /* ---- DATA: update this block every day (move-in order = tenant number) ---- */
 const TOWN = {
-  day: 16,
+  day: 21,
   milestones: { park: true, townHall: true, tent: true, van: true, lights: true, cabin: true, kitten: true, plow: true, salt: true, xmasLights: true, firePit: true },   // 500 followers = park, 1,000 followers = town hall + market (switch on after the video)
   startDate: '2026-11-14',   // date of Day 1 (move-in dates are counted from here)
-  bankCents: 39370,         // Benny's bank in cents (e.g. 210 = €2.10)
+  bankCents: 40570,         // Benny's bank in cents (e.g. 210 = €2.10)
   ogLimit: 100,           // first X tenants get the OG crown
   tiktokUrl: 'https://www.tiktok.com/@bennys.town',
   // optional per tenant: color: cream | lightblue | pink | mint | sand | grey | yellowpurple | blue | red | lavender | peach | white
@@ -7724,6 +7735,126 @@ const TOWN = {
     { name: "leow122014", day: 16, a: "Leo" },
     { name: "nuj00001", day: 16, a: "Octa:___" },
     { name: "lilinkqqq0", day: 16, a: "𐙚 𝚕𝚒𝚗𝚔𝚚𝚚𝚚 𐙚" },
+    { name: "lukabiker12", day: 17, nick: "⃟" },
+    { name: "astrokiki130ngc_1499", day: 17, nick: "ΛstroKiki_130/NGC" },
+    { name: "bowe..da", day: 17, nick: "Bowe.da" },
+    { name: "ollie.barr2", day: 17 },
+    { name: "keigan.thompson1", day: 17, nick: "Keigan Thompson" },
+    { name: "beez.ac.offical", day: 17 },
+    { name: "wardog016", day: 17, nick: "bigyó the hungarian dog" },
+    { name: "reggiedavidstillx", day: 17 },
+    { name: "szypv", day: 17 },
+    { name: "hrryda.kommun", day: 17, nick: "Charlie" },
+    { name: "tikikitikiki_41", day: 17, nick: "nikitiki" },
+    { name: "m.i.c.h.i...o.n", day: 17, nick: "echter-Igel5" },
+    { name: "olssonminonna", day: 17, nick: ".M. :) 🇸🇪✨✨" },
+    { name: "mister_pollo_re", day: 17 },
+    { name: "joshua.bailey36", day: 17, nick: "Joshua Bailey" },
+    { name: "average_foxboy", day: 17 },
+    { name: "davisti", day: 17 },
+    { name: "sonic00768", day: 17, nick: "sonic007☠️" },
+    { name: "cola_696", day: 17, nick: "kris dreemurr" },
+    { name: "my004973", day: 18, nick: "my" },
+    { name: "user4431121261500", day: 18, nick: "Δημήτρης Κομπογιαννης" },
+    { name: "youssef.ibrahim5456", day: 18, nick: "Youssef Ibrahim" },
+    { name: "amal.chaudhary25", day: 18, nick: "alina" },
+    { name: "batman_lover135", day: 18, nick: "★˚꩜｡𝙱𝚊𝚝𝚖𝚊𝚗˚꩜｡★" },
+    { name: "logan.knight37", day: 18, nick: "Logan Knight" },
+    { name: "fili00001", day: 18, nick: "Twitch filippofn000" },
+    { name: "finlay.playzzzzz", day: 18, nick: "☃️༺𝐟𝐢𝐧𝐥𝐚𝐲༻☃️" },
+    { name: "wegobaxk", day: 18, nick: "🫴" },
+    { name: "lynnshelton777", day: 18, nick: "invincible edits" },
+    { name: "gillaboi5", day: 18, nick: "gillaboi" },
+    { name: "ning18078", day: 18, nick: "ning18" },
+    { name: "wepazzo", day: 18 },
+    { name: "xander9729", day: 18, nick: "xander" },
+    { name: "kevi4373", day: 18, nick: "★𝒦ℯ𝓋𝒾𝓃★" },
+    { name: "gift.diamond662", day: 18, nick: "noob hacker TV show" },
+    { name: "iliyan_00", day: 18, nick: "iliyan_gorgiev" },
+    { name: "brooke_vrgorillatag", day: 18, nick: "Brookevr" },
+    { name: "odchod106", day: 18, nick: "R ixo P bas" },
+    { name: "tutakalu", day: 18, nick: "Precious Kalu & Tuta Kalu" },
+    { name: "interistaforzainter", day: 18, nick: "Interista💙🖤" },
+    { name: "minimackieran", day: 18 },
+    { name: "xxdani_ciaoxx", day: 18, nick: "Ella&Marvin" },
+    { name: "ninagabri7", day: 18, nick: "🧸" },
+    { name: "t.gale_fan", day: 18, nick: "bwfc-fan" },
+    { name: "leons.kennedy101", day: 18, nick: "Leon S. Kennedy" },
+    { name: "flowers31160", day: 18, nick: "mint" },
+    { name: "night_owls00", day: 18, nick: "NIGHT OWLS" },
+    { name: "huddyedits7", day: 18, nick: "F1 fan🏁" },
+    { name: "idk311063", day: 18, nick: "idk" },
+    { name: "ekem_58", day: 18, nick: "ekem_5" },
+    { name: "c.ob36", day: 18, nick: "The muffin boy" },
+    { name: "jjstaeumateam", day: 18, nick: "🦈Sharky🦈" },
+    { name: "aayushmaan954", day: 19, nick: "AAYUSHMAAN" },
+    { name: "strawberry7052010", day: 19, nick: "ST4RL1GHT..." },
+    { name: "pancake.hi", day: 19, nick: "Charlie Does Snacks" },
+    { name: "ighru4", day: 19, nick: "Mila༻✧" },
+    { name: ".sirud", day: 19, nick: "SIRUD" },
+    { name: "calafiorisleftpinkfinger", day: 19, nick: "Calafioris left pinky finger" },
+    { name: "ikenna2382", day: 19, nick: "Ikenna" },
+    { name: "jack_2_14", day: 19, nick: "vagathor" },
+    { name: "miaomiaomxbr", day: 19, nick: "miaomiao" },
+    { name: "ytrraierl7t", day: 19, nick: "Fly_by_g2 ultra" },
+    { name: "bmf.cadz", day: 19 },
+    { name: "layan_6360", day: 19, nick: "Lilli" },
+    { name: "gojo_edit133", day: 19, nick: "Gojo_edit" },
+    { name: "averagebuckroo", day: 19, nick: "averagebuckrooaveragebuckrooAuch folgen" },
+    { name: "woper.king.2026", day: 19, nick: "Sigma čivava 2027woper.king.2026Auch folgen" },
+    { name: "nikolrosehuzarik1", day: 19, nick: "{𝕟𝕚𝕜𝕠𝕝}" },
+    { name: "firex94949", day: 19, nick: "FireX" },
+    { name: "sunsetstar10", day: 19, nick: "𝓤𝓷𝓴𝓷𝓸𝔀𝓮𝓷𝜗ৎ" },
+    { name: "davebutjolly", day: 19, nick: "☃️🌲-{𝓓𝓪𝓿𝓲𝓭 •_•}-🌲☃️🇹🇩" },
+    { name: "gamerolly5", day: 19 },
+    { name: "ionutfreem", day: 19 },
+    { name: "levente982", day: 19, nick: "Levente" },
+    { name: "igi7701", day: 19, nick: "igor" },
+    { name: "remalakaeleos", day: 19, nick: "Remalaka" },
+    { name: "funnythemimicroblox1", day: 19, nick: "hakis" },
+    { name: "emls115", day: 19, nick: "🇱🇻plunger man videos🇱🇻" },
+    { name: "igord870", day: 19 },
+    { name: "gombos.cristian", day: 19, nick: "Gombos Cristian" },
+    { name: "kacperiwaski53", day: 19 },
+    { name: "elei.s3", day: 19, nick: "Elei s" },
+    { name: "jov9500", day: 19, nick: "Jovi" },
+    { name: "luki134137", day: 19, nick: "1close" },
+    { name: "project.toons", day: 20, nick: "Project Toons" },
+    { name: "mate_a_buszspotter", day: 20, nick: "🚌Máté Buszspotter 🚌📸✨" },
+    { name: "eric.pintea", day: 20, nick: "Eric Pintea" },
+    { name: "trickster5171", day: 20, nick: "Trickster" },
+    { name: "brandon.tait2", day: 20, nick: "Brandon Tait" },
+    { name: "rhys.house5", day: 20, nick: "Rhys 🔵🐦" },
+    { name: "bulkyguy0", day: 20, nick: "ChunkyMcMorgan" },
+    { name: "chinese.kid1", day: 20, nick: "chinese kid👉😑" },
+    { name: "h4vr_mystic", day: 20 },
+    { name: "lukasruokus", day: 20, nick: "Nugget" },
+    { name: "jemalis__", day: 20, nick: "Twixas" },
+    { name: "domantas.miseviiu5", day: 20, nick: "👽" },
+    { name: "iminyourshowerrn", day: 20, nick: "BBQ _VR_Apepoint" },
+    { name: "doctor_doom03", day: 20, nick: "Doctor_Doom" },
+    { name: "user12345143257", day: 20, nick: "￴ ￴ ￴ ￴ ￴ ￴ ￴ ￴ ￴ ￴ ￴ ￴￴ ￴ ￴" },
+    { name: "action_ribbits", day: 20 },
+    { name: "max_verstappen750", day: 20, nick: "DDST9" },
+    { name: "whosfilipekyo", day: 20 },
+    { name: "calell43", day: 20, nick: "Calell" },
+    { name: "theodor.hajduk", day: 20, nick: "Bro" },
+    { name: "a1ex1647", day: 20, nick: "IDK🧟‍♂️" },
+    { name: "nick_charmeleon", day: 20, nick: "𝓝𝓲𝓬𝓴🎧🌻" },
+    { name: "dadex4955", day: 20, nick: "Dadex⚽🥇:)" },
+    { name: "noob6064", day: 20, nick: "Memz" },
+    { name: "alf43118", day: 20, nick: "alfie" },
+    { name: "novaria_86", day: 21, nick: "こskyに" },
+    { name: "omena.king", day: 21, nick: "omena" },
+    { name: "bananaik_", day: 21, nick: "Bananik" },
+    { name: "fabsan131", day: 21, nick: "Fabsan13" },
+    { name: "morganapperley", day: 21, nick: "Morgan" },
+    { name: "ahhcheekyboy1", day: 21, nick: "ahh cheeky boy" },
+    { name: "dominik.kret", day: 21, nick: "notification" },
+    { name: "n0t_vnc3", day: 21, nick: "♤♛⋆༺𝖁𝕴𝕹𝕮𝕰𝕹𝕿༻⋆♛♤" },
+    { name: "bluebucketheadguy", day: 21 },
+    { name: "oliverhagendam", day: 21, nick: "oliver" },
+    { name: "isaac_g956", day: 21, nick: "Little doggy" },
   ],
 };
 
@@ -8435,6 +8566,7 @@ function worldObjs(objs, movers) {
   if (adventDay() >= 1) { const u = C2[0] + Math.cos(2.35) * 1.75, v = C2[1] + Math.sin(2.35) * 1.75; objs.push({ d: u + v + .2, f: () => drawMapSnowman(u, v) }); }
   if (TOWN.milestones.firePit) { const u = C2[0] + Math.cos(5.49) * 1.75, v = C2[1] + Math.sin(5.49) * 1.75; objs.push({ d: u + v + .2, f: () => drawMapFirePit(u, v) }); }
   if (adventDay() >= 2) { const u = C2[0] + Math.cos(4.75) * 2.0, v = C2[1] + Math.sin(4.75) * 2.0; objs.push({ d: u + v + .2, f: () => drawMapCookies(u, v) }); }
+  if (adventDay() >= 3) { const u = C2[0] + Math.cos(1.75) * 1.9, v = C2[1] + Math.sin(1.75) * 1.9; objs.push({ d: u + v + .2, f: () => drawMapSledHill(u, v) }); }
   bridgeObjs(objs);
   // the Old Town centre — the same objects as the live site
   objs.push({ d: 21, f: () => drawPlayground(14.0, 7.2) }); objs.push({ d: 21.6, f: () => drawBench(15.4, 6.6) }); objs.push({ d: 20.2, f: () => drawBench(17.3, 3.0) });
@@ -8451,6 +8583,7 @@ function worldObjs(objs, movers) {
   if (adventDay() >= 1) objs.push({ d: 6.2, f: () => drawMapSnowman(2.35, 3.75) });
   if (TOWN.milestones.firePit) objs.push({ d: 6.2, f: () => drawMapFirePit(3.8, 2.3) });
   if (adventDay() >= 2) objs.push({ d: 5.3, f: () => drawMapCookies(3.0, 1.7) });
+  if (adventDay() >= 3) objs.push({ d: 4.2, f: () => drawMapSledHill(1.45, 3.2) });
   marketObjs(objs, 1);
 }
 /* ================= District 3 — fog bank, build animation, drawing ================= */
@@ -8987,6 +9120,13 @@ function W3DModels() {
     for (const [dx, dz] of [[-.04, -.03], [.04, -.02], [0, .04], [-.02, .0]]) B.cyl(x + dx, z + dz, .035, .36, .375, 10, '#d9a05b');
   };
 
+  /* --- advent door 3: sled hill with a sled + flag --- */
+  M.sledHill = (B, x, z) => {
+    B.sphere(x, -.25, z, .7, '#f4f7fb', { s: [1, .75, 1], detail: 2, hull: O * .4 });
+    B.cyl(x, z, .02, .25, .6, 6, '#6b4a2b'); B.tube([x, .58, z], [x + .16, .53, z], .045, '#ffd23f', { n: 4 });
+    B.push(x + .38, .1, z + .25, .6); B.box(-.11, .11, -.05, .05, 0, .04, '#e74c3c'); B.pop();
+  };
+
   /* --- Benny's tent (ridge tent, front door towards +z) --- */
   M.tent = (B, x, z, ry) => { B.push(x, 0, z, ry);
     const w = .34, l = .36, h = .72, hb = .6;
@@ -9317,6 +9457,7 @@ function build3D() {
   if (adventDay() >= 1) { const u = W.C2[0] + Math.cos(2.35) * 1.75, v = W.C2[1] + Math.sin(2.35) * 1.75; MD.snowman(S1, u, v); circ(u, v, .22); }
   if (TOWN.milestones.firePit) for (const [u, v] of [[3.8, 2.3], [W.C2[0] + Math.cos(5.49) * 1.75, W.C2[1] + Math.sin(5.49) * 1.75]]) { MD.firePit(S1, u, v); circ(u, v, .4); }
   if (adventDay() >= 2) for (const [u, v] of [[3.0, 1.7], [W.C2[0] + Math.cos(4.75) * 2.0, W.C2[1] + Math.sin(4.75) * 2.0]]) { MD.cookies(S1, u, v); circ(u, v, .2); }
+  if (adventDay() >= 3) for (const [u, v] of [[1.45, 3.2], [W.C2[0] + Math.cos(1.75) * 1.9, W.C2[1] + Math.sin(1.75) * 1.9]]) { MD.sledHill(S1, u, v); circ(u, v, .5); }
   const TH = MD.townHall(S1, TQS); addClocks(TH.clocks, TH.clockR); rect(1.15, 14.55, 4.85, 16.85);
   [[0.95, 16.95, '#ff8a3d'], [2.0, 16.95, '#4da3ff'], [4.1, 16.95, '#3ddc84'], [5.15, 16.95, '#e2483a']].forEach(([u, v, c]) => { MD.hallStall(S1, u, v, c); rect(u - .17, v - .12, u + .17, v + .16); });
   MD.swing(S1, 14.0, 7.2, Math.PI / 4); rect(13.75, 7.0, 14.25, 7.4);

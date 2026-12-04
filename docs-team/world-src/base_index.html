@@ -1067,6 +1067,17 @@ function drawMapCookies(u, v) {   // advent door 2: a little table with a plate 
   for (const [cx, cy] of [[-6, -33], [5, -34], [0, -30.5], [-1, -37]]) { ellipse(ctx, cx, cy, 5, 2.6, '#d9a05b', '#7a4a1f', 1); circle(ctx, cx - 1.5, cy, .9, '#4a2a12'); circle(ctx, cx + 1.6, cy - .4, .9, '#4a2a12'); }
   ctx.restore();
 }
+function drawMapSledHill(u, v) {   // advent door 3: a little sled hill (in every district)
+  const z = cam.z; if (z < .22) return; const [x, y] = uvS(u, v), s = z * .9;
+  ctx.save(); ctx.translate(x, y); ctx.scale(s, s); ctx.lineJoin = 'round';
+  ellipse(ctx, 6, 6, 92, 34, 'rgba(0,0,0,.16)');
+  ctx.beginPath(); ctx.moveTo(-90, 0); ctx.quadraticCurveTo(-40, -6, -18, -58); ctx.quadraticCurveTo(0, -72, 20, -58); ctx.quadraticCurveTo(46, -10, 90, 0); ctx.quadraticCurveTo(0, 34, -90, 0); ctx.closePath();
+  const g = ctx.createLinearGradient(0, -70, 0, 20); g.addColorStop(0, '#ffffff'); g.addColorStop(1, '#cdd9ee'); ctx.fillStyle = g; ctx.fill(); ctx.strokeStyle = '#1b1728'; ctx.lineWidth = 2; ctx.stroke();
+  ctx.strokeStyle = 'rgba(120,150,200,.7)'; ctx.lineWidth = 1.6; for (const o of [-4, 4]) { ctx.beginPath(); ctx.moveTo(o - 2, -64); ctx.quadraticCurveTo(o + 28, -20, o + 70, 8); ctx.stroke(); }
+  ctx.save(); ctx.translate(40, -16); ctx.rotate(.45); rrect(ctx, -12, -6, 24, 8, 3); ctx.fillStyle = '#e74c3c'; ctx.fill(); ctx.strokeStyle = '#1b1728'; ctx.lineWidth = 1.4; ctx.stroke(); line(ctx, -12, 4, 14, 4, '#1b1728', 1.6); ctx.restore();
+  line(ctx, 0, -66, 0, -98, '#6b4a2b', 2.2); ctx.beginPath(); ctx.moveTo(0, -98); ctx.lineTo(18, -92); ctx.lineTo(0, -86); ctx.closePath(); ctx.fillStyle = '#ffd23f'; ctx.fill(); ctx.strokeStyle = '#1b1728'; ctx.lineWidth = 1.2; ctx.stroke();
+  ctx.restore();
+}
 function drawMapKitten(u, v) {
   const z = cam.z, [x, y] = uvS(u, v), s = z * .45, ph = (S.T || 0);
   ctx.save(); ctx.translate(x, y); ctx.scale(s, s); ctx.lineJoin = 'round';

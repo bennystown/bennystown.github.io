@@ -193,6 +193,13 @@ function W3DModels() {
     for (const [dx, dz] of [[-.04, -.03], [.04, -.02], [0, .04], [-.02, .0]]) B.cyl(x + dx, z + dz, .035, .36, .375, 10, '#d9a05b');
   };
 
+  /* --- advent door 3: sled hill with a sled + flag --- */
+  M.sledHill = (B, x, z) => {
+    B.sphere(x, -.25, z, .7, '#f4f7fb', { s: [1, .75, 1], detail: 2, hull: O * .4 });
+    B.cyl(x, z, .02, .25, .6, 6, '#6b4a2b'); B.tube([x, .58, z], [x + .16, .53, z], .045, '#ffd23f', { n: 4 });
+    B.push(x + .38, .1, z + .25, .6); B.box(-.11, .11, -.05, .05, 0, .04, '#e74c3c'); B.pop();
+  };
+
   /* --- Benny's tent (ridge tent, front door towards +z) --- */
   M.tent = (B, x, z, ry) => { B.push(x, 0, z, ry);
     const w = .34, l = .36, h = .72, hb = .6;

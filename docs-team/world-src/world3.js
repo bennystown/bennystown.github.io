@@ -556,6 +556,7 @@ function worldObjs(objs, movers) {
   if (adventDay() >= 1) { const u = C2[0] + Math.cos(2.35) * 1.75, v = C2[1] + Math.sin(2.35) * 1.75; objs.push({ d: u + v + .2, f: () => drawMapSnowman(u, v) }); }
   if (TOWN.milestones.firePit) { const u = C2[0] + Math.cos(5.49) * 1.75, v = C2[1] + Math.sin(5.49) * 1.75; objs.push({ d: u + v + .2, f: () => drawMapFirePit(u, v) }); }
   if (adventDay() >= 2) { const u = C2[0] + Math.cos(4.75) * 2.0, v = C2[1] + Math.sin(4.75) * 2.0; objs.push({ d: u + v + .2, f: () => drawMapCookies(u, v) }); }
+  if (adventDay() >= 3) { const u = C2[0] + Math.cos(1.75) * 1.9, v = C2[1] + Math.sin(1.75) * 1.9; objs.push({ d: u + v + .2, f: () => drawMapSledHill(u, v) }); }
   bridgeObjs(objs);
   // the Old Town centre — the same objects as the live site
   objs.push({ d: 21, f: () => drawPlayground(14.0, 7.2) }); objs.push({ d: 21.6, f: () => drawBench(15.4, 6.6) }); objs.push({ d: 20.2, f: () => drawBench(17.3, 3.0) });
@@ -572,6 +573,7 @@ function worldObjs(objs, movers) {
   if (adventDay() >= 1) objs.push({ d: 6.2, f: () => drawMapSnowman(2.35, 3.75) });
   if (TOWN.milestones.firePit) objs.push({ d: 6.2, f: () => drawMapFirePit(3.8, 2.3) });
   if (adventDay() >= 2) objs.push({ d: 5.3, f: () => drawMapCookies(3.0, 1.7) });
+  if (adventDay() >= 3) objs.push({ d: 4.2, f: () => drawMapSledHill(1.45, 3.2) });
   marketObjs(objs, 1);
 }
 /* ================= District 3 — fog bank, build animation, drawing ================= */
