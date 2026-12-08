@@ -1078,6 +1078,48 @@ function drawMapSledHill(u, v) {   // advent door 3: a little sled hill (in ever
   line(ctx, 0, -66, 0, -98, '#6b4a2b', 2.2); ctx.beginPath(); ctx.moveTo(0, -98); ctx.lineTo(18, -92); ctx.lineTo(0, -86); ctx.closePath(); ctx.fillStyle = '#ffd23f'; ctx.fill(); ctx.strokeStyle = '#1b1728'; ctx.lineWidth = 1.2; ctx.stroke();
   ctx.restore();
 }
+function drawStocking(h, sx, sy, zz) {   // advent door 5: a stocking on every house
+  const st = STY[styleOf(h.v)], f = st.f, hw = TW / 2 * zz, hh = TH / 2 * zz, H = st.wall * zz, x = sx + f * hw * .55, y = sy + f * hh * .45 - H * .62, k = zz * .9;
+  ctx.save(); ctx.translate(x, y); ctx.scale(k, k); ctx.lineJoin = 'round';
+  ctx.beginPath(); ctx.moveTo(-3, 0); ctx.lineTo(3, 0); ctx.lineTo(3, 8); ctx.lineTo(7, 11); ctx.lineTo(5, 14); ctx.lineTo(-3, 11); ctx.closePath(); ctx.fillStyle = '#e03a3a'; ctx.fill(); ctx.strokeStyle = '#1b1728'; ctx.lineWidth = 1; ctx.stroke();
+  ctx.fillStyle = '#ffffff'; ctx.fillRect(-3.6, -1.5, 7.2, 3); ctx.restore();
+}
+function drawMapMusic(u, v) {   // advent door 4: a gramophone playing Christmas music
+  const z = cam.z; if (z < .25) return; const [x, y] = uvS(u, v), s = z * .9, t = S.T || 0;
+  ctx.save(); ctx.translate(x, y); ctx.scale(s, s); ellipse(ctx, 0, 2, 22, 8, 'rgba(0,0,0,.18)');
+  rrect(ctx, -16, -20, 32, 20, 3); ctx.fillStyle = '#7a4a24'; ctx.fill(); ctx.strokeStyle = '#1b1728'; ctx.lineWidth = 1.5; ctx.stroke();
+  line(ctx, 4, -20, 10, -38, '#c9a227', 3); ctx.beginPath(); ctx.moveTo(6, -36); ctx.lineTo(30, -62); ctx.lineTo(40, -40); ctx.closePath(); ctx.fillStyle = '#e8c547'; ctx.fill(); ctx.stroke();
+  for (let q = 0; q < 3; q++) { const p = (t * .4 + q / 3) % 1; ctx.globalAlpha = Math.sin(p * Math.PI); txt(q % 2 ? '♪' : '♫', 34 + Math.sin(p * 6 + q) * 8, -58 - p * 50, 16, '#1b1728', 'center', 'middle'); ctx.globalAlpha = 1; }
+  ctx.restore();
+}
+function drawMapSleigh(u, v) {   // advent door 6: St. Nicholas left his sleigh full of gifts
+  const z = cam.z; if (z < .25) return; const [x, y] = uvS(u, v), s = z * .9;
+  ctx.save(); ctx.translate(x, y); ctx.scale(s, s); ctx.lineJoin = 'round'; ellipse(ctx, 0, 4, 36, 10, 'rgba(0,0,0,.18)');
+  ctx.strokeStyle = '#c9a227'; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(-30, 2); ctx.lineTo(26, 2); ctx.quadraticCurveTo(38, 2, 36, -8); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(-28, -4); ctx.lineTo(-30, -28); ctx.quadraticCurveTo(-24, -34, -18, -26); ctx.lineTo(18, -22); ctx.lineTo(24, -4); ctx.closePath(); ctx.fillStyle = '#c0392b'; ctx.fill(); ctx.strokeStyle = '#1b1728'; ctx.lineWidth = 1.6; ctx.stroke();
+  circle(ctx, -4, -34, 14, '#8a5a32', '#1b1728', 1.4); rrect(ctx, 6, -38, 14, 14, 2); ctx.fillStyle = '#2e8b57'; ctx.fill(); ctx.stroke(); rrect(ctx, -22, -40, 12, 12, 2); ctx.fillStyle = '#4da3ff'; ctx.fill(); ctx.stroke();
+  line(ctx, 13, -38, 13, -24, '#ffd23f', 2); line(ctx, -16, -40, -16, -28, '#ffd23f', 2);
+  ctx.restore();
+}
+function drawMapIce(u, v) {   // advent door 7: an ice sculpture (a big snowflake/star) on a pedestal
+  const z = cam.z; if (z < .25) return; const [x, y] = uvS(u, v), s = z * .9, t = S.T || 0;
+  ctx.save(); ctx.translate(x, y); ctx.scale(s, s); ellipse(ctx, 0, 2, 20, 7, 'rgba(0,0,0,.18)');
+  rrect(ctx, -14, -16, 28, 16, 2); ctx.fillStyle = '#dfe8f5'; ctx.fill(); ctx.strokeStyle = '#1b1728'; ctx.lineWidth = 1.4; ctx.stroke();
+  ctx.save(); ctx.translate(0, -44); ctx.strokeStyle = 'rgba(140,200,255,.95)'; ctx.lineWidth = 6; ctx.lineCap = 'round';
+  for (let k = 0; k < 3; k++) { const a = k * Math.PI / 3; ctx.beginPath(); ctx.moveTo(Math.cos(a) * 24, Math.sin(a) * 24); ctx.lineTo(-Math.cos(a) * 24, -Math.sin(a) * 24); ctx.stroke(); }
+  ctx.strokeStyle = 'rgba(255,255,255,.9)'; ctx.lineWidth = 2; for (let k = 0; k < 3; k++) { const a = k * Math.PI / 3; ctx.beginPath(); ctx.moveTo(Math.cos(a) * 22, Math.sin(a) * 22); ctx.lineTo(-Math.cos(a) * 22, -Math.sin(a) * 22); ctx.stroke(); }
+  ctx.globalAlpha = .5 + .5 * Math.sin(t * 3); circle(ctx, 10, -12, 3, '#ffffff'); ctx.restore(); ctx.restore();
+}
+function drawMapDrinks(u, v) {   // advent door 8: a hot drinks stand
+  const z = cam.z; if (z < .25) return; const [x, y] = uvS(u, v), s = z * .9, t = S.T || 0;
+  ctx.save(); ctx.translate(x, y); ctx.scale(s, s); ctx.lineJoin = 'round'; ellipse(ctx, 0, 3, 34, 10, 'rgba(0,0,0,.18)');
+  rrect(ctx, -28, -30, 56, 30, 3); ctx.fillStyle = '#8a5a32'; ctx.fill(); ctx.strokeStyle = '#1b1728'; ctx.lineWidth = 1.6; ctx.stroke(); rrect(ctx, -30, -34, 60, 6, 2); ctx.fillStyle = '#5a3a1e'; ctx.fill(); ctx.stroke();
+  line(ctx, -26, -34, -26, -62, '#5a3a1e', 3); line(ctx, 26, -34, 26, -62, '#5a3a1e', 3);
+  for (let k = 0; k < 6; k++) { ctx.beginPath(); ctx.moveTo(-32 + k * 11, -62); ctx.lineTo(-21 + k * 11, -62); ctx.lineTo(-21 + k * 11, -54); ctx.quadraticCurveTo(-26.5 + k * 11, -50, -32 + k * 11, -54); ctx.closePath(); ctx.fillStyle = k % 2 ? '#ffffff' : '#e03a3a'; ctx.fill(); ctx.stroke(); }
+  rrect(ctx, -16, -50, 32, 10, 2); ctx.fillStyle = '#fff3c4'; ctx.fill(); ctx.stroke(); txt('☕ COCOA', 0, -45, 7, '#7a3a12', 'center', 'middle');
+  for (const cx of [-12, 0, 12]) { rrect(ctx, cx - 4, -42, 8, 8, 2); ctx.fillStyle = '#ffffff'; ctx.fill(); ctx.stroke(); const p = (t * .5 + cx * .03) % 1; ctx.globalAlpha = (1 - p) * .7; circle(ctx, cx + Math.sin(p * 6) * 2, -46 - p * 18, 2.4, '#ffffff'); ctx.globalAlpha = 1; }
+  ctx.restore();
+}
 function drawMapKitten(u, v) {
   const z = cam.z, [x, y] = uvS(u, v), s = z * .45, ph = (S.T || 0);
   ctx.save(); ctx.translate(x, y); ctx.scale(s, s); ctx.lineJoin = 'round';

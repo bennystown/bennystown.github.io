@@ -1158,6 +1158,48 @@ function drawMapSledHill(u, v) {   // advent door 3: a little sled hill (in ever
   line(ctx, 0, -66, 0, -98, '#6b4a2b', 2.2); ctx.beginPath(); ctx.moveTo(0, -98); ctx.lineTo(18, -92); ctx.lineTo(0, -86); ctx.closePath(); ctx.fillStyle = '#ffd23f'; ctx.fill(); ctx.strokeStyle = '#1b1728'; ctx.lineWidth = 1.2; ctx.stroke();
   ctx.restore();
 }
+function drawStocking(h, sx, sy, zz) {   // advent door 5: a stocking on every house
+  const st = STY[styleOf(h.v)], f = st.f, hw = TW / 2 * zz, hh = TH / 2 * zz, H = st.wall * zz, x = sx + f * hw * .55, y = sy + f * hh * .45 - H * .62, k = zz * .9;
+  ctx.save(); ctx.translate(x, y); ctx.scale(k, k); ctx.lineJoin = 'round';
+  ctx.beginPath(); ctx.moveTo(-3, 0); ctx.lineTo(3, 0); ctx.lineTo(3, 8); ctx.lineTo(7, 11); ctx.lineTo(5, 14); ctx.lineTo(-3, 11); ctx.closePath(); ctx.fillStyle = '#e03a3a'; ctx.fill(); ctx.strokeStyle = '#1b1728'; ctx.lineWidth = 1; ctx.stroke();
+  ctx.fillStyle = '#ffffff'; ctx.fillRect(-3.6, -1.5, 7.2, 3); ctx.restore();
+}
+function drawMapMusic(u, v) {   // advent door 4: a gramophone playing Christmas music
+  const z = cam.z; if (z < .25) return; const [x, y] = uvS(u, v), s = z * .9, t = S.T || 0;
+  ctx.save(); ctx.translate(x, y); ctx.scale(s, s); ellipse(ctx, 0, 2, 22, 8, 'rgba(0,0,0,.18)');
+  rrect(ctx, -16, -20, 32, 20, 3); ctx.fillStyle = '#7a4a24'; ctx.fill(); ctx.strokeStyle = '#1b1728'; ctx.lineWidth = 1.5; ctx.stroke();
+  line(ctx, 4, -20, 10, -38, '#c9a227', 3); ctx.beginPath(); ctx.moveTo(6, -36); ctx.lineTo(30, -62); ctx.lineTo(40, -40); ctx.closePath(); ctx.fillStyle = '#e8c547'; ctx.fill(); ctx.stroke();
+  for (let q = 0; q < 3; q++) { const p = (t * .4 + q / 3) % 1; ctx.globalAlpha = Math.sin(p * Math.PI); txt(q % 2 ? '♪' : '♫', 34 + Math.sin(p * 6 + q) * 8, -58 - p * 50, 16, '#1b1728', 'center', 'middle'); ctx.globalAlpha = 1; }
+  ctx.restore();
+}
+function drawMapSleigh(u, v) {   // advent door 6: St. Nicholas left his sleigh full of gifts
+  const z = cam.z; if (z < .25) return; const [x, y] = uvS(u, v), s = z * .9;
+  ctx.save(); ctx.translate(x, y); ctx.scale(s, s); ctx.lineJoin = 'round'; ellipse(ctx, 0, 4, 36, 10, 'rgba(0,0,0,.18)');
+  ctx.strokeStyle = '#c9a227'; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(-30, 2); ctx.lineTo(26, 2); ctx.quadraticCurveTo(38, 2, 36, -8); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(-28, -4); ctx.lineTo(-30, -28); ctx.quadraticCurveTo(-24, -34, -18, -26); ctx.lineTo(18, -22); ctx.lineTo(24, -4); ctx.closePath(); ctx.fillStyle = '#c0392b'; ctx.fill(); ctx.strokeStyle = '#1b1728'; ctx.lineWidth = 1.6; ctx.stroke();
+  circle(ctx, -4, -34, 14, '#8a5a32', '#1b1728', 1.4); rrect(ctx, 6, -38, 14, 14, 2); ctx.fillStyle = '#2e8b57'; ctx.fill(); ctx.stroke(); rrect(ctx, -22, -40, 12, 12, 2); ctx.fillStyle = '#4da3ff'; ctx.fill(); ctx.stroke();
+  line(ctx, 13, -38, 13, -24, '#ffd23f', 2); line(ctx, -16, -40, -16, -28, '#ffd23f', 2);
+  ctx.restore();
+}
+function drawMapIce(u, v) {   // advent door 7: an ice sculpture (a big snowflake/star) on a pedestal
+  const z = cam.z; if (z < .25) return; const [x, y] = uvS(u, v), s = z * .9, t = S.T || 0;
+  ctx.save(); ctx.translate(x, y); ctx.scale(s, s); ellipse(ctx, 0, 2, 20, 7, 'rgba(0,0,0,.18)');
+  rrect(ctx, -14, -16, 28, 16, 2); ctx.fillStyle = '#dfe8f5'; ctx.fill(); ctx.strokeStyle = '#1b1728'; ctx.lineWidth = 1.4; ctx.stroke();
+  ctx.save(); ctx.translate(0, -44); ctx.strokeStyle = 'rgba(140,200,255,.95)'; ctx.lineWidth = 6; ctx.lineCap = 'round';
+  for (let k = 0; k < 3; k++) { const a = k * Math.PI / 3; ctx.beginPath(); ctx.moveTo(Math.cos(a) * 24, Math.sin(a) * 24); ctx.lineTo(-Math.cos(a) * 24, -Math.sin(a) * 24); ctx.stroke(); }
+  ctx.strokeStyle = 'rgba(255,255,255,.9)'; ctx.lineWidth = 2; for (let k = 0; k < 3; k++) { const a = k * Math.PI / 3; ctx.beginPath(); ctx.moveTo(Math.cos(a) * 22, Math.sin(a) * 22); ctx.lineTo(-Math.cos(a) * 22, -Math.sin(a) * 22); ctx.stroke(); }
+  ctx.globalAlpha = .5 + .5 * Math.sin(t * 3); circle(ctx, 10, -12, 3, '#ffffff'); ctx.restore(); ctx.restore();
+}
+function drawMapDrinks(u, v) {   // advent door 8: a hot drinks stand
+  const z = cam.z; if (z < .25) return; const [x, y] = uvS(u, v), s = z * .9, t = S.T || 0;
+  ctx.save(); ctx.translate(x, y); ctx.scale(s, s); ctx.lineJoin = 'round'; ellipse(ctx, 0, 3, 34, 10, 'rgba(0,0,0,.18)');
+  rrect(ctx, -28, -30, 56, 30, 3); ctx.fillStyle = '#8a5a32'; ctx.fill(); ctx.strokeStyle = '#1b1728'; ctx.lineWidth = 1.6; ctx.stroke(); rrect(ctx, -30, -34, 60, 6, 2); ctx.fillStyle = '#5a3a1e'; ctx.fill(); ctx.stroke();
+  line(ctx, -26, -34, -26, -62, '#5a3a1e', 3); line(ctx, 26, -34, 26, -62, '#5a3a1e', 3);
+  for (let k = 0; k < 6; k++) { ctx.beginPath(); ctx.moveTo(-32 + k * 11, -62); ctx.lineTo(-21 + k * 11, -62); ctx.lineTo(-21 + k * 11, -54); ctx.quadraticCurveTo(-26.5 + k * 11, -50, -32 + k * 11, -54); ctx.closePath(); ctx.fillStyle = k % 2 ? '#ffffff' : '#e03a3a'; ctx.fill(); ctx.stroke(); }
+  rrect(ctx, -16, -50, 32, 10, 2); ctx.fillStyle = '#fff3c4'; ctx.fill(); ctx.stroke(); txt('☕ COCOA', 0, -45, 7, '#7a3a12', 'center', 'middle');
+  for (const cx of [-12, 0, 12]) { rrect(ctx, cx - 4, -42, 8, 8, 2); ctx.fillStyle = '#ffffff'; ctx.fill(); ctx.stroke(); const p = (t * .5 + cx * .03) % 1; ctx.globalAlpha = (1 - p) * .7; circle(ctx, cx + Math.sin(p * 6) * 2, -46 - p * 18, 2.4, '#ffffff'); ctx.globalAlpha = 1; }
+  ctx.restore();
+}
 function drawMapKitten(u, v) {
   const z = cam.z, [x, y] = uvS(u, v), s = z * .45, ph = (S.T || 0);
   ctx.save(); ctx.translate(x, y); ctx.scale(s, s); ctx.lineJoin = 'round';
@@ -8534,7 +8576,7 @@ function worldObjs(objs, movers) {
     if (h.vip) { if (inB(h.oi, h.oj)) objs.push({ d: h.oi + h.oj, f: () => drawMovedSign(h, z) }); if (inB(h.i, h.j)) objs.push({ d: h.vip.u0 + h.vip.v0 + h.vip.s[0] + h.vip.s[1] - .6, f: () => drawVIPHouse(h, z) }); continue; }
     if (!inB(h.i, h.j)) continue; const [sx, sy] = uvS(h.i, h.j);
     const fade = sel && h !== sel && Math.hypot(h.i - sel.i, h.j - sel.j) < 1.9 && h.i + h.j > sel.i + sel.j;
-    objs.push({ d: h.i + h.j, f: () => { const sp_ = sprite(h.v, lo), bk = h.bt ? eBack(clamp((S.T - h.bt) / .9, 0, 1)) : 1; if (bk <= .01) return; const dw = h.gd >= 10 && z > .14 && !fade ? driveway(h) : null; if (z > .14 && (tierOf(h) >= 2 || dw) && !fade) drawFence('back', h, z); const k = z / sp_.sc * bk; ctx.save(); if (fade) ctx.globalAlpha = .35; ctx.translate(sx, sy); if (h.flip) ctx.scale(-1, 1); ctx.drawImage(sp_.c, -sp_.ax * k, -sp_.ay * k, sp_.c.width * k, sp_.c.height * k); ctx.restore(); if (z > .22 && !fade && xmasOn()) drawXmasLights(h, sx, sy, z * bk); if (z > .1 && tierOf(h) >= 1 && !fade) { const cl = dw && flowerGap(h, z); drawFlowers(h, z); if (cl) ctx.restore(); } if (dw) { drawDriveway(h, z); drawGate(h, z); } else if (z > .14 && tierOf(h) >= 2 && !fade) drawFence('front', h, z); if (h.trophy && !fade) drawTrophy(h, z); if (h.catbed && !fade) drawHouseCatBed(h, z); if (h.sup && !fade) drawSupporter(h, z); } }); }
+    objs.push({ d: h.i + h.j, f: () => { const sp_ = sprite(h.v, lo), bk = h.bt ? eBack(clamp((S.T - h.bt) / .9, 0, 1)) : 1; if (bk <= .01) return; const dw = h.gd >= 10 && z > .14 && !fade ? driveway(h) : null; if (z > .14 && (tierOf(h) >= 2 || dw) && !fade) drawFence('back', h, z); const k = z / sp_.sc * bk; ctx.save(); if (fade) ctx.globalAlpha = .35; ctx.translate(sx, sy); if (h.flip) ctx.scale(-1, 1); ctx.drawImage(sp_.c, -sp_.ax * k, -sp_.ay * k, sp_.c.width * k, sp_.c.height * k); ctx.restore(); if (z > .22 && !fade && xmasOn()) drawXmasLights(h, sx, sy, z * bk); if (z > .32 && !fade && adventDay() >= 5) drawStocking(h, sx, sy, z * bk); if (z > .1 && tierOf(h) >= 1 && !fade) { const cl = dw && flowerGap(h, z); drawFlowers(h, z); if (cl) ctx.restore(); } if (dw) { drawDriveway(h, z); drawGate(h, z); } else if (z > .14 && tierOf(h) >= 2 && !fade) drawFence('front', h, z); if (h.trophy && !fade) drawTrophy(h, z); if (h.catbed && !fade) drawHouseCatBed(h, z); if (h.sup && !fade) drawSupporter(h, z); } }); }
   vipObjs(objs, inB); boardObjs(objs, inB);
   if (movers !== false) carObjs(objs);
   d3Objs(objs, inB);
@@ -8567,6 +8609,7 @@ function worldObjs(objs, movers) {
   if (TOWN.milestones.firePit) { const u = C2[0] + Math.cos(5.49) * 1.75, v = C2[1] + Math.sin(5.49) * 1.75; objs.push({ d: u + v + .2, f: () => drawMapFirePit(u, v) }); }
   if (adventDay() >= 2) { const u = C2[0] + Math.cos(4.75) * 2.0, v = C2[1] + Math.sin(4.75) * 2.0; objs.push({ d: u + v + .2, f: () => drawMapCookies(u, v) }); }
   if (adventDay() >= 3) { const u = C2[0] + Math.cos(1.75) * 1.9, v = C2[1] + Math.sin(1.75) * 1.9; objs.push({ d: u + v + .2, f: () => drawMapSledHill(u, v) }); }
+  for (const [dd, a, r, fn] of [[4, .35, 1.8, drawMapMusic], [6, 1.05, 1.75, drawMapSleigh], [7, 3.85, 1.7, drawMapIce], [8, 3.05, 1.8, drawMapDrinks]]) if (adventDay() >= dd) { const u = C2[0] + Math.cos(a) * r, v = C2[1] + Math.sin(a) * r; objs.push({ d: u + v + .2, f: () => fn(u, v) }); }
   bridgeObjs(objs);
   // the Old Town centre — the same objects as the live site
   objs.push({ d: 21, f: () => drawPlayground(14.0, 7.2) }); objs.push({ d: 21.6, f: () => drawBench(15.4, 6.6) }); objs.push({ d: 20.2, f: () => drawBench(17.3, 3.0) });
@@ -8584,6 +8627,10 @@ function worldObjs(objs, movers) {
   if (TOWN.milestones.firePit) objs.push({ d: 6.2, f: () => drawMapFirePit(3.8, 2.3) });
   if (adventDay() >= 2) objs.push({ d: 5.3, f: () => drawMapCookies(3.0, 1.7) });
   if (adventDay() >= 3) objs.push({ d: 4.2, f: () => drawMapSledHill(1.45, 3.2) });
+  if (adventDay() >= 4) objs.push({ d: 3.7, f: () => drawMapMusic(2.3, 1.4) });
+  if (adventDay() >= 6) objs.push({ d: 3.4, f: () => drawMapSleigh(.95, 1.6) });
+  if (adventDay() >= 7) objs.push({ d: 7.75, f: () => drawMapIce(2.6, 4.7) });
+  if (adventDay() >= 8) objs.push({ d: 7.6, f: () => drawMapDrinks(5.0, 3.5) });
   marketObjs(objs, 1);
 }
 /* ================= District 3 — fog bank, build animation, drawing ================= */
@@ -9127,6 +9174,14 @@ function W3DModels() {
     B.push(x + .38, .1, z + .25, .6); B.box(-.11, .11, -.05, .05, 0, .04, '#e74c3c'); B.pop();
   };
 
+  /* --- advent doors 4-8 --- */
+  M.music = (B, x, z) => { B.box(x - .12, x + .12, z - .1, z + .1, 0, .14, '#7a4a24'); B.tube([x + .03, .14, z], [x + .08, .3, z], .015, '#c9a227', { n: 4 }); B.cone(x + .14, z, .1, .02, .42, .3, 10, '#e8c547'); };
+  M.sleigh = (B, x, z) => { B.box(x - .25, x + .2, z - .12, z + .12, .06, .26, '#c0392b'); B.tube([x - .3, .03, z - .12], [x + .3, .03, z - .12], .015, '#c9a227', { n: 4 }); B.tube([x - .3, .03, z + .12], [x + .3, .03, z + .12], .015, '#c9a227', { n: 4 });
+    B.sphere(x - .05, .34, z, .12, '#8a5a32', { detail: 1 }); B.box(x + .05, x + .17, z - .08, z + .04, .26, .38, '#2e8b57'); };
+  M.ice = (B, x, z) => { B.box(x - .1, x + .1, z - .1, z + .1, 0, .14, '#dfe8f5'); for (let k = 0; k < 3; k++) { const a = k * Math.PI / 3; B.tube([x + Math.cos(a) * .2, .38 + Math.sin(a) * .2, z], [x - Math.cos(a) * .2, .38 - Math.sin(a) * .2, z], .035, '#a8d8ff', { n: 4 }); } };
+  M.drinks = (B, x, z) => { B.box(x - .25, x + .25, z - .14, z + .14, 0, .3, '#8a5a32'); for (const dx of [-.23, .23]) B.cyl(x + dx, z - .12, .02, .3, .58, 6, '#5a3a1e'); B.box(x - .29, x + .29, z - .2, z + .16, .58, .62, '#e03a3a');
+    for (const dx of [-.12, 0, .12]) B.cyl(x + dx, z - .1, .03, .3, .38, 8, '#ffffff'); };
+
   /* --- Benny's tent (ridge tent, front door towards +z) --- */
   M.tent = (B, x, z, ry) => { B.push(x, 0, z, ry);
     const w = .34, l = .36, h = .72, hb = .6;
@@ -9458,6 +9513,8 @@ function build3D() {
   if (TOWN.milestones.firePit) for (const [u, v] of [[3.8, 2.3], [W.C2[0] + Math.cos(5.49) * 1.75, W.C2[1] + Math.sin(5.49) * 1.75]]) { MD.firePit(S1, u, v); circ(u, v, .4); }
   if (adventDay() >= 2) for (const [u, v] of [[3.0, 1.7], [W.C2[0] + Math.cos(4.75) * 2.0, W.C2[1] + Math.sin(4.75) * 2.0]]) { MD.cookies(S1, u, v); circ(u, v, .2); }
   if (adventDay() >= 3) for (const [u, v] of [[1.45, 3.2], [W.C2[0] + Math.cos(1.75) * 1.9, W.C2[1] + Math.sin(1.75) * 1.9]]) { MD.sledHill(S1, u, v); circ(u, v, .5); }
+  for (const [dd, m, o, a, r] of [[4, 'music', [2.3, 1.4], .35, 1.8], [6, 'sleigh', [.95, 1.6], 1.05, 1.75], [7, 'ice', [2.6, 4.7], 3.85, 1.7], [8, 'drinks', [5.0, 3.5], 3.05, 1.8]]) if (adventDay() >= dd)
+    for (const [u, v] of [o, [W.C2[0] + Math.cos(a) * r, W.C2[1] + Math.sin(a) * r]]) { MD[m](S1, u, v); circ(u, v, .3); }
   const TH = MD.townHall(S1, TQS); addClocks(TH.clocks, TH.clockR); rect(1.15, 14.55, 4.85, 16.85);
   [[0.95, 16.95, '#ff8a3d'], [2.0, 16.95, '#4da3ff'], [4.1, 16.95, '#3ddc84'], [5.15, 16.95, '#e2483a']].forEach(([u, v, c]) => { MD.hallStall(S1, u, v, c); rect(u - .17, v - .12, u + .17, v + .16); });
   MD.swing(S1, 14.0, 7.2, Math.PI / 4); rect(13.75, 7.0, 14.25, 7.4);

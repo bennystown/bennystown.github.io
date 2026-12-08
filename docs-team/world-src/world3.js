@@ -524,7 +524,7 @@ function worldObjs(objs, movers) {
     if (h.vip) { if (inB(h.oi, h.oj)) objs.push({ d: h.oi + h.oj, f: () => drawMovedSign(h, z) }); if (inB(h.i, h.j)) objs.push({ d: h.vip.u0 + h.vip.v0 + h.vip.s[0] + h.vip.s[1] - .6, f: () => drawVIPHouse(h, z) }); continue; }
     if (!inB(h.i, h.j)) continue; const [sx, sy] = uvS(h.i, h.j);
     const fade = sel && h !== sel && Math.hypot(h.i - sel.i, h.j - sel.j) < 1.9 && h.i + h.j > sel.i + sel.j;
-    objs.push({ d: h.i + h.j, f: () => { const sp_ = sprite(h.v, lo), bk = h.bt ? eBack(clamp((S.T - h.bt) / .9, 0, 1)) : 1; if (bk <= .01) return; const dw = h.gd >= 10 && z > .14 && !fade ? driveway(h) : null; if (z > .14 && (tierOf(h) >= 2 || dw) && !fade) drawFence('back', h, z); const k = z / sp_.sc * bk; ctx.save(); if (fade) ctx.globalAlpha = .35; ctx.translate(sx, sy); if (h.flip) ctx.scale(-1, 1); ctx.drawImage(sp_.c, -sp_.ax * k, -sp_.ay * k, sp_.c.width * k, sp_.c.height * k); ctx.restore(); if (z > .22 && !fade && xmasOn()) drawXmasLights(h, sx, sy, z * bk); if (z > .1 && tierOf(h) >= 1 && !fade) { const cl = dw && flowerGap(h, z); drawFlowers(h, z); if (cl) ctx.restore(); } if (dw) { drawDriveway(h, z); drawGate(h, z); } else if (z > .14 && tierOf(h) >= 2 && !fade) drawFence('front', h, z); if (h.trophy && !fade) drawTrophy(h, z); if (h.catbed && !fade) drawHouseCatBed(h, z); if (h.sup && !fade) drawSupporter(h, z); } }); }
+    objs.push({ d: h.i + h.j, f: () => { const sp_ = sprite(h.v, lo), bk = h.bt ? eBack(clamp((S.T - h.bt) / .9, 0, 1)) : 1; if (bk <= .01) return; const dw = h.gd >= 10 && z > .14 && !fade ? driveway(h) : null; if (z > .14 && (tierOf(h) >= 2 || dw) && !fade) drawFence('back', h, z); const k = z / sp_.sc * bk; ctx.save(); if (fade) ctx.globalAlpha = .35; ctx.translate(sx, sy); if (h.flip) ctx.scale(-1, 1); ctx.drawImage(sp_.c, -sp_.ax * k, -sp_.ay * k, sp_.c.width * k, sp_.c.height * k); ctx.restore(); if (z > .22 && !fade && xmasOn()) drawXmasLights(h, sx, sy, z * bk); if (z > .32 && !fade && adventDay() >= 5) drawStocking(h, sx, sy, z * bk); if (z > .1 && tierOf(h) >= 1 && !fade) { const cl = dw && flowerGap(h, z); drawFlowers(h, z); if (cl) ctx.restore(); } if (dw) { drawDriveway(h, z); drawGate(h, z); } else if (z > .14 && tierOf(h) >= 2 && !fade) drawFence('front', h, z); if (h.trophy && !fade) drawTrophy(h, z); if (h.catbed && !fade) drawHouseCatBed(h, z); if (h.sup && !fade) drawSupporter(h, z); } }); }
   vipObjs(objs, inB); boardObjs(objs, inB);
   if (movers !== false) carObjs(objs);
   d3Objs(objs, inB);
@@ -557,6 +557,7 @@ function worldObjs(objs, movers) {
   if (TOWN.milestones.firePit) { const u = C2[0] + Math.cos(5.49) * 1.75, v = C2[1] + Math.sin(5.49) * 1.75; objs.push({ d: u + v + .2, f: () => drawMapFirePit(u, v) }); }
   if (adventDay() >= 2) { const u = C2[0] + Math.cos(4.75) * 2.0, v = C2[1] + Math.sin(4.75) * 2.0; objs.push({ d: u + v + .2, f: () => drawMapCookies(u, v) }); }
   if (adventDay() >= 3) { const u = C2[0] + Math.cos(1.75) * 1.9, v = C2[1] + Math.sin(1.75) * 1.9; objs.push({ d: u + v + .2, f: () => drawMapSledHill(u, v) }); }
+  for (const [dd, a, r, fn] of [[4, .35, 1.8, drawMapMusic], [6, 1.05, 1.75, drawMapSleigh], [7, 3.85, 1.7, drawMapIce], [8, 3.05, 1.8, drawMapDrinks]]) if (adventDay() >= dd) { const u = C2[0] + Math.cos(a) * r, v = C2[1] + Math.sin(a) * r; objs.push({ d: u + v + .2, f: () => fn(u, v) }); }
   bridgeObjs(objs);
   // the Old Town centre — the same objects as the live site
   objs.push({ d: 21, f: () => drawPlayground(14.0, 7.2) }); objs.push({ d: 21.6, f: () => drawBench(15.4, 6.6) }); objs.push({ d: 20.2, f: () => drawBench(17.3, 3.0) });
@@ -574,6 +575,10 @@ function worldObjs(objs, movers) {
   if (TOWN.milestones.firePit) objs.push({ d: 6.2, f: () => drawMapFirePit(3.8, 2.3) });
   if (adventDay() >= 2) objs.push({ d: 5.3, f: () => drawMapCookies(3.0, 1.7) });
   if (adventDay() >= 3) objs.push({ d: 4.2, f: () => drawMapSledHill(1.45, 3.2) });
+  if (adventDay() >= 4) objs.push({ d: 3.7, f: () => drawMapMusic(2.3, 1.4) });
+  if (adventDay() >= 6) objs.push({ d: 3.4, f: () => drawMapSleigh(.95, 1.6) });
+  if (adventDay() >= 7) objs.push({ d: 7.75, f: () => drawMapIce(2.6, 4.7) });
+  if (adventDay() >= 8) objs.push({ d: 7.6, f: () => drawMapDrinks(5.0, 3.5) });
   marketObjs(objs, 1);
 }
 /* ================= District 3 — fog bank, build animation, drawing ================= */
