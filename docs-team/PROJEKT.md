@@ -527,3 +527,4 @@ Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
 - Eintragen: `{ name: "handle", day: N, nick: "Anzeigename" }` (day = Tag von firstSeen, Tag 1 = 14.11., Wiener Zeit). +10 ct pro neuem Bewohner auf bankCents, live.json base = Anzahl Bewohner.
 - Ist die neueste Datei älter als 1–2 h: Tab wurde neu geladen oder der Mac hat geschlafen → im TikTok-Tab nachsehen; Sofort-Export mit `window.__btExportNow()`.
 - 08.12.: 51 neue Follower (4.–8.12.) eingetragen → 6.660, Bank €410,80, Tag 25.
+- 08.12.: RIESIGER Schneehügel in Bezirk 2 (künftiges Skigebiet, noch ohne Lift): SKI_C = C2 + 92 @ −1.95 rad (≈ [238.3, −86.0]), SKI_R = 22. Auf der Fläche werden keine Grundstücke mehr vergeben (nur Lots mit Index ≥ 3000 gefiltert → bestehende Häuser bleiben, wo sie sind); Bäume/Laternen/Beete dort entfernt. 2D: drawSkiHill(), 3D: große Kugel (s.y .62) in w3d_world.js.

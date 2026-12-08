@@ -210,6 +210,10 @@ function mkT2(C) { return makeTown({ C, seed: 4.1, cap: 5000, sdf: (u, v) => dis
 let T2 = PRE ? fromPre(PRE.T2) : mkT2([G1[0] + GAP + 75, G1[1]]);
 if (!PRE) { const g = T2.gates.find(x => x.open).G, du = G1[0] + GAP - g[0], dv = G1[1] - g[1]; T2 = mkT2([T2.C[0] + du, T2.C[1] + dv]); }
 const C2 = T2.C, GA2 = T2.gates.find(g => g.open), G2 = GA2.G;
+// 8.12.: a GIANT snow hill in District 2 (future ski area) – its ground is reserved, no lots are handed out there
+const SKI_C = [C2[0] + Math.cos(-1.95) * 92, C2[1] + Math.sin(-1.95) * 92], SKI_R = 22;
+T2.lots = T2.lots.filter((l, k) => k < 3000 || Math.hypot(l[0] - SKI_C[0], l[1] - SKI_C[1]) > SKI_R + 3);
+for (const key of ['trees', 'lamps', 'beds']) T2[key] = T2[key].filter(x => { const q = Array.isArray(x) ? x : [x.u != null ? x.u : x.i, x.v != null ? x.v : x.j]; return !(Math.hypot(q[0] - SKI_C[0], q[1] - SKI_C[1]) < SKI_R + 1.5); });
 const MID = [(G1[0] + G2[0]) / 2, (G1[1] + G2[1]) / 2], NRM = [0, 1];
 const RIVER = []; for (let s = -170; s <= 170; s += 1.5) { const off = Math.sin(s * .045) * 7 + Math.sin(s * .11) * 2.5; RIVER.push([MID[0] + off, MID[1] + s]); }
 // the same river, but on and on to the horizon (only drawn on the map; the boats and the 3D streets use the part above)
@@ -557,6 +561,7 @@ function worldObjs(objs, movers) {
   if (TOWN.milestones.firePit) { const u = C2[0] + Math.cos(5.49) * 1.75, v = C2[1] + Math.sin(5.49) * 1.75; objs.push({ d: u + v + .2, f: () => drawMapFirePit(u, v) }); }
   if (adventDay() >= 2) { const u = C2[0] + Math.cos(4.75) * 2.0, v = C2[1] + Math.sin(4.75) * 2.0; objs.push({ d: u + v + .2, f: () => drawMapCookies(u, v) }); }
   if (adventDay() >= 3) { const u = C2[0] + Math.cos(1.75) * 1.9, v = C2[1] + Math.sin(1.75) * 1.9; objs.push({ d: u + v + .2, f: () => drawMapSledHill(u, v) }); }
+  objs.push({ d: SKI_C[0] + SKI_C[1] + 6, f: drawSkiHill });
   for (const [dd, a, r, fn] of [[4, .35, 1.8, drawMapMusic], [6, 1.05, 1.75, drawMapSleigh], [7, 3.85, 1.7, drawMapIce], [8, 3.05, 1.8, drawMapDrinks]]) if (adventDay() >= dd) { const u = C2[0] + Math.cos(a) * r, v = C2[1] + Math.sin(a) * r; objs.push({ d: u + v + .2, f: () => fn(u, v) }); }
   bridgeObjs(objs);
   // the Old Town centre — the same objects as the live site
@@ -757,7 +762,7 @@ function d3Overlay() {
     ctx.save(); ctx.globalAlpha = clamp(1 - tt / 1.7, 0, 1); for (let q = 0; q < 38; q++) { const an = q / 38 * 6.2832 + R() * .2, sp = (110 + R() * 80) * Math.min(1, VW / 420), d = sp * (1 - Math.exp(-tt * 2.6)) / 2.6 * 2.2; ctx.fillStyle = q % 3 ? col : '#ffffff'; ctx.beginPath(); ctx.arc(bx + Math.cos(an) * d, by + Math.sin(an) * d + 40 * tt * tt, 2.8 * Math.min(1.6, VW / 420), 0, 6.2832); ctx.fill(); } ctx.restore(); } }
 }
 function labels() { const z = cam.z; if (z > .45) { const [bx, by] = uvS(3.5, 3.65); tag(bx, by - 104 * z - 6, 'BENNY · €' + (TOWN.bankCents / 100).toFixed(2), '#ff6b8b', 1); } }
-return { VIP: { C: VIP_C, R: VIP_R, gate: VIP_GATE, road0: 106 }, get NEXT2() { return next2(); }, D3, d3Labels, d3Overlay, d3Live, makeTown, ground, worldObjs, labels, T1, T2, C1, C2, G1, G2, GA1, GA2, MID, LM_LOOPS, STYLE, FOREST, FOREST_FAR, RIVER, RIVER_FAR, carLights, BG1, BG2, BR_W, drawTown2Square, P2R, lmSDF, M, CARS, carAt, bennyRoute, carObjs };
+return { SKI_C, SKI_R, VIP: { C: VIP_C, R: VIP_R, gate: VIP_GATE, road0: 106 }, get NEXT2() { return next2(); }, D3, d3Labels, d3Overlay, d3Live, makeTown, ground, worldObjs, labels, T1, T2, C1, C2, G1, G2, GA1, GA2, MID, LM_LOOPS, STYLE, FOREST, FOREST_FAR, RIVER, RIVER_FAR, carLights, BG1, BG2, BR_W, drawTown2Square, P2R, lmSDF, M, CARS, carAt, bennyRoute, carObjs };
 })();
 function w3draw() {
   ctx.setTransform(DPR, 0, 0, DPR, 0, 0); ctx.globalAlpha = 1; ctx.lineJoin = 'round'; ctx.lineCap = 'round';

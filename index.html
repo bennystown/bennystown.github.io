@@ -1200,6 +1200,22 @@ function drawMapDrinks(u, v) {   // advent door 8: a hot drinks stand
   for (const cx of [-12, 0, 12]) { rrect(ctx, cx - 4, -42, 8, 8, 2); ctx.fillStyle = '#ffffff'; ctx.fill(); ctx.stroke(); const p = (t * .5 + cx * .03) % 1; ctx.globalAlpha = (1 - p) * .7; circle(ctx, cx + Math.sin(p * 6) * 2, -46 - p * 18, 2.4, '#ffffff'); ctx.globalAlpha = 1; }
   ctx.restore();
 }
+function drawSkiHill() {   // 8.12.: giant snow hill in District 2 (no lift yet)
+  const z = cam.z, [cu, cv] = W3.SKI_C, R = W3.SKI_R, [cx, cy] = uvS(cu, cv), H = R * TH * 1.15 * z;
+  const L = uvS(cu - R * .7071, cv + R * .7071), Rt = uvS(cu + R * .7071, cv - R * .7071), F = uvS(cu + R * .7071, cv + R * .7071), Bk = uvS(cu - R * .7071, cv - R * .7071);
+  if (Math.max(L[0], Rt[0]) < -200 || Math.min(L[0], Rt[0]) > VW + 200 || cy - H > VH + 200 || F[1] < -200) return;
+  ctx.save(); ctx.lineJoin = 'round';
+  ctx.beginPath(); ctx.ellipse(cx + 8 * z, cy + 6 * z, Math.abs(Rt[0] - L[0]) / 2 * 1.04, Math.abs(F[1] - Bk[1]) / 2 * 1.04, 0, 0, 6.2832); ctx.fillStyle = 'rgba(40,60,90,.22)'; ctx.fill();
+  const w = Math.abs(Rt[0] - L[0]) / 2, hb = Math.abs(F[1] - Bk[1]) / 2;
+  ctx.beginPath(); ctx.moveTo(cx - w, cy); ctx.bezierCurveTo(cx - w * .78, cy - H * .55, cx - w * .32, cy - H * 1.02, cx, cy - H); ctx.bezierCurveTo(cx + w * .3, cy - H * .98, cx + w * .8, cy - H * .5, cx + w, cy);
+  ctx.ellipse(cx, cy, w, hb, 0, 0, Math.PI, false); ctx.closePath();
+  const g = ctx.createLinearGradient(cx - w, cy - H, cx + w * .6, cy + hb); g.addColorStop(0, '#ffffff'); g.addColorStop(.55, '#eef3fa'); g.addColorStop(1, '#bccbe2'); ctx.fillStyle = g; ctx.fill();
+  ctx.strokeStyle = '#1b1728'; ctx.lineWidth = Math.max(1, 2.2 * z * 4); ctx.stroke();
+  ctx.save(); ctx.clip(); ctx.fillStyle = 'rgba(150,175,215,.35)'; ctx.beginPath(); ctx.moveTo(cx + w * .05, cy - H); ctx.bezierCurveTo(cx + w * .5, cy - H * .7, cx + w * .7, cy - H * .2, cx + w * .9, cy + hb); ctx.lineTo(cx + w * 1.2, cy + hb); ctx.lineTo(cx + w * 1.2, cy - H); ctx.closePath(); ctx.fill();
+  ctx.strokeStyle = 'rgba(170,195,230,.55)'; ctx.lineWidth = Math.max(1, 6 * z); for (let k = 0; k < 7; k++) { const a = -.9 + k * .3; ctx.beginPath(); ctx.moveTo(cx + Math.sin(a) * w * .1, cy - H * .96); ctx.quadraticCurveTo(cx + Math.sin(a) * w * .55, cy - H * .45, cx + Math.sin(a) * w * .95, cy + hb * .6); ctx.stroke(); }
+  for (let k = 0; k < 40; k++) { const rx = Math.sin(k * 12.9898) * 43758.5453 % 1, ry = Math.sin(k * 78.233) * 12345.678 % 1; circle(ctx, cx + rx * w * .85, cy - H * .5 + ry * H * .5, Math.max(.8, 3 * z), 'rgba(255,255,255,.9)'); }
+  ctx.restore(); ctx.restore();
+}
 function drawMapKitten(u, v) {
   const z = cam.z, [x, y] = uvS(u, v), s = z * .45, ph = (S.T || 0);
   ctx.save(); ctx.translate(x, y); ctx.scale(s, s); ctx.lineJoin = 'round';
@@ -8313,6 +8329,10 @@ function mkT2(C) { return makeTown({ C, seed: 4.1, cap: 5000, sdf: (u, v) => dis
 let T2 = PRE ? fromPre(PRE.T2) : mkT2([G1[0] + GAP + 75, G1[1]]);
 if (!PRE) { const g = T2.gates.find(x => x.open).G, du = G1[0] + GAP - g[0], dv = G1[1] - g[1]; T2 = mkT2([T2.C[0] + du, T2.C[1] + dv]); }
 const C2 = T2.C, GA2 = T2.gates.find(g => g.open), G2 = GA2.G;
+// 8.12.: a GIANT snow hill in District 2 (future ski area) – its ground is reserved, no lots are handed out there
+const SKI_C = [C2[0] + Math.cos(-1.95) * 92, C2[1] + Math.sin(-1.95) * 92], SKI_R = 22;
+T2.lots = T2.lots.filter((l, k) => k < 3000 || Math.hypot(l[0] - SKI_C[0], l[1] - SKI_C[1]) > SKI_R + 3);
+for (const key of ['trees', 'lamps', 'beds']) T2[key] = T2[key].filter(x => { const q = Array.isArray(x) ? x : [x.u != null ? x.u : x.i, x.v != null ? x.v : x.j]; return !(Math.hypot(q[0] - SKI_C[0], q[1] - SKI_C[1]) < SKI_R + 1.5); });
 const MID = [(G1[0] + G2[0]) / 2, (G1[1] + G2[1]) / 2], NRM = [0, 1];
 const RIVER = []; for (let s = -170; s <= 170; s += 1.5) { const off = Math.sin(s * .045) * 7 + Math.sin(s * .11) * 2.5; RIVER.push([MID[0] + off, MID[1] + s]); }
 // the same river, but on and on to the horizon (only drawn on the map; the boats and the 3D streets use the part above)
@@ -8660,6 +8680,7 @@ function worldObjs(objs, movers) {
   if (TOWN.milestones.firePit) { const u = C2[0] + Math.cos(5.49) * 1.75, v = C2[1] + Math.sin(5.49) * 1.75; objs.push({ d: u + v + .2, f: () => drawMapFirePit(u, v) }); }
   if (adventDay() >= 2) { const u = C2[0] + Math.cos(4.75) * 2.0, v = C2[1] + Math.sin(4.75) * 2.0; objs.push({ d: u + v + .2, f: () => drawMapCookies(u, v) }); }
   if (adventDay() >= 3) { const u = C2[0] + Math.cos(1.75) * 1.9, v = C2[1] + Math.sin(1.75) * 1.9; objs.push({ d: u + v + .2, f: () => drawMapSledHill(u, v) }); }
+  objs.push({ d: SKI_C[0] + SKI_C[1] + 6, f: drawSkiHill });
   for (const [dd, a, r, fn] of [[4, .35, 1.8, drawMapMusic], [6, 1.05, 1.75, drawMapSleigh], [7, 3.85, 1.7, drawMapIce], [8, 3.05, 1.8, drawMapDrinks]]) if (adventDay() >= dd) { const u = C2[0] + Math.cos(a) * r, v = C2[1] + Math.sin(a) * r; objs.push({ d: u + v + .2, f: () => fn(u, v) }); }
   bridgeObjs(objs);
   // the Old Town centre — the same objects as the live site
@@ -8860,7 +8881,7 @@ function d3Overlay() {
     ctx.save(); ctx.globalAlpha = clamp(1 - tt / 1.7, 0, 1); for (let q = 0; q < 38; q++) { const an = q / 38 * 6.2832 + R() * .2, sp = (110 + R() * 80) * Math.min(1, VW / 420), d = sp * (1 - Math.exp(-tt * 2.6)) / 2.6 * 2.2; ctx.fillStyle = q % 3 ? col : '#ffffff'; ctx.beginPath(); ctx.arc(bx + Math.cos(an) * d, by + Math.sin(an) * d + 40 * tt * tt, 2.8 * Math.min(1.6, VW / 420), 0, 6.2832); ctx.fill(); } ctx.restore(); } }
 }
 function labels() { const z = cam.z; if (z > .45) { const [bx, by] = uvS(3.5, 3.65); tag(bx, by - 104 * z - 6, 'BENNY · €' + (TOWN.bankCents / 100).toFixed(2), '#ff6b8b', 1); } }
-return { VIP: { C: VIP_C, R: VIP_R, gate: VIP_GATE, road0: 106 }, get NEXT2() { return next2(); }, D3, d3Labels, d3Overlay, d3Live, makeTown, ground, worldObjs, labels, T1, T2, C1, C2, G1, G2, GA1, GA2, MID, LM_LOOPS, STYLE, FOREST, FOREST_FAR, RIVER, RIVER_FAR, carLights, BG1, BG2, BR_W, drawTown2Square, P2R, lmSDF, M, CARS, carAt, bennyRoute, carObjs };
+return { SKI_C, SKI_R, VIP: { C: VIP_C, R: VIP_R, gate: VIP_GATE, road0: 106 }, get NEXT2() { return next2(); }, D3, d3Labels, d3Overlay, d3Live, makeTown, ground, worldObjs, labels, T1, T2, C1, C2, G1, G2, GA1, GA2, MID, LM_LOOPS, STYLE, FOREST, FOREST_FAR, RIVER, RIVER_FAR, carLights, BG1, BG2, BR_W, drawTown2Square, P2R, lmSDF, M, CARS, carAt, bennyRoute, carObjs };
 })();
 function w3draw() {
   ctx.setTransform(DPR, 0, 0, DPR, 0, 0); ctx.globalAlpha = 1; ctx.lineJoin = 'round'; ctx.lineCap = 'round';
@@ -9563,6 +9584,7 @@ function build3D() {
   if (adventDay() >= 1) { const u = W.C2[0] + Math.cos(2.35) * 1.75, v = W.C2[1] + Math.sin(2.35) * 1.75; MD.snowman(S1, u, v); circ(u, v, .22); }
   if (TOWN.milestones.firePit) for (const [u, v] of [[3.8, 2.3], [W.C2[0] + Math.cos(5.49) * 1.75, W.C2[1] + Math.sin(5.49) * 1.75]]) { MD.firePit(S1, u, v); circ(u, v, .4); }
   if (adventDay() >= 2) for (const [u, v] of [[3.0, 1.7], [W.C2[0] + Math.cos(4.75) * 2.0, W.C2[1] + Math.sin(4.75) * 2.0]]) { MD.cookies(S1, u, v); circ(u, v, .2); }
+  { const [su, sv] = W.SKI_C, R = W.SKI_R; S1.sphere(su, -R * .35, sv, R, '#f4f7fb', { s: [1, .62, 1], detail: 4, hull: O * .4 }); circ(su, sv, R * .97); }
   if (adventDay() >= 3) for (const [u, v] of [[1.45, 3.2], [W.C2[0] + Math.cos(1.75) * 1.9, W.C2[1] + Math.sin(1.75) * 1.9]]) { MD.sledHill(S1, u, v); circ(u, v, .5); }
   for (const [dd, m, o, a, r] of [[4, 'music', [2.3, 1.4], .35, 1.8], [6, 'sleigh', [.95, 1.6], 1.05, 1.75], [7, 'ice', [2.6, 4.7], 3.85, 1.7], [8, 'drinks', [5.0, 3.5], 3.05, 1.8]]) if (adventDay() >= dd)
     for (const [u, v] of [o, [W.C2[0] + Math.cos(a) * r, W.C2[1] + Math.sin(a) * r]]) { MD[m](S1, u, v); circ(u, v, .3); }

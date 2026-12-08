@@ -1120,6 +1120,22 @@ function drawMapDrinks(u, v) {   // advent door 8: a hot drinks stand
   for (const cx of [-12, 0, 12]) { rrect(ctx, cx - 4, -42, 8, 8, 2); ctx.fillStyle = '#ffffff'; ctx.fill(); ctx.stroke(); const p = (t * .5 + cx * .03) % 1; ctx.globalAlpha = (1 - p) * .7; circle(ctx, cx + Math.sin(p * 6) * 2, -46 - p * 18, 2.4, '#ffffff'); ctx.globalAlpha = 1; }
   ctx.restore();
 }
+function drawSkiHill() {   // 8.12.: giant snow hill in District 2 (no lift yet)
+  const z = cam.z, [cu, cv] = W3.SKI_C, R = W3.SKI_R, [cx, cy] = uvS(cu, cv), H = R * TH * 1.15 * z;
+  const L = uvS(cu - R * .7071, cv + R * .7071), Rt = uvS(cu + R * .7071, cv - R * .7071), F = uvS(cu + R * .7071, cv + R * .7071), Bk = uvS(cu - R * .7071, cv - R * .7071);
+  if (Math.max(L[0], Rt[0]) < -200 || Math.min(L[0], Rt[0]) > VW + 200 || cy - H > VH + 200 || F[1] < -200) return;
+  ctx.save(); ctx.lineJoin = 'round';
+  ctx.beginPath(); ctx.ellipse(cx + 8 * z, cy + 6 * z, Math.abs(Rt[0] - L[0]) / 2 * 1.04, Math.abs(F[1] - Bk[1]) / 2 * 1.04, 0, 0, 6.2832); ctx.fillStyle = 'rgba(40,60,90,.22)'; ctx.fill();
+  const w = Math.abs(Rt[0] - L[0]) / 2, hb = Math.abs(F[1] - Bk[1]) / 2;
+  ctx.beginPath(); ctx.moveTo(cx - w, cy); ctx.bezierCurveTo(cx - w * .78, cy - H * .55, cx - w * .32, cy - H * 1.02, cx, cy - H); ctx.bezierCurveTo(cx + w * .3, cy - H * .98, cx + w * .8, cy - H * .5, cx + w, cy);
+  ctx.ellipse(cx, cy, w, hb, 0, 0, Math.PI, false); ctx.closePath();
+  const g = ctx.createLinearGradient(cx - w, cy - H, cx + w * .6, cy + hb); g.addColorStop(0, '#ffffff'); g.addColorStop(.55, '#eef3fa'); g.addColorStop(1, '#bccbe2'); ctx.fillStyle = g; ctx.fill();
+  ctx.strokeStyle = '#1b1728'; ctx.lineWidth = Math.max(1, 2.2 * z * 4); ctx.stroke();
+  ctx.save(); ctx.clip(); ctx.fillStyle = 'rgba(150,175,215,.35)'; ctx.beginPath(); ctx.moveTo(cx + w * .05, cy - H); ctx.bezierCurveTo(cx + w * .5, cy - H * .7, cx + w * .7, cy - H * .2, cx + w * .9, cy + hb); ctx.lineTo(cx + w * 1.2, cy + hb); ctx.lineTo(cx + w * 1.2, cy - H); ctx.closePath(); ctx.fill();
+  ctx.strokeStyle = 'rgba(170,195,230,.55)'; ctx.lineWidth = Math.max(1, 6 * z); for (let k = 0; k < 7; k++) { const a = -.9 + k * .3; ctx.beginPath(); ctx.moveTo(cx + Math.sin(a) * w * .1, cy - H * .96); ctx.quadraticCurveTo(cx + Math.sin(a) * w * .55, cy - H * .45, cx + Math.sin(a) * w * .95, cy + hb * .6); ctx.stroke(); }
+  for (let k = 0; k < 40; k++) { const rx = Math.sin(k * 12.9898) * 43758.5453 % 1, ry = Math.sin(k * 78.233) * 12345.678 % 1; circle(ctx, cx + rx * w * .85, cy - H * .5 + ry * H * .5, Math.max(.8, 3 * z), 'rgba(255,255,255,.9)'); }
+  ctx.restore(); ctx.restore();
+}
 function drawMapKitten(u, v) {
   const z = cam.z, [x, y] = uvS(u, v), s = z * .45, ph = (S.T || 0);
   ctx.save(); ctx.translate(x, y); ctx.scale(s, s); ctx.lineJoin = 'round';

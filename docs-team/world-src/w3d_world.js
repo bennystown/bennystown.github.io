@@ -194,6 +194,7 @@ function build3D() {
   if (adventDay() >= 1) { const u = W.C2[0] + Math.cos(2.35) * 1.75, v = W.C2[1] + Math.sin(2.35) * 1.75; MD.snowman(S1, u, v); circ(u, v, .22); }
   if (TOWN.milestones.firePit) for (const [u, v] of [[3.8, 2.3], [W.C2[0] + Math.cos(5.49) * 1.75, W.C2[1] + Math.sin(5.49) * 1.75]]) { MD.firePit(S1, u, v); circ(u, v, .4); }
   if (adventDay() >= 2) for (const [u, v] of [[3.0, 1.7], [W.C2[0] + Math.cos(4.75) * 2.0, W.C2[1] + Math.sin(4.75) * 2.0]]) { MD.cookies(S1, u, v); circ(u, v, .2); }
+  { const [su, sv] = W.SKI_C, R = W.SKI_R; S1.sphere(su, -R * .35, sv, R, '#f4f7fb', { s: [1, .62, 1], detail: 4, hull: O * .4 }); circ(su, sv, R * .97); }
   if (adventDay() >= 3) for (const [u, v] of [[1.45, 3.2], [W.C2[0] + Math.cos(1.75) * 1.9, W.C2[1] + Math.sin(1.75) * 1.9]]) { MD.sledHill(S1, u, v); circ(u, v, .5); }
   for (const [dd, m, o, a, r] of [[4, 'music', [2.3, 1.4], .35, 1.8], [6, 'sleigh', [.95, 1.6], 1.05, 1.75], [7, 'ice', [2.6, 4.7], 3.85, 1.7], [8, 'drinks', [5.0, 3.5], 3.05, 1.8]]) if (adventDay() >= dd)
     for (const [u, v] of [o, [W.C2[0] + Math.cos(a) * r, W.C2[1] + Math.sin(a) * r]]) { MD[m](S1, u, v); circ(u, v, .3); }
