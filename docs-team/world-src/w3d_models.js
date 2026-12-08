@@ -197,15 +197,15 @@ function W3DModels() {
   M.sledHill = (B, x, z) => {
     B.sphere(x, -.25, z, .7, '#f4f7fb', { s: [1, .75, 1], detail: 2, hull: O * .4 });
     B.cyl(x, z, .02, .25, .6, 6, '#6b4a2b'); B.tube([x, .58, z], [x + .16, .53, z], .045, '#ffd23f', { n: 4 });
-    B.push(x + .38, .1, z + .25, .6); B.box(-.11, .11, -.05, .05, 0, .04, '#e74c3c'); B.pop();
+    B.push(x + .38, .1, z + .25, .6); B.box(-.11, 0, -.05, .11, .04, .05, '#e74c3c'); B.pop();
   };
 
   /* --- advent doors 4-8 --- */
-  M.music = (B, x, z) => { B.box(x - .12, x + .12, z - .1, z + .1, 0, .14, '#7a4a24'); B.tube([x + .03, .14, z], [x + .08, .3, z], .015, '#c9a227', { n: 4 }); B.cone(x + .14, z, .1, .02, .42, .3, 10, '#e8c547'); };
-  M.sleigh = (B, x, z) => { B.box(x - .25, x + .2, z - .12, z + .12, .06, .26, '#c0392b'); B.tube([x - .3, .03, z - .12], [x + .3, .03, z - .12], .015, '#c9a227', { n: 4 }); B.tube([x - .3, .03, z + .12], [x + .3, .03, z + .12], .015, '#c9a227', { n: 4 });
-    B.sphere(x - .05, .34, z, .12, '#8a5a32', { detail: 1 }); B.box(x + .05, x + .17, z - .08, z + .04, .26, .38, '#2e8b57'); };
-  M.ice = (B, x, z) => { B.box(x - .1, x + .1, z - .1, z + .1, 0, .14, '#dfe8f5'); for (let k = 0; k < 3; k++) { const a = k * Math.PI / 3; B.tube([x + Math.cos(a) * .2, .38 + Math.sin(a) * .2, z], [x - Math.cos(a) * .2, .38 - Math.sin(a) * .2, z], .035, '#a8d8ff', { n: 4 }); } };
-  M.drinks = (B, x, z) => { B.box(x - .25, x + .25, z - .14, z + .14, 0, .3, '#8a5a32'); for (const dx of [-.23, .23]) B.cyl(x + dx, z - .12, .02, .3, .58, 6, '#5a3a1e'); B.box(x - .29, x + .29, z - .2, z + .16, .58, .62, '#e03a3a');
+  M.music = (B, x, z) => { B.box(x - .12, 0, z - .1, x + .12, .14, z + .1, '#7a4a24'); B.tube([x + .03, .14, z], [x + .08, .3, z], .015, '#c9a227', { n: 4 }); B.cone(x + .14, z, .1, .02, .42, .3, 10, '#e8c547'); };
+  M.sleigh = (B, x, z) => { B.box(x - .25, .06, z - .12, x + .2, .26, z + .12, '#c0392b'); B.tube([x - .3, .03, z - .12], [x + .3, .03, z - .12], .015, '#c9a227', { n: 4 }); B.tube([x - .3, .03, z + .12], [x + .3, .03, z + .12], .015, '#c9a227', { n: 4 });
+    B.sphere(x - .05, .34, z, .12, '#8a5a32', { detail: 1 }); B.box(x + .05, .26, z - .08, x + .17, .38, z + .04, '#2e8b57'); };
+  M.ice = (B, x, z) => { B.box(x - .1, 0, z - .1, x + .1, .14, z + .1, '#dfe8f5'); for (let k = 0; k < 3; k++) { const a = k * Math.PI / 3; B.tube([x + Math.cos(a) * .2, .38 + Math.sin(a) * .2, z], [x - Math.cos(a) * .2, .38 - Math.sin(a) * .2, z], .035, '#a8d8ff', { n: 4 }); } };
+  M.drinks = (B, x, z) => { B.box(x - .25, 0, z - .14, x + .25, .3, z + .14, '#8a5a32'); for (const dx of [-.23, .23]) B.cyl(x + dx, z - .12, .02, .3, .58, 6, '#5a3a1e'); B.box(x - .29, .58, z - .2, x + .29, .62, z + .16, '#e03a3a');
     for (const dx of [-.12, 0, .12]) B.cyl(x + dx, z - .1, .03, .3, .38, 8, '#ffffff'); };
 
   /* --- Benny's tent (ridge tent, front door towards +z) --- */
