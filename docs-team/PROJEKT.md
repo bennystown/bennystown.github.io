@@ -554,3 +554,13 @@ Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
 - Kieran: In JEDEM Video einen kurzen 3D-Abschnitt (3–5 s). Technik (Folge 28): im EP.init `await loadThree(); build3D();`, dann pro Frame `W3D.shot({x, z, yaw, pitch, t, w:1080, h:1920})` → in OUT zeichnen; Blickrichtung = (sin yaw, cos yaw) in (u, v), yaw = π schaut Richtung −v (z. B. von (3.2, 7.3) auf Bennys Hütte). Den 3D-Teil komplett in EINEN Render-Chunk legen (sonst springen Himmel/Schnee an der Chunk-Grenze) und höchstens 3 Render-Prozesse parallel (sonst stürzt Chrome ab). three.min.js/world-*.js nach page/ kopieren.
 - Folge 28 „Mittags-Rundgang“ (0:42): Markt (Kakao-Hütte) → Park (Eis-Benny, „is that ME?“) → Rathaus (Nikolaus-Schlitten) → 3D-Spaziergang auf Bennys Platz (Schnee) → riesiger Hügel draußen („what should we build on it?“ → Kommentare) → Follow.
 - Fix 8.12.: 3D-Welt war seit dem Morgen kaputt (falsche B.box-Argumentreihenfolge → riesige Flächen). Signatur ist B.box(x0, y0, z0, x1, y1, z1, farbe).
+
+### 08.12. abends – Regeln (Kieran)
+- **Keine Rollen, Jobs oder Sonderversprechen für einzelne Leute** in Antworten (z. B. „du wirst Liftführer, dein Name kommt aufs Häuschen“) – nie.
+- 3D-Abschnitt im Video ist **optional**, nicht jedes Mal nötig.
+
+### 08.12. abends – Folge 29 „Schlitten für alle + erstes Rennen“ (0:58)
+- Ergebnis: Sleds for everyone 44 % · Ski lift 37 % · Snowboard park 19 % → −€40, Bank €370,80.
+- Ablauf: Ergebnis → Erklärung → Schlitten-Laster („SLED EXPRESS“), Stapel Schlitten → Kameraflug zum Riesenhügel → Rennen (Schlitten folgen der Hang-Tangente, Schneestaub, Countdown) – Benny führt, Mittens überholt auf Mini-Schlitten und gewinnt 🏆 → „37 % ski lift… so close, maybe one day“ → Haus des Tages @bananachiwawa (Zufall) → Follow.
+- Szenenwechsel jetzt mit weicher Überblendung (0,35 s) statt Blitz.
+- Haus des Tages bisher: yopmonster, gordeybilokur, reubenclark16, mahlapakk0, gojoooomyboyyy2, waltuhred, bananachiwawa.
