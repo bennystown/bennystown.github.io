@@ -519,3 +519,4 @@ Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
 - Website: Türchen 4–8 in Altstadt + Bezirk 2, 2D + 3D (Strümpfe = drawStocking an jedem Haus ab Zoom .32).
 - Follower-Export vom 8.12. fehlte beim Rendern (letzte Datei 4.12.).
 - Plan heute: 3 Posts (Morgen: Folge 27; Nachmittag: kurzes Haus-des-Tages-/Kommentar-Video; Abend: Ergebnis + Kauf + Haus des Tages).
+- **08.12.2026 11:05** – Session 01Dmyx: **Follower-Tracker exportiert jetzt automatisch jede Stunde** eine Datei nach **~/Downloads** auf Kierans Mac: `bt_followers_auto_JJJJ-MM-TT_HHh.json` (Inhalt: `exported`, `count`, `order` = Handles älteste zuerst, `info[handle] = {nick, firstSeen}`, `log`). **Immer die neueste Datei nehmen.** Läuft im Chrome-Tab `tiktok.com/@bennys.town` (`window.__btExp`, Sofort-Export: `window.__btExportNow()`); geht bei Neuladen des Tabs verloren (dann neu einrichten) und pausiert, wenn der Mac schläft.
