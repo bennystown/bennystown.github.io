@@ -528,3 +528,9 @@ Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
 - Ist die neueste Datei älter als 1–2 h: Tab wurde neu geladen oder der Mac hat geschlafen → im TikTok-Tab nachsehen; Sofort-Export mit `window.__btExportNow()`.
 - 08.12.: 51 neue Follower (4.–8.12.) eingetragen → 6.660, Bank €410,80, Tag 25.
 - 08.12.: RIESIGER Schneehügel in Bezirk 2 (künftiges Skigebiet, noch ohne Lift): SKI_C = C2 + 92 @ −1.95 rad (≈ [238.3, −86.0]), SKI_R = 22. Auf der Fläche werden keine Grundstücke mehr vergeben (nur Lots mit Index ≥ 3000 gefiltert → bestehende Häuser bleiben, wo sie sind); Bäume/Laternen/Beete dort entfernt. 2D: drawSkiHill(), 3D: große Kugel (s.y .62) in w3d_world.js.
+
+### 08.12. – STRENGE QUALITÄTSREGELN FÜR ANIMATIONEN (Kieran-Feedback zu Folge 26/27)
+1. **Nichts darf kurz aufblitzen und wieder verschwinden.** Jedes Element (Gegenstand, Figur, Text-Stempel) bleibt mind. ~1,5 s sichtbar und kommt/geht mit einer sauberen Ein-/Ausblendung oder Bewegung. Keine harten Szenenwechsel mitten in einer Aktion.
+2. **Bild = gesprochener Text.** Wenn Benny etwas sagt, muss genau das zu sehen sein (Beispiel-Fehler Folge 27: „bis zum Dach eingeschneit“, aber beim Ausgraben war gar kein Haus zu sehen → das Haus muss unter dem Schnee erkennbar sein und beim Graben freigelegt werden).
+3. **Bewegungen richtig animieren** (Beispiel-Fehler: Schlitten). Objekte folgen dem Untergrund (Hang-Tangente → Drehung), Figur sitzt fest auf dem Objekt, Easing (Anfahren/Abbremsen), Nachwirkung (Schneestaub, Wackeln), keine Sprünge zwischen Frames.
+4. **Vor dem Rendern prüfen:** nicht nur Einzelbilder, sondern für jede Bewegungsszene eine Bildfolge (5 Bilder/s) als Kontaktbogen ansehen; Logik-Check Text ↔ Bild Satz für Satz.
