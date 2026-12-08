@@ -548,3 +548,9 @@ Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
 - 08.12. (2. Runde Kritik): Schlitten = detailliertes Seitenansicht-Sprite (sleighSprite: goldene Kufen mit Schnörkel, rotes Holz mit Goldverzierung, Sack mit Geschenken + Zuckerstange, Nikolausmütze), steht jetzt direkt vor dem Rathaus-Eingang (3.05, 17.2), Geschenke + Stiefelspuren daneben.
   Kakao-Hütte sauber neu konstruiert (Satteldach mit Vorder-/Rückseite + Giebel, gleichmäßiges Schneeband, Schild auf Pfosten über dem First, Tafel/Stehtisch frei davor).
   Eisskulptur = Benny selbst (sein echtes Figur-Rendering, pixelweise eisblau eingefärbt, Glanzlichter, Funkeln) auf Eisblock mit goldenem „BENNY“-Schild und Absperrkordel; im Park auf freier Wiese (13.4, 5.6).
+
+### 08.12. – NEU: 3 Videos pro Tag (Morgen / Mittag / Abend)
+- Mittagsformate (20–40 s, keine Umfrage, immer kurze Erklärung + Follow-CTA): Mo Rundgang · Di „Find my house“ · Mi Treue-Upgrades · Do Mittens · Fr Zahlen-Check (bis Bezirk 3) · Sa Benny antwortet · So Mietzahltag-Teaser.
+- Kieran: In JEDEM Video einen kurzen 3D-Abschnitt (3–5 s). Technik (Folge 28): im EP.init `await loadThree(); build3D();`, dann pro Frame `W3D.shot({x, z, yaw, pitch, t, w:1080, h:1920})` → in OUT zeichnen; Blickrichtung = (sin yaw, cos yaw) in (u, v), yaw = π schaut Richtung −v (z. B. von (3.2, 7.3) auf Bennys Hütte). Den 3D-Teil komplett in EINEN Render-Chunk legen (sonst springen Himmel/Schnee an der Chunk-Grenze) und höchstens 3 Render-Prozesse parallel (sonst stürzt Chrome ab). three.min.js/world-*.js nach page/ kopieren.
+- Folge 28 „Mittags-Rundgang“ (0:42): Markt (Kakao-Hütte) → Park (Eis-Benny, „is that ME?“) → Rathaus (Nikolaus-Schlitten) → 3D-Spaziergang auf Bennys Platz (Schnee) → riesiger Hügel draußen („what should we build on it?“ → Kommentare) → Follow.
+- Fix 8.12.: 3D-Welt war seit dem Morgen kaputt (falsche B.box-Argumentreihenfolge → riesige Flächen). Signatur ist B.box(x0, y0, z0, x1, y1, z1, farbe).
