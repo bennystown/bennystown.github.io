@@ -1185,64 +1185,138 @@ function drawMapMusic(u, v) {   // advent door 4: a gramophone playing Christmas
   for (let q = 0; q < 3; q++) { const p = (t * .4 + q / 3) % 1; ctx.globalAlpha = Math.sin(p * Math.PI); txt(q % 2 ? '♪' : '♫', 34 + Math.sin(p * 6 + q) * 8, -58 - p * 50, 16, '#1b1728', 'center', 'middle'); ctx.globalAlpha = 1; }
   ctx.restore();
 }
-function drawMapSleigh(u, v) {   // advent door 6: St. Nicholas left his sleigh full of gifts
-  const z = cam.z; if (z < .25) return; const [x, y] = uvS(u, v), s = z * .9;
-  ctx.save(); ctx.translate(x, y); ctx.scale(s, s); ctx.lineJoin = 'round'; ellipse(ctx, 0, 4, 36, 10, 'rgba(0,0,0,.18)');
-  ctx.strokeStyle = '#c9a227'; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(-30, 2); ctx.lineTo(26, 2); ctx.quadraticCurveTo(38, 2, 36, -8); ctx.stroke();
-  ctx.beginPath(); ctx.moveTo(-28, -4); ctx.lineTo(-30, -28); ctx.quadraticCurveTo(-24, -34, -18, -26); ctx.lineTo(18, -22); ctx.lineTo(24, -4); ctx.closePath(); ctx.fillStyle = '#c0392b'; ctx.fill(); ctx.strokeStyle = '#1b1728'; ctx.lineWidth = 1.6; ctx.stroke();
-  circle(ctx, -4, -34, 14, '#8a5a32', '#1b1728', 1.4); rrect(ctx, 6, -38, 14, 14, 2); ctx.fillStyle = '#2e8b57'; ctx.fill(); ctx.stroke(); rrect(ctx, -22, -40, 12, 12, 2); ctx.fillStyle = '#4da3ff'; ctx.fill(); ctx.stroke();
-  line(ctx, 13, -38, 13, -24, '#ffd23f', 2); line(ctx, -16, -40, -16, -28, '#ffd23f', 2);
+const SLEIGH = { c: null };
+function sleighSprite() {   // a classic red sleigh, side view, drawn once into a canvas (crisp at every zoom)
+  if (SLEIGH.c) return SLEIGH.c;
+  const W = 380, H = 260, a = document.createElement('canvas'); a.width = W; a.height = H; const g = a.getContext('2d'), O = '#1b1728';
+  g.lineJoin = 'round'; g.lineCap = 'round';
+  // runners (gold, curling up in front)
+  const runner = (dy, col, w) => { g.beginPath(); g.moveTo(28, 232 + dy); g.lineTo(285, 232 + dy); g.bezierCurveTo(330, 232 + dy, 352, 205 + dy, 345, 172 + dy); g.bezierCurveTo(339, 146 + dy, 308, 146 + dy, 312, 170 + dy); g.bezierCurveTo(315, 186 + dy, 334, 182 + dy, 330, 168 + dy);
+    g.moveTo(28, 232 + dy); g.bezierCurveTo(10, 232 + dy, 6, 214 + dy, 20, 210 + dy); g.strokeStyle = O; g.lineWidth = w + 7; g.stroke(); g.strokeStyle = col; g.lineWidth = w; g.stroke(); };
+  runner(-6, '#a8831c', 9);
+  for (const x of [70, 150, 235]) { g.beginPath(); g.moveTo(x, 228); g.lineTo(x + 6, 182); g.strokeStyle = O; g.lineWidth = 13; g.stroke(); g.strokeStyle = '#d9ad35'; g.lineWidth = 7; g.stroke(); }
+  // the sack of presents (sits inside, pokes out above the side)
+  g.beginPath(); g.moveTo(120, 130); g.bezierCurveTo(100, 80, 130, 30, 175, 26); g.bezierCurveTo(222, 30, 246, 80, 228, 130); g.closePath(); g.fillStyle = '#a8743f'; g.fill(); g.strokeStyle = O; g.lineWidth = 5; g.stroke();
+  g.beginPath(); g.moveTo(150, 60); g.quadraticCurveTo(140, 90, 152, 120); g.strokeStyle = 'rgba(90,50,20,.45)'; g.lineWidth = 4; g.stroke();
+  const gift = (x, y, w, h, c, rc, rot) => { g.save(); g.translate(x, y); g.rotate(rot); g.beginPath(); g.rect(-w / 2, -h, w, h); g.fillStyle = c; g.fill(); g.strokeStyle = O; g.lineWidth = 4; g.stroke();
+    g.fillStyle = rc; g.fillRect(-4, -h, 8, h); g.fillRect(-w / 2, -h * .55 - 4, w, 8); g.strokeRect(-w / 2, -h, w, h);
+    for (const sd of [-1, 1]) { g.beginPath(); g.ellipse(sd * 9, -h - 6, 10, 6, sd * .4, 0, 6.2832); g.fillStyle = rc; g.fill(); g.lineWidth = 3; g.stroke(); } g.restore(); };
+  gift(150, 40, 46, 40, '#2e8b57', '#ffd23f', -.18); gift(205, 44, 40, 48, '#3f8ae0', '#ffffff', .2); gift(178, 22, 34, 30, '#ff5d8f', '#ffd23f', .05);
+  g.save(); g.translate(232, 20); g.rotate(.4); g.beginPath(); g.moveTo(0, 60); g.lineTo(0, 10); g.arc(-12, 10, 12, 0, Math.PI, true); g.strokeStyle = O; g.lineWidth = 15; g.stroke(); g.strokeStyle = '#ffffff'; g.lineWidth = 9; g.stroke();
+  g.strokeStyle = '#e03a3a'; g.lineWidth = 5; for (let k = 0; k < 4; k++) { g.beginPath(); g.moveTo(-5, 22 + k * 11); g.lineTo(5, 16 + k * 11); g.stroke(); } g.restore();
+  g.beginPath(); g.ellipse(175, 34, 30, 8, 0, 0, 6.2832); g.fillStyle = '#c9a227'; g.fill(); g.strokeStyle = O; g.lineWidth = 3.5; g.stroke();
+  // body: tall curved back, dipping side, rolled front
+  const body = () => { g.beginPath(); g.moveTo(52, 38); g.bezierCurveTo(78, 30, 92, 52, 92, 82); g.bezierCurveTo(118, 112, 220, 120, 262, 108); g.bezierCurveTo(292, 100, 312, 112, 306, 134);
+    g.bezierCurveTo(300, 158, 272, 186, 240, 192); g.lineTo(62, 192); g.bezierCurveTo(40, 192, 34, 170, 36, 140); g.lineTo(40, 70); g.bezierCurveTo(40, 52, 44, 40, 52, 38); g.closePath(); };
+  body(); const gr = g.createLinearGradient(0, 40, 0, 192); gr.addColorStop(0, '#ee4040'); gr.addColorStop(1, '#b51f25'); g.fillStyle = gr; g.fill(); g.strokeStyle = O; g.lineWidth = 6; g.stroke();
+  // gold trim + ornament
+  g.save(); body(); g.clip(); g.beginPath(); g.moveTo(52, 52); g.bezierCurveTo(74, 46, 80, 64, 80, 90); g.bezierCurveTo(110, 124, 220, 132, 262, 121); g.bezierCurveTo(282, 116, 296, 124, 292, 138); g.strokeStyle = '#f0c74a'; g.lineWidth = 7; g.stroke();
+  g.beginPath(); g.moveTo(50, 178); g.lineTo(250, 178); g.stroke(); g.restore();
+  g.strokeStyle = '#f0c74a'; g.lineWidth = 6; for (const sd of [-1, 1]) { g.beginPath(); g.moveTo(165, 152); g.bezierCurveTo(165 + sd * 26, 128, 165 + sd * 58, 152, 165 + sd * 44, 166); g.bezierCurveTo(165 + sd * 34, 174, 165 + sd * 24, 160, 165 + sd * 34, 155); g.stroke(); }
+  g.beginPath(); g.arc(165, 152, 8, 0, 6.2832); g.fillStyle = '#ffd23f'; g.fill(); g.strokeStyle = O; g.lineWidth = 3; g.stroke();
+  g.beginPath(); g.arc(300, 132, 9, 0, 6.2832); g.fillStyle = '#f0c74a'; g.fill(); g.stroke();
+  // Santa hat hanging on the high back
+  g.save(); g.translate(62, 40); g.beginPath(); g.moveTo(-26, 4); g.quadraticCurveTo(-8, -46, 30, -30); g.quadraticCurveTo(14, -16, 22, 6); g.closePath(); g.fillStyle = '#e03a3a'; g.fill(); g.strokeStyle = O; g.lineWidth = 4; g.stroke();
+  g.beginPath(); g.roundRect(-30, -2, 56, 16, 8); g.fillStyle = '#ffffff'; g.fill(); g.stroke(); g.beginPath(); g.arc(32, -30, 9, 0, 6.2832); g.fill(); g.stroke(); g.restore();
+  runner(0, '#e8bf3f', 10);
+  return SLEIGH.c = a;
+}
+function drawMapSleigh(u, v) {   // advent door 6: St. Nicholas left his sleigh full of presents (in front of the town hall)
+  const z = cam.z; if (z < .2) return; const O = '#1b1728', [x, y] = uvS(u, v), sp = sleighSprite(), k = .2 * z;
+  ctx.save(); ellipse(ctx, x + 4 * z, y + 1 * z, 40 * z, 9 * z, 'rgba(40,50,80,.2)');
+  ctx.drawImage(sp, x - sp.width / 2 * k, y - (sp.height - 18) * k, sp.width * k, sp.height * k);
+  // presents on the ground + boot prints in the snow
+  for (const [dx, c, rc, w, h] of [[-48, '#3f8ae0', '#ffffff', 10, 9], [-36, '#ffd23f', '#e03a3a', 8, 12], [44, '#8e44ad', '#ffd23f', 9, 8]]) { ctx.save(); ctx.translate(x + dx * z, y + 4 * z); ctx.scale(z, z);
+    ctx.beginPath(); ctx.rect(-w / 2, -h, w, h); ctx.fillStyle = c; ctx.fill(); ctx.strokeStyle = O; ctx.lineWidth = 1.1; ctx.stroke(); ctx.fillStyle = rc; ctx.fillRect(-1.2, -h, 2.4, h); ctx.strokeRect(-w / 2, -h, w, h);
+    ellipse(ctx, -2.6, -h - 1.4, 2.8, 1.8, rc, O, .7); ellipse(ctx, 2.6, -h - 1.4, 2.8, 1.8, rc, O, .7); ctx.restore(); }
+  for (let q = 0; q < 6; q++) ellipse(ctx, x - (60 + q * 13) * z, y + (8 + (q % 2) * 5 + q * 3) * z, 3.2 * z, 1.6 * z, 'rgba(110,130,170,.3)');
   ctx.restore();
 }
-function drawMapIce(u, v) {   // advent door 7: an ice sculpture (a big snowflake/star) on a pedestal
-  const z = cam.z; if (z < .25) return; const [x, y] = uvS(u, v), s = z * .9, t = S.T || 0;
-  ctx.save(); ctx.translate(x, y); ctx.scale(s, s); ellipse(ctx, 0, 2, 20, 7, 'rgba(0,0,0,.18)');
-  rrect(ctx, -14, -16, 28, 16, 2); ctx.fillStyle = '#dfe8f5'; ctx.fill(); ctx.strokeStyle = '#1b1728'; ctx.lineWidth = 1.4; ctx.stroke();
-  ctx.save(); ctx.translate(0, -44); ctx.strokeStyle = 'rgba(140,200,255,.95)'; ctx.lineWidth = 6; ctx.lineCap = 'round';
-  for (let k = 0; k < 3; k++) { const a = k * Math.PI / 3; ctx.beginPath(); ctx.moveTo(Math.cos(a) * 24, Math.sin(a) * 24); ctx.lineTo(-Math.cos(a) * 24, -Math.sin(a) * 24); ctx.stroke(); }
-  ctx.strokeStyle = 'rgba(255,255,255,.9)'; ctx.lineWidth = 2; for (let k = 0; k < 3; k++) { const a = k * Math.PI / 3; ctx.beginPath(); ctx.moveTo(Math.cos(a) * 22, Math.sin(a) * 22); ctx.lineTo(-Math.cos(a) * 22, -Math.sin(a) * 22); ctx.stroke(); }
-  ctx.globalAlpha = .5 + .5 * Math.sin(t * 3); circle(ctx, 10, -12, 3, '#ffffff'); ctx.restore(); ctx.restore();
+const ICE_BENNY = { c: null };
+function iceBennySprite() {   // Benny himself, carved out of ice (his real figure, tinted like clear blue ice)
+  if (ICE_BENNY.c) return ICE_BENNY.c;
+  const W = 300, H = 440, a = document.createElement('canvas'); a.width = W; a.height = H; const g = a.getContext('2d');
+  const keepT = S.T; S.T = 0; drawBenny(g, W / 2, H - 20, 1, { mood: 'happy', wave: true }); S.T = keepT;
+  const im = g.getImageData(0, 0, W, H), d = im.data;
+  for (let i = 0; i < d.length; i += 4) { if (!d[i + 3]) continue; const L = (d[i] * .3 + d[i + 1] * .59 + d[i + 2] * .11) / 255, y = Math.floor(i / 4 / W), x = (i / 4) % W, sh = .5 + .5 * Math.sin((x * .9 - y) * .025);
+    const l = Math.min(1, .25 + L * .95); d[i] = 40 + l * 200 + sh * 15; d[i + 1] = 95 + l * 150 + sh * 10; d[i + 2] = 170 + l * 85; d[i + 3] = d[i + 3] * (L < .15 ? .95 : .82); }
+  g.putImageData(im, 0, 0);
+  g.globalCompositeOperation = 'source-atop'; g.strokeStyle = 'rgba(255,255,255,.85)'; g.lineWidth = 6; g.lineCap = 'round';
+  for (const [x1, y1, x2, y2] of [[96, 150, 104, 110], [104, 290, 110, 250], [196, 330, 200, 290], [120, 70, 140, 52]]) { g.beginPath(); g.moveTo(x1, y1); g.lineTo(x2, y2); g.stroke(); }
+  return ICE_BENNY.c = a;
+}
+function drawMapIce(u, v) {   // advent door 7: an ice sculpture of Benny (waving) on an ice block, in the park
+  const z = cam.z; if (z < .2) return; const t = S.T || 0, O = '#1b1728', lw = Math.max(.7, 1.2 * z);
+  const I = (a, b, h) => { const p = uvS(a, b); return [p[0], p[1] - h * z]; };
+  const r = .36, hP = 15; ctx.save(); ctx.lineJoin = 'round';
+  poly(ctx, [I(u - r - .1, v + r + .2, 0), I(u + r + .2, v + r + .2, 0), I(u + r + .2, v - r - .1, 0), I(u - r - .1, v - r - .1, 0)], 'rgba(40,70,120,.18)');
+  // rope barrier with 4 little posts
+  const posts = [[-.6, -.6], [.6, -.6], [.6, .6], [-.6, .6]].map(([a, b]) => I(u + a, v + b, 0));
+  ctx.strokeStyle = '#c0392b'; ctx.lineWidth = Math.max(.6, 1 * z); ctx.beginPath(); for (let k = 0; k < 4; k++) { const p = posts[k], q = posts[(k + 1) % 4]; ctx.moveTo(p[0], p[1] - 7 * z); ctx.quadraticCurveTo((p[0] + q[0]) / 2, (p[1] + q[1]) / 2 - 4 * z, q[0], q[1] - 7 * z); } ctx.stroke();
+  // ice block pedestal
+  poly(ctx, [I(u - r, v + r, 0), I(u + r, v + r, 0), I(u + r, v + r, hP), I(u - r, v + r, hP)], 'rgba(170,215,250,.92)', '#3d6fa8', lw);
+  poly(ctx, [I(u + r, v + r, 0), I(u + r, v - r, 0), I(u + r, v - r, hP), I(u + r, v + r, hP)], 'rgba(130,185,235,.92)', '#3d6fa8', lw);
+  poly(ctx, [I(u - r, v + r, hP), I(u + r, v + r, hP), I(u + r, v - r, hP), I(u - r, v - r, hP)], 'rgba(225,243,255,.95)', '#3d6fa8', lw);
+  const [px, py] = I(u, v + r, hP * .5); ctx.save(); ctx.translate(px, py); ctx.transform(1, -.5, 0, 1, 0, 0); rrect(ctx, -11 * z, -3.5 * z, 22 * z, 7 * z, 1.5 * z); ctx.fillStyle = '#d8b04a'; ctx.fill(); ctx.strokeStyle = O; ctx.lineWidth = Math.max(.4, .6 * z); ctx.stroke(); txt('BENNY', 0, .4 * z, Math.max(3, 4.6 * z), '#3a2a10', 'center', 'middle'); ctx.restore();
+  // the statue
+  const sp = iceBennySprite(), k = .2 * z, [bx, by] = I(u, v, hP);
+  ctx.drawImage(sp, bx - sp.width / 2 * k, by - (sp.height - 20) * k, sp.width * k, sp.height * k);
+  // glints
+  for (let q = 0; q < 4; q++) { const ph = (t * .6 + q * .27) % 1, a = Math.sin(ph * Math.PI); if (a < .2) continue; const gx = bx + [-12, 14, -4, 9][q] * z, gy = by - [52, 38, 22, 60][q] * z;
+    ctx.save(); ctx.globalAlpha = a; ctx.strokeStyle = '#ffffff'; ctx.lineWidth = Math.max(.6, 1 * z); const s = (2 + 2 * a) * z; ctx.beginPath(); ctx.moveTo(gx - s, gy); ctx.lineTo(gx + s, gy); ctx.moveTo(gx, gy - s); ctx.lineTo(gx, gy + s); ctx.stroke(); ctx.restore(); }
+  for (const p of posts) { line(ctx, p[0], p[1], p[0], p[1] - 9 * z, '#d8b04a', Math.max(1, 1.8 * z)); circle(ctx, p[0], p[1] - 9 * z, Math.max(.8, 1.6 * z), '#d8b04a', O, Math.max(.3, .4 * z)); }
+  ctx.restore();
 }
 const XC_M = ['#ff4d4d', '#ffd23f', '#46e08a', '#4da3ff', '#ff8fd0'];
 function drawMapDrinks(u, v) {   // advent door 8: a wooden Christmas-market hut selling hot cocoa (on the marketplace)
-  const z = cam.z; if (z < .2) return; const t = S.T || 0, n = nightAmount();
-  const W = 1.2, D = .8, u0 = u - W / 2, u1 = u + W / 2, v0 = v - D / 2, v1 = v + D / 2, H = 30 * z, RH = 20 * z, O_ = '#1b1728', lw = Math.max(.8, 1.4 * z);
-  const P = (a, b, h) => { const p = uvS(a, b); return [p[0], p[1] - (h || 0)]; };
+  const z = cam.z; if (z < .2) return; const t = S.T || 0, n = nightAmount(), O = '#1b1728', lw = Math.max(.7, 1.3 * z);
+  const I = (a, b, h) => { const p = uvS(a, b); return [p[0], p[1] - h * z]; };
+  const Lh = 1.2, Dh = .75, u0 = u - Lh / 2, u1 = u + Lh / 2, v0 = v - Dh / 2, v1 = v + Dh / 2, vm = v, H = 28, RH = 17, ov = .1;
   ctx.save(); ctx.lineJoin = 'round';
-  poly(ctx, [P(u0 + .08, v1 + .12), P(u1 + .12, v1 + .12), P(u1 + .12, v0 + .08), P(u0 + .08, v0 + .08)], 'rgba(0,0,0,.18)');
-  // walls (planks)
-  poly(ctx, [P(u0, v1), P(u1, v1), P(u1, v1, H), P(u0, v1, H)], '#9a6436', O_, lw);
-  poly(ctx, [P(u1, v1), P(u1, v0), P(u1, v0, H), P(u1, v1, H)], '#7a4c28', O_, lw);
-  ctx.strokeStyle = 'rgba(60,35,15,.35)'; ctx.lineWidth = Math.max(.5, .8 * z);
-  for (let k = 1; k < 6; k++) { const h = H * k / 6, a1 = P(u0, v1, h), b1 = P(u1, v1, h), c1 = P(u1, v0, h); ctx.beginPath(); ctx.moveTo(a1[0], a1[1]); ctx.lineTo(b1[0], b1[1]); ctx.lineTo(c1[0], c1[1]); ctx.stroke(); }
-  // serving hatch with warm light inside + counter
-  const hu0 = u0 + .18, hu1 = u1 - .18, hl = H * .38, hh = H * .82;
-  poly(ctx, [P(hu0, v1, hl), P(hu1, v1, hl), P(hu1, v1, hh), P(hu0, v1, hh)], n > .3 ? '#ffcf7a' : '#4a2c16', O_, lw);
-  if (n < .3) { const g1 = P(hu0 + .1, v1, hh - 2 * z), g2 = P(hu1 - .1, v1, hh - 2 * z); line(ctx, g1[0], g1[1], g2[0], g2[1], 'rgba(255,200,120,.5)', Math.max(1, 3 * z)); }
-  poly(ctx, [P(hu0 - .06, v1, hl), P(hu1 + .06, v1, hl), P(hu1 + .06, v1 + .16, hl), P(hu0 - .06, v1 + .16, hl)], '#c48a52', O_, lw);
-  poly(ctx, [P(hu0 - .06, v1 + .16, hl), P(hu1 + .06, v1 + .16, hl), P(hu1 + .06, v1 + .16, hl - 3 * z), P(hu0 - .06, v1 + .16, hl - 3 * z)], '#8a5a32', O_, lw * .7);
-  // mugs with steam on the counter
-  for (let k = 0; k < 4; k++) { const cu = hu0 + .08 + k * (hu1 - hu0 - .16) / 3, [mx, my] = P(cu, v1 + .08, hl); rrect(ctx, mx - 2.6 * z, my - 5.5 * z, 5.2 * z, 5.5 * z, 1.2 * z); ctx.fillStyle = k % 2 ? '#ffffff' : '#e8483a'; ctx.fill(); ctx.strokeStyle = O_; ctx.lineWidth = Math.max(.5, .7 * z); ctx.stroke();
-    for (let q = 0; q < 2; q++) { const p = (t * .45 + k * .27 + q * .5) % 1; ctx.globalAlpha = (1 - p) * .75; circle(ctx, mx + Math.sin(p * 7 + k) * 2.5 * z, my - 7 * z - p * 22 * z, (1.4 + p * 2.2) * z, '#ffffff'); ctx.globalAlpha = 1; } }
-  // striped awning over the hatch
-  for (let k = 0; k < 6; k++) { const a1 = hu0 - .06 + (hu1 - hu0 + .12) * k / 6, b1 = hu0 - .06 + (hu1 - hu0 + .12) * (k + 1) / 6;
-    poly(ctx, [P(a1, v1, hh + 3 * z), P(b1, v1, hh + 3 * z), P(b1, v1 + .2, hh - 4 * z), P(a1, v1 + .2, hh - 4 * z)], k % 2 ? '#ffffff' : '#d8343a', O_, lw * .6); }
-  // gable roof along u, with snow
-  const ra = P(u0 - .1, v, H + RH), rb = P(u1 + .1, v, H + RH);
-  poly(ctx, [P(u0 - .1, v1 + .14, H - 2 * z), P(u1 + .1, v1 + .14, H - 2 * z), rb, ra], '#6b3a22', O_, lw);
-  poly(ctx, [P(u1, v1, H), P(u1, v0, H), P(u1, v, H + RH)], '#7a4c28', O_, lw);
-  poly(ctx, [P(u0 - .06, v1 * .35 + v * .65, H + RH * .66), P(u1 + .1, v1 * .35 + v * .65, H + RH * .66), rb, ra], '#ffffff', O_, lw * .6);
-  // fairy lights along the eave
-  for (let k = 0; k <= 9; k++) { const uu = u0 - .05 + (W + .1) * k / 9, [bx, by] = P(uu, v1 + .14, H - 3 * z - Math.sin(k / 9 * Math.PI * 3) * 1.5 * z), on = .55 + .45 * Math.sin(t * 4 + k * 1.7), c = XC_M[k % 5];
-    if (n > .15) { ctx.globalAlpha = .35 * on * n; circle(ctx, bx, by, 5 * z, c); ctx.globalAlpha = 1; } circle(ctx, bx, by, Math.max(.8, 1.6 * z), c, O_, Math.max(.3, .4 * z)); }
-  // sign on the roof
-  const [sx, sy] = P(u, v1 * .5 + v * .5, H + RH + 7 * z); rrect(ctx, sx - 24 * z, sy - 7 * z, 48 * z, 13 * z, 3 * z); ctx.fillStyle = '#fff3c4'; ctx.fill(); ctx.strokeStyle = O_; ctx.lineWidth = lw; ctx.stroke();
-  txt('HOT COCOA', sx, sy - .3 * z, Math.max(4, 6.6 * z), '#7a3a12', 'center', 'middle');
-  // chalk board menu + a little standing table with a mug in front
-  const [cx, cy] = P(u1 + .25, v1 + .2); poly(ctx, [[cx - 5 * z, cy], [cx - 4 * z, cy - 16 * z], [cx + 4 * z, cy - 16 * z], [cx + 5 * z, cy]], '#2b2a33', O_, lw * .7);
-  txt('☕ 2€', cx, cy - 9 * z, Math.max(3, 4.2 * z), '#ffffff', 'center', 'middle');
-  const [tx, ty] = P(u0 + .1, v1 + .65); line(ctx, tx, ty, tx, ty - 14 * z, '#5b4028', Math.max(1, 1.6 * z)); ellipse(ctx, tx, ty - 14 * z, 7 * z, 3 * z, '#8a5a32', O_, lw * .7);
-  rrect(ctx, tx - 2 * z, ty - 19 * z, 4 * z, 4.5 * z, 1 * z); ctx.fillStyle = '#ffffff'; ctx.fill(); ctx.stroke();
+  poly(ctx, [I(u0, v1 + .15, 0), I(u1 + .18, v1 + .15, 0), I(u1 + .18, v0, 0), I(u0, v0, 0)], 'rgba(0,0,0,.18)');
+  // back roof slope (seen from above, behind the ridge)
+  poly(ctx, [I(u0 - ov, v0 - ov, H - 1), I(u1 + ov, v0 - ov, H - 1), I(u1 + ov, vm, H + RH), I(u0 - ov, vm, H + RH)], '#5a301a', O, lw);
+  poly(ctx, [I(u0 - ov, v0 - ov * .2 + (vm - v0) * .0, H + 2), I(u1 + ov, v0 - ov * .2, H + 2), I(u1 + ov, vm, H + RH + 1.5), I(u0 - ov, vm, H + RH + 1.5)], '#f4f8ff', O, lw * .6);
+  // walls
+  poly(ctx, [I(u0, v1, 0), I(u1, v1, 0), I(u1, v1, H), I(u0, v1, H)], '#a06a3a', O, lw);
+  poly(ctx, [I(u1, v1, 0), I(u1, v0, 0), I(u1, v0, H), I(u1, vm, H + RH), I(u1, v1, H)], '#7e4f2a', O, lw);   // end wall incl. gable
+  ctx.strokeStyle = 'rgba(70,40,18,.38)'; ctx.lineWidth = Math.max(.5, .8 * z);
+  for (let k = 1; k < 7; k++) { const h = H * k / 7; let a1 = I(u0, v1, h), b1 = I(u1, v1, h), c1 = I(u1, v0, h); ctx.beginPath(); ctx.moveTo(a1[0], a1[1]); ctx.lineTo(b1[0], b1[1]); ctx.lineTo(c1[0], c1[1]); ctx.stroke(); }
+  // a little round window in the gable
+  { const [wx, wy] = I(u1, vm, H + 6); circle(ctx, wx, wy, 3.2 * z, n > .3 ? '#ffd27a' : '#3a2414', O, lw * .7); }
+  // serving hatch (warm inside), shelf with mugs on the back wall
+  const a0 = u0 + .16, a1 = u1 - .16, hl = 10, hh = 23;
+  poly(ctx, [I(a0, v1, hl), I(a1, v1, hl), I(a1, v1, hh), I(a0, v1, hh)], n > .3 ? '#ffcf7a' : '#3f2412', O, lw);
+  { const p = I(a0 + .05, v1, hh - 4), q = I(a1 - .05, v1, hh - 4); line(ctx, p[0], p[1], q[0], q[1], '#8a5a32', Math.max(.8, 1.4 * z)); for (let k = 0; k < 5; k++) { const [mx, my] = I(a0 + .1 + k * (a1 - a0 - .2) / 4, v1, hh - 4); rrect(ctx, mx - 1.6 * z, my - 3 * z, 3.2 * z, 3 * z, .6 * z); ctx.fillStyle = k % 2 ? '#e8483a' : '#ffffff'; ctx.fill(); } }
+  // counter (sticks out of the hatch)
+  poly(ctx, [I(a0 - .05, v1, hl), I(a1 + .05, v1, hl), I(a1 + .05, v1 + .17, hl), I(a0 - .05, v1 + .17, hl)], '#cf9a5f', O, lw);
+  poly(ctx, [I(a0 - .05, v1 + .17, hl), I(a1 + .05, v1 + .17, hl), I(a1 + .05, v1 + .17, hl - 2.5), I(a0 - .05, v1 + .17, hl - 2.5)], '#8a5a32', O, lw * .7);
+  // mugs on the counter with steam
+  for (let k = 0; k < 3; k++) { const cu = a0 + .15 + k * (a1 - a0 - .3) / 2, [mx, my] = I(cu, v1 + .09, hl); rrect(ctx, mx - 2.4 * z, my - 5 * z, 4.8 * z, 5 * z, 1 * z); ctx.fillStyle = k === 1 ? '#e8483a' : '#ffffff'; ctx.fill(); ctx.strokeStyle = O; ctx.lineWidth = Math.max(.4, .6 * z); ctx.stroke();
+    ctx.beginPath(); ctx.arc(mx + 2.8 * z, my - 2.6 * z, 1.5 * z, -1.2, 1.2); ctx.stroke();
+    for (let q = 0; q < 2; q++) { const p = (t * .45 + k * .3 + q * .5) % 1; ctx.globalAlpha = (1 - p) * .7; circle(ctx, mx + Math.sin(p * 7 + k) * 2 * z, my - 7 * z - p * 18 * z, (1.2 + p * 2) * z, '#ffffff'); ctx.globalAlpha = 1; } }
+  // striped awning above the hatch
+  for (let k = 0; k < 6; k++) { const s0 = a0 - .06 + (a1 - a0 + .12) * k / 6, s1 = a0 - .06 + (a1 - a0 + .12) * (k + 1) / 6;
+    poly(ctx, [I(s0, v1, hh + 2), I(s1, v1, hh + 2), I(s1, v1 + .2, hh - 3), I(s0, v1 + .2, hh - 3)], k % 2 ? '#ffffff' : '#d8343a', O, lw * .6); }
+  // front roof slope, fascia, snow
+  poly(ctx, [I(u0 - ov, v1 + ov, H - 1), I(u1 + ov, v1 + ov, H - 1), I(u1 + ov, vm, H + RH), I(u0 - ov, vm, H + RH)], '#6e3c20', O, lw);
+  poly(ctx, [I(u0 - ov, v1 + ov, H - 1), I(u1 + ov, v1 + ov, H - 1), I(u1 + ov, v1 + ov, H - 3.5), I(u0 - ov, v1 + ov, H - 3.5)], '#4a2814', O, lw * .6);
+  poly(ctx, [I(u1 + ov, v1 + ov, H - 1), I(u1 + ov, vm, H + RH), I(u1 + ov, v0 - ov, H - 1), I(u1 + ov, v0 - ov, H - 3.5), I(u1 + ov, vm, H + RH - 2.5), I(u1 + ov, v1 + ov, H - 3.5)], '#4a2814', O, lw * .6);
+  { const sn = []; const N = 10; for (let k = 0; k <= N; k++) sn.push(I(u0 - ov + (Lh + 2 * ov) * k / N, vm, H + RH + 1.5)); for (let k = N; k >= 0; k--) { const f = .4 + .05 * Math.sin(k * 2.6); sn.push(I(u0 - ov + (Lh + 2 * ov) * k / N, vm + (v1 + ov - vm) * f, H + RH - (RH + 1) * f)); } poly(ctx, sn, '#ffffff', O, lw * .6); }
+  // fairy lights hanging under the front eave
+  for (let k = 0; k <= 9; k++) { const s = k / 9, [bx, by] = I(u0 - ov + .04 + (Lh + 2 * ov - .08) * s, v1 + ov, H - 4 - Math.sin(s * Math.PI * 3) * 1.6), on = .55 + .45 * Math.sin(t * 4 + k * 1.7), c = XC_M[k % 5];
+    if (n > .15) { ctx.globalAlpha = .35 * on * n; circle(ctx, bx, by, 5 * z, c); ctx.globalAlpha = 1; } circle(ctx, bx, by + 1.2 * z, Math.max(.8, 1.5 * z), c, O, Math.max(.3, .4 * z)); }
+  // sign board on two posts above the front slope
+  { const [sx, sy] = I(u, vm, H + RH + 11); const p1 = I(u - .3, vm, H + RH), p2 = I(u + .3, vm, H + RH);
+    line(ctx, p1[0], p1[1], p1[0], sy, '#4a2814', Math.max(.8, 1.4 * z)); line(ctx, p2[0], p2[1], p2[0], sy, '#4a2814', Math.max(.8, 1.4 * z));
+    rrect(ctx, sx - 22 * z, sy - 6.5 * z, 44 * z, 12 * z, 2.5 * z); ctx.fillStyle = '#fff3c4'; ctx.fill(); ctx.strokeStyle = O; ctx.lineWidth = lw; ctx.stroke(); txt('HOT COCOA', sx, sy - .2 * z, Math.max(3.5, 6.2 * z), '#7a3a12', 'center', 'middle'); }
+  // A-frame chalkboard (well in front of the hut, text fits inside)
+  { const [cx, cy] = I(u1 + .05, v1 + .62, 0), w = 9 * z, h = 15 * z; poly(ctx, [[cx - w * .62, cy], [cx - w * .5, cy - h], [cx + w * .5, cy - h], [cx + w * .62, cy]], '#5b4028', O, lw * .7);
+    poly(ctx, [[cx - w * .5, cy - 1.5 * z], [cx - w * .4, cy - h + 1.5 * z], [cx + w * .4, cy - h + 1.5 * z], [cx + w * .5, cy - 1.5 * z]], '#2b2a33');
+    txt('☕', cx, cy - h * .66, Math.max(3, 4.2 * z), '#ffffff', 'center', 'middle'); txt('2€', cx, cy - h * .3, Math.max(3, 3.8 * z), '#ffd23f', 'center', 'middle'); }
+  // standing table with a mug, off to the left
+  { const [tx, ty] = I(u0 - .1, v1 + .7, 0); line(ctx, tx, ty, tx, ty - 14 * z, '#5b4028', Math.max(1, 1.6 * z)); ellipse(ctx, tx, ty - 14 * z, 7 * z, 3.2 * z, '#8a5a32', O, lw * .7);
+    rrect(ctx, tx - 2 * z, ty - 19.5 * z, 4 * z, 4.5 * z, 1 * z); ctx.fillStyle = '#ffffff'; ctx.fill(); ctx.strokeStyle = O; ctx.lineWidth = Math.max(.4, .6 * z); ctx.stroke(); }
   ctx.restore();
 }
 function drawSkiHill() {   // 8.12.: giant snow hill in District 2 (no lift yet)
@@ -8381,7 +8455,7 @@ const SKI_C = [C2[0] + Math.cos(-1.0) * 190, C2[1] + Math.sin(-1.0) * 190], SKI_
 // District 2: island = snowman + fire pit · the promenade around the canal = the rest, spaced out
 const XMAS = (() => { const D2 = (a, r) => [C2[0] + Math.cos(a) * r, C2[1] + Math.sin(a) * r];
   return { snowman: [[2.35, 3.75], D2(2.35, 1.75)], fire: [[3.8, 2.3], D2(5.49, 1.75)], drinks: [[-21.4, -15.4], D2(.555, 4.75)], cookies: [[-21.55, -14.15], D2(1.255, 4.75)],
-    music: [[-17.0, -21.9], D2(2.126, 4.75)], sleigh: [[5.05, 16.55], D2(3.697, 4.75)], ice: [[14.1, 5.0], D2(5.268, 4.75)] }; })();
+    music: [[-17.0, -21.9], D2(2.126, 4.75)], sleigh: [[3.05, 17.2], D2(3.697, 4.75)], ice: [[13.4, 5.6], D2(5.268, 4.75)] }; })();
 const MID = [(G1[0] + G2[0]) / 2, (G1[1] + G2[1]) / 2], NRM = [0, 1];
 const RIVER = []; for (let s = -170; s <= 170; s += 1.5) { const off = Math.sin(s * .045) * 7 + Math.sin(s * .11) * 2.5; RIVER.push([MID[0] + off, MID[1] + s]); }
 // the same river, but on and on to the horizon (only drawn on the map; the boats and the 3D streets use the part above)

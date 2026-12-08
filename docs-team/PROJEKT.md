@@ -545,3 +545,6 @@ Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
 - Schnee liegt jetzt bis 01.01.2027 (SNOWY).
 - Loyalitäts-Stufe 14 Tage: Bank im 3D-Hausviewer aus den Blumenbeeten raus (vorne links auf den Rasen); auf der 2D-Karte jetzt auch Bank + Laterne (drawHouseBench).
 - Hinweis: Die world-src-Quellen sind für diesen Umbau NICHT vollständig nachgezogen – index.html ist maßgeblich.
+- 08.12. (2. Runde Kritik): Schlitten = detailliertes Seitenansicht-Sprite (sleighSprite: goldene Kufen mit Schnörkel, rotes Holz mit Goldverzierung, Sack mit Geschenken + Zuckerstange, Nikolausmütze), steht jetzt direkt vor dem Rathaus-Eingang (3.05, 17.2), Geschenke + Stiefelspuren daneben.
+  Kakao-Hütte sauber neu konstruiert (Satteldach mit Vorder-/Rückseite + Giebel, gleichmäßiges Schneeband, Schild auf Pfosten über dem First, Tafel/Stehtisch frei davor).
+  Eisskulptur = Benny selbst (sein echtes Figur-Rendering, pixelweise eisblau eingefärbt, Glanzlichter, Funkeln) auf Eisblock mit goldenem „BENNY“-Schild und Absperrkordel; im Park auf freier Wiese (13.4, 5.6).
