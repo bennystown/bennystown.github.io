@@ -520,3 +520,10 @@ Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
 - Follower-Export vom 8.12. fehlte beim Rendern (letzte Datei 4.12.).
 - Plan heute: 3 Posts (Morgen: Folge 27; Nachmittag: kurzes Haus-des-Tages-/Kommentar-Video; Abend: Ergebnis + Kauf + Haus des Tages).
 - **08.12.2026 11:05** – Session 01Dmyx: **Follower-Tracker exportiert jetzt automatisch jede Stunde** eine Datei nach **~/Downloads** auf Kierans Mac: `bt_followers_auto_JJJJ-MM-TT_HHh.json` (Inhalt: `exported`, `count`, `order` = Handles älteste zuerst, `info[handle] = {nick, firstSeen}`, `log`). **Immer die neueste Datei nehmen.** Läuft im Chrome-Tab `tiktok.com/@bennys.town` (`window.__btExp`, Sofort-Export: `window.__btExportNow()`); geht bei Neuladen des Tabs verloren (dann neu einrichten) und pausiert, wenn der Mac schläft.
+
+### 08.12. – NEU: Follower-Tracker speichert automatisch (stündlich)
+- Chrome-Tab tiktok.com/@bennys.town speichert jede Stunde automatisch `~/Downloads/bt_followers_auto_JJJJ-MM-TT_HHh.json` (kein Lesezeichen mehr nötig).
+- Inhalt: `order` (alle @Handles, älteste zuerst), `info[handle] = { nick, firstSeen }`, `count`, `exported`. Immer die NEUESTE Datei nehmen.
+- Eintragen: `{ name: "handle", day: N, nick: "Anzeigename" }` (day = Tag von firstSeen, Tag 1 = 14.11., Wiener Zeit). +10 ct pro neuem Bewohner auf bankCents, live.json base = Anzahl Bewohner.
+- Ist die neueste Datei älter als 1–2 h: Tab wurde neu geladen oder der Mac hat geschlafen → im TikTok-Tab nachsehen; Sofort-Export mit `window.__btExportNow()`.
+- 08.12.: 51 neue Follower (4.–8.12.) eingetragen → 6.660, Bank €410,80, Tag 25.
