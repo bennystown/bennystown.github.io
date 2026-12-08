@@ -509,3 +509,13 @@ Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
 - Abendvideo: Ergebnis (Feuerstelle 53 %, Kakao 42 %, Eisbahn 5 %) → Erklärung → −€60 (Bank €393,70) → Kameraflug Altstadt → Bezirk 2 („nobody gets left out“) → Countdown, −15 → +5 °C → Schneemann zittert nicht mehr, Nachbarn wärmen sich → Türchen 2 🍪 Kekse → Mittens kommt raus und liegt am Feuer → Haus des Tages @waltuhred (als Zufall) → Follow. Kein offenes Ende (Kieran-Wunsch).
 - Website: Feuerstelle (milestone firePit) + Keks-Tisch (adventDay ≥ 2) in Altstadt (3.8,2.3 / 3.0,1.7) und Bezirk 2 (C2 + 1.75 @ 5.49 / C2 + 2.0 @ 4.75), 2D + 3D (Flammen in Glow-Farben, Bodenlicht über lamp-pools).
 - Haus des Tages bisher: yopmonster, gordeybilokur, reubenclark16, mahlapakk0, gojoooomyboyyy2, waltuhred.
+
+### 04.12. – Folge 26 „Türchen 3 vergessen + Ein-Schlitten-Umfrage“ (nicht gepostet)
+- Gerendert, aber die Stimme kam erst später an; Kieran hat 4 Tage pausiert → Folge veraltet. Pipeline: /tmp/ep26 (nicht gesichert).
+- Website 4.12.: 120 Follower (30.11.–4.12.) → 6.609, Tag 21, Bank €405,70; Schlittenhügel (Türchen 3) in beiden Bezirken.
+
+### 08.12. – Folge 27 „Eingeschneit + Türchen 4–8“ (1:17)
+- Comeback nach 4 Tagen Pause: Benny war eingeschneit, Nachbarn graben ihn aus → Türchen 4–8 auf einmal (🎶 Musik, 🧦 Strümpfe an jedem Haus, 🎅 Nikolaus-Schlitten, ❄️ Eisskulptur, ☕ Heißgetränke-Stand – „cocoa fans, you won“) → neue Nachbarn → Problem: nur EIN Schlitten → Umfrage: Sleds for everyone €40 / A tiny ski lift €90 / Snowboard park €70.
+- Website: Türchen 4–8 in Altstadt + Bezirk 2, 2D + 3D (Strümpfe = drawStocking an jedem Haus ab Zoom .32).
+- Follower-Export vom 8.12. fehlte beim Rendern (letzte Datei 4.12.).
+- Plan heute: 3 Posts (Morgen: Folge 27; Nachmittag: kurzes Haus-des-Tages-/Kommentar-Video; Abend: Ergebnis + Kauf + Haus des Tages).
