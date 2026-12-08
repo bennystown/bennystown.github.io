@@ -534,3 +534,14 @@ Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
 2. **Bild = gesprochener Text.** Wenn Benny etwas sagt, muss genau das zu sehen sein (Beispiel-Fehler Folge 27: „bis zum Dach eingeschneit“, aber beim Ausgraben war gar kein Haus zu sehen → das Haus muss unter dem Schnee erkennbar sein und beim Graben freigelegt werden).
 3. **Bewegungen richtig animieren** (Beispiel-Fehler: Schlitten). Objekte folgen dem Untergrund (Hang-Tangente → Drehung), Figur sitzt fest auf dem Objekt, Easing (Anfahren/Abbremsen), Nachwirkung (Schneestaub, Wackeln), keine Sprünge zwischen Frames.
 4. **Vor dem Rendern prüfen:** nicht nur Einzelbilder, sondern für jede Bewegungsszene eine Bildfolge (5 Bilder/s) als Kontaktbogen ansehen; Logik-Check Text ↔ Bild Satz für Satz.
+
+### 08.12. – Umbau nach Kieran-Kritik (Bennys Platz war zugemüllt)
+- **Regel:** Geschenke/Käufe NICHT alle auf Bennys Platz werfen – sinnvoll verteilen, an passende Orte, mit Details.
+- Neue zentrale Positions-Tabelle `XMAS` im Welt-Modul (W3.XMAS, 2D + 3D lesen daraus):
+  - Altstadt: Bennys Platz = ⛄ Schneemann + 🔥 Feuerstelle · Marktplatz = ☕ Kakao-Hütte (neu: Holzhütte mit Schneedach, Lichterkette, Markise, dampfende Tassen, Tafel, Stehtisch), 🍪 Keks-Tisch, 🎶 Grammophon vor der Pizzeria · Park = ❄️ Eisskulptur · Rathaus = 🎅 Nikolaus-Schlitten
+  - Bezirk 2: Insel = Schneemann + Feuerstelle · Promenade um den Kanal (r 4.75) = Rest, gleichmäßig verteilt
+- Kleine Schlittenhügel (Türchen 3) entfernt. Es gibt nur noch EINEN riesigen Hügel: AUSSERHALB, nordöstlich hinter der Mauer von Bezirk 2 (SKI_C = C2 + 190 @ −1.0 rad, SKI_R = 50). Keine Grundstücke mehr reserviert (Filter entfernt).
+- Markt-Emojis der Läden nur noch ab Zoom > .4 (vorher beim Rauszoomen riesige 🍔🍎).
+- Schnee liegt jetzt bis 01.01.2027 (SNOWY).
+- Loyalitäts-Stufe 14 Tage: Bank im 3D-Hausviewer aus den Blumenbeeten raus (vorne links auf den Rasen); auf der 2D-Karte jetzt auch Bank + Laterne (drawHouseBench).
+- Hinweis: Die world-src-Quellen sind für diesen Umbau NICHT vollständig nachgezogen – index.html ist maßgeblich.

@@ -174,7 +174,7 @@ function shade(hex, k) {
 
 /* ---------------------------------------------------------- draw helpers */
 // ❄️ first snow (day 5): snow lies on the ground for two days (18.–19.11.2026), test with #snowcover
-const SNOWY = (() => { if (/snowcover/.test(location.hash)) return true; if (/nosnow/.test(location.hash)) return false; const d = new Date(), k = d.getFullYear() * 10000 + (d.getMonth() + 1) * 100 + d.getDate(); return (k >= 20261118 && k <= 20261119) || (k >= 20261127 && k <= 20261201); })();   /* snow lies 27.11.–01.12. (Kieran) */
+const SNOWY = (() => { if (/snowcover/.test(location.hash)) return true; if (/nosnow/.test(location.hash)) return false; const d = new Date(), k = d.getFullYear() * 10000 + (d.getMonth() + 1) * 100 + d.getDate(); return (k >= 20261118 && k <= 20261119) || (k >= 20261127 && k <= 20270101); })();   /* snow lies 27.11. until New Year (Kieran 8.12.) */
 const SNOW_MAP = { '#4f985c': '#e7eef5', '#3f8a4e': '#d9e3ec', '#4b9a5a': '#e0e8f0', '#5aa868': '#eef3f8', '#3e8fc9': '#a9cbe3', '#2b6f9e': '#8fb6d2', '#4fa3d9': '#b9d8ec' };
 /* snow on the ground while SNOWY (Kieran 27.11.: snow lies 27.11.–01.12.): grass colours of the 2D world and the 3D ground turn white */
 const SNOW_FILL = { '#4f985c': '#e7eef5', '#62a35a': '#eef3f8', '#66a95b': '#eef3f8', '#4b8848': '#dbe4ee', '#5d9e57': '#e9eff6', '#5aa868': '#eef3f8', '#3f8a4e': '#d9e3ec', '#5fa55a': '#eef3f8' };
@@ -282,7 +282,7 @@ function drawShopF(u, v, sh, g, face) {
     poly(ctx, [[x0, y0 - 26 * z], [x1, y1 - 26 * z], [x1 + (face === 'v' ? 6 : 8) * z, y1 - 18 * z + (face === 'v' ? 0 : 3 * z)], [x0 + (face === 'v' ? 6 : 8) * z, y0 - 18 * z + (face === 'v' ? 0 : 3 * z)]], k % 2 ? '#fff4e0' : sh[3], OUT, .8 * z); }
   const mx = lerp(A[0], B[0], .3), my = lerp(A[1], B[1], .3); ctx.fillStyle = '#6b4a33'; ctx.fillRect(mx - 4 * z, my - 16 * z, 8 * z, 16 * z);
   const wx = lerp(A[0], B[0], .72), wy = lerp(A[1], B[1], .72); ctx.fillStyle = '#ffd56b'; ctx.fillRect(wx - 6 * z, wy - 15 * z, 12 * z, 9 * z);
-  const [tx, ty] = uvS((u + u1) / 2, (v + v1) / 2); emoji(ctx, sh[0], tx, ty - 58 * z, Math.max(8, 26 * z));
+  const [tx, ty] = uvS((u + u1) / 2, (v + v1) / 2); if (z > .4) emoji(ctx, sh[0], tx, ty - 58 * z, 26 * z);
   if (z > .7) tag(tx, ty - 80 * z, sh[1], sh[3], 1);
 }
 function drawUmbrellaStall(u, v, col, g, k) {
@@ -572,6 +572,19 @@ function drawFence(part, h, z) {
   if (h.flip) { ctx.save(); ctx.translate(x, y); ctx.scale(-1, 1); ctx.drawImage(sp.c, -sp.ax * k, -sp.ay * k, sp.c.width * k, sp.c.height * k); ctx.restore(); return; }   /* mirrored house → mirrored fence, gate stays in front of the door */
   ctx.drawImage(sp.c, x - sp.ax * k, y - sp.ay * k, sp.c.width * k, sp.c.height * k);
 }
+function drawHouseBench(h, z) {   // loyalty tier 3 (14 days): own bench + glowing lantern in the front garden (also on the map, not only in 3D)
+  const fl = h.flip, Q = (di, dj) => fl ? uvS(h.i + dj, h.j + di) : uvS(h.i + di, h.j + dj), k = z, n = nightAmount();
+  const a = Q(-.34, .37), b = Q(-.08, .37), a2 = Q(-.34, .32), b2 = Q(-.08, .32), H = 5 * k, HB = 10 * k;
+  ctx.save(); ctx.lineJoin = 'round'; ctx.lineCap = 'round';
+  for (const p of [a, b]) line(ctx, p[0], p[1], p[0], p[1] - H, '#5b4028', Math.max(1, 1.4 * k));
+  line(ctx, a2[0], a2[1] - H, a2[0], a2[1] - HB, '#5b4028', Math.max(1, 1.2 * k)); line(ctx, b2[0], b2[1] - H, b2[0], b2[1] - HB, '#5b4028', Math.max(1, 1.2 * k));
+  poly(ctx, [[a2[0], a2[1] - HB], [b2[0], b2[1] - HB], [b2[0], b2[1] - HB + 3 * k], [a2[0], a2[1] - HB + 3 * k]], '#a77b4f', '#1b1728', Math.max(.6, .8 * k));
+  poly(ctx, [[a2[0], a2[1] - H], [b2[0], b2[1] - H], [b[0], b[1] - H], [a[0], a[1] - H]], '#b98a59', '#1b1728', Math.max(.6, .8 * k));
+  const L = Q(-.42, .42), LH = 24 * k; line(ctx, L[0], L[1], L[0], L[1] - LH, '#3a3f55', Math.max(1, 1.6 * k));
+  if (n > .2) { ctx.globalAlpha = .5 * n; circle(ctx, L[0], L[1] - LH, 9 * k, 'rgba(255,214,107,.8)'); ctx.globalAlpha = 1; }
+  circle(ctx, L[0], L[1] - LH, Math.max(1.2, 2.6 * k), '#ffe08a', '#1b1728', Math.max(.5, .6 * k));
+  ctx.restore();
+}
 function drawFlowers(h, z) {
   if (z < .3) { const sp = flowerSprite(h.idx % 16, .2), k = z / .2, [x, y] = uvS(h.i, h.j); ctx.drawImage(sp.c, x - sp.ax * k, y - sp.ay * k, sp.c.width * k, sp.c.height * k); return; }
   const sc = FLOWER_STEPS.find(s => s >= z * DPR * .9) || 3, sp = flowerSprite(h.idx % 16, sc), k = z / sc, [x, y] = uvS(h.i, h.j);
@@ -786,7 +799,7 @@ function drawShop(u, v, sh, g) {
     poly(ctx, [[x0, y0 - 26 * z], [x1, y1 - 26 * z], [x1 + 6 * z, y1 - 18 * z], [x0 + 6 * z, y0 - 18 * z]], k % 2 ? '#fff4e0' : sh[3], OUT, .8 * z); }
   const mx = lerp(A[0], B[0], .3), my = lerp(A[1], B[1], .3); ctx.fillStyle = '#6b4a33'; ctx.fillRect(mx - 4 * z, my - 16 * z, 8 * z, 16 * z);
   const wx = lerp(A[0], B[0], .72), wy = lerp(A[1], B[1], .72); ctx.fillStyle = '#ffd56b'; ctx.fillRect(wx - 6 * z, wy - 15 * z, 12 * z, 9 * z);
-  const [tx, ty] = uvS(u + .62, v + .55); emoji(ctx, sh[0], tx, ty - 58 * z, Math.max(8, 26 * z));
+  const [tx, ty] = uvS(u + .62, v + .55); if (z > .4) emoji(ctx, sh[0], tx, ty - 58 * z, 26 * z);
   if (z > .7) tag(tx, ty - 80 * z, sh[1], sh[3], 1);
 }
 // cars driving around the streets (only once the marketplace is built)
@@ -7703,8 +7716,8 @@ function buildHouse3D(h, tier) {
   if (tier >= 3) {
     box(.12, 2.6, .12, M('#3a3f55'), 3.2, 1.3, 2.2); const bulb = new T.Mesh(new T.SphereGeometry(.22, 12, 10), M('#ffe08a', { emissive: '#ffd56b', emissiveIntensity: 1.5 })); bulb.position.set(3.2, 2.7, 2.2); g.add(bulb);
     const pl = new T.PointLight('#ffcf7a', .6, 6); pl.position.set(3.2, 2.6, 2.2); g.add(pl);
-    box(1.4, .1, .45, M('#a77b4f'), -2.6, .55, 1.6); box(.1, .5, .4, M('#5b4028'), -3.2, .3, 1.6); box(.1, .5, .4, M('#5b4028'), -2, .3, 1.6);
-    box(1.4, .4, .08, M('#a77b4f'), -2.6, .85, 1.4);
+    box(1.4, .1, .45, M('#a77b4f'), -2.25, .55, 3.05); box(.1, .5, .4, M('#5b4028'), -2.85, .3, 3.05); box(.1, .5, .4, M('#5b4028'), -1.65, .3, 3.05);
+    box(1.4, .4, .08, M('#a77b4f'), -2.25, .85, 2.85);
   }
   // tier 5: pool
   if (tier >= 5) { box(2.2, .25, 1.6, M('#e8e3d8'), 2.4, .1, -2.6); box(1.9, .05, 1.3, M('#4fb3e8', { roughness: .2, metalness: .1 }), 2.4, .25, -2.6); }
