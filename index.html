@@ -1267,6 +1267,70 @@ function drawMapIce(u, v) {   // advent door 7: an ice sculpture of Benny (wavin
   for (const p of posts) { line(ctx, p[0], p[1], p[0], p[1] - 9 * z, '#d8b04a', Math.max(1, 1.8 * z)); circle(ctx, p[0], p[1] - 9 * z, Math.max(.8, 1.6 * z), '#d8b04a', O, Math.max(.3, .4 * z)); }
   ctx.restore();
 }
+const REIN = {};
+function reindeerSprite() {   // advent door 9: a bronze reindeer statue (side view), drawn once into a canvas
+  if (REIN.c) return REIN.c;
+  const W = 320, H = 340, a = document.createElement('canvas'); a.width = W; a.height = H; const g = a.getContext('2d'), O = '#1b1728';
+  g.lineJoin = 'round'; g.lineCap = 'round';
+  const BR = g.createLinearGradient(0, 60, 0, 330); BR.addColorStop(0, '#d9a25c'); BR.addColorStop(.5, '#a8713a'); BR.addColorStop(1, '#6e4524');
+  const stroke = (w, col) => { g.strokeStyle = O; g.lineWidth = w + 7; g.stroke(); g.strokeStyle = col; g.lineWidth = w; g.stroke(); };
+  // antlers (behind the head)
+  const ant = (pts, w) => { g.beginPath(); g.moveTo(pts[0][0], pts[0][1]); for (let k = 1; k < pts.length; k += 2) g.quadraticCurveTo(pts[k][0], pts[k][1], pts[k + 1][0], pts[k + 1][1]); stroke(w, '#c08a4a'); };
+  for (const s of [0, 1]) { const dx = s ? -14 : 0, col = s;
+    ant([[236 + dx, 86], [226 + dx, 56], [238 + dx, 30], [246 + dx, 14], [262 + dx, 10]], 7 - col * 1.5);
+    ant([[232 + dx, 62], [214 + dx, 52], [206 + dx, 34]], 5 - col);
+    ant([[238 + dx, 34], [252 + dx, 32], [262 + dx, 22]], 5 - col);
+    ant([[230 + dx, 76], [212 + dx, 74], [200 + dx, 62]], 5 - col); }
+  // legs (far pair darker)
+  const leg = (x0, y0, kx, ky, x1, col) => { g.beginPath(); g.moveTo(x0, y0); g.quadraticCurveTo(kx, ky, x1, 322); stroke(11, col); g.beginPath(); g.moveTo(x1 - 7, 326); g.lineTo(x1 + 7, 326); stroke(6, '#3d2614'); };
+  leg(96, 226, 80, 280, 88, '#7d5129'); leg(200, 226, 214, 276, 212, '#7d5129');
+  // tail
+  g.beginPath(); g.ellipse(56, 178, 13, 9, -.6, 0, Math.PI * 2); g.fillStyle = '#c99858'; g.fill(); g.strokeStyle = O; g.lineWidth = 3.5; g.stroke();
+  // body
+  g.beginPath(); g.ellipse(140, 196, 84, 42, -.05, 0, Math.PI * 2); g.fillStyle = BR; g.fill(); g.strokeStyle = O; g.lineWidth = 4; g.stroke();
+  g.save(); g.clip(); g.beginPath(); g.ellipse(146, 232, 70, 18, 0, 0, Math.PI * 2); g.fillStyle = 'rgba(255,230,190,.28)'; g.fill();
+  g.beginPath(); g.ellipse(120, 166, 50, 10, -.1, 0, Math.PI * 2); g.fillStyle = 'rgba(255,240,210,.35)'; g.fill(); g.restore();
+  leg(112, 228, 124, 280, 116, '#a06a36'); leg(186, 228, 178, 278, 190, '#a06a36');
+  // neck + head
+  g.beginPath(); g.moveTo(186, 168); g.quadraticCurveTo(206, 130, 226, 98); g.lineTo(252, 106); g.quadraticCurveTo(236, 150, 222, 196); g.closePath(); g.fillStyle = '#b07a40'; g.fill(); g.strokeStyle = O; g.lineWidth = 4; g.stroke();
+  g.beginPath(); g.ellipse(250, 102, 30, 19, .28, 0, Math.PI * 2); g.fillStyle = '#c08a4a'; g.fill(); g.stroke();
+  g.beginPath(); g.ellipse(276, 116, 16, 12, .3, 0, Math.PI * 2); g.fillStyle = '#c99858'; g.fill(); g.stroke();
+  g.beginPath(); g.ellipse(226, 84, 14, 6, -.7, 0, Math.PI * 2); g.fillStyle = '#a06a36'; g.fill(); g.stroke();   // ear
+  circle(g, 252, 96, 4.2, O); circle(g, 253.5, 94.5, 1.4, '#fff');   // eye
+  // scarf (Benny red) around the neck
+  g.beginPath(); g.moveTo(200, 150); g.quadraticCurveTo(222, 166, 244, 150); g.lineTo(240, 136); g.quadraticCurveTo(222, 150, 206, 136); g.closePath(); g.fillStyle = '#e43b4f'; g.fill(); g.strokeStyle = O; g.lineWidth = 3.5; g.stroke();
+  g.beginPath(); g.moveTo(232, 154); g.lineTo(246, 196); g.lineTo(258, 190); g.lineTo(240, 148); g.closePath(); g.fillStyle = '#c92a3e'; g.fill(); g.stroke();
+  for (const y of [162, 174, 186]) line(g, 237 + (y - 150) * .3, y, 249 + (y - 150) * .3, y - 4, '#fff', 3);
+  // shiny red nose
+  const N = g.createRadialGradient(288, 114, 1, 290, 118, 11); N.addColorStop(0, '#ffb0b0'); N.addColorStop(.35, '#ff3030'); N.addColorStop(1, '#a8101a');
+  circle(g, 290, 118, 10, N, O, 3.5);
+  // bronze sheen
+  g.globalAlpha = .55; line(g, 98, 170, 150, 160, '#ffe3b0', 4); line(g, 214, 128, 224, 108, '#ffe3b0', 3); g.globalAlpha = 1;
+  REIN.c = a; return a;
+}
+function drawMapReindeer(u, v) {   // advent door 9: a bronze reindeer statue that greets new neighbours just inside every town gate
+  const z = cam.z; if (z < .2) return; const t = S.T || 0, n = nightAmount(), O = '#1b1728', lw = Math.max(.7, 1.2 * z);
+  const I = (a, b, h) => { const p = uvS(a, b); return [p[0], p[1] - h * z]; };
+  const r = .36, hP = 16; ctx.save(); ctx.lineJoin = 'round';
+  poly(ctx, [I(u - r - .15, v + r + .25, 0), I(u + r + .25, v + r + .25, 0), I(u + r + .25, v - r - .15, 0), I(u - r - .15, v - r - .15, 0)], 'rgba(30,30,50,.2)');
+  // granite plinth: wide step + tall block, snow on top
+  const box = (rr, h0, h1, cS, cE, cT) => { poly(ctx, [I(u - rr, v + rr, h0), I(u + rr, v + rr, h0), I(u + rr, v + rr, h1), I(u - rr, v + rr, h1)], cS, O, lw);
+    poly(ctx, [I(u + rr, v + rr, h0), I(u + rr, v - rr, h0), I(u + rr, v - rr, h1), I(u + rr, v + rr, h1)], cE, O, lw);
+    poly(ctx, [I(u - rr, v + rr, h1), I(u + rr, v + rr, h1), I(u + rr, v - rr, h1), I(u - rr, v - rr, h1)], cT, O, lw); };
+  box(r + .12, 0, 4, '#8a8f9c', '#6f7482', '#f4f8ff'); box(r, 4, hP, '#9ba1ae', '#7c8291', '#f4f8ff');
+  // brass plaque
+  const [px, py] = I(u, v + r, hP * .55); ctx.save(); ctx.translate(px, py); ctx.transform(1, -.5, 0, 1, 0, 0); rrect(ctx, -13 * z, -4.2 * z, 26 * z, 8.4 * z, 1.5 * z); ctx.fillStyle = '#d8b04a'; ctx.fill(); ctx.strokeStyle = O; ctx.lineWidth = Math.max(.4, .6 * z); ctx.stroke();
+  txt('WELCOME', 0, -1 * z, Math.max(2.6, 3.6 * z), '#3a2a10', 'center', 'middle'); txt('HOME', 0, 2.4 * z, Math.max(2.4, 3.2 * z), '#3a2a10', 'center', 'middle'); ctx.restore();
+  // the statue (side view; faces the road)
+  const sp = reindeerSprite(), k = .3 * z, [bx, by] = I(u, v, hP);
+  ctx.drawImage(sp, bx - sp.width / 2 * k, by - 326 * k, sp.width * k, sp.height * k);
+  // the nose glows a little (more at night)
+  const nx = bx + (290 - sp.width / 2) * k, ny = by + (118 - 326) * k, gl = .35 + .45 * n + .12 * Math.sin(t * 2.2);
+  const G = ctx.createRadialGradient(nx, ny, 0, nx, ny, 14 * z); G.addColorStop(0, `rgba(255,60,60,${gl})`); G.addColorStop(1, 'rgba(255,60,60,0)'); ctx.fillStyle = G; ctx.beginPath(); ctx.arc(nx, ny, 14 * z, 0, Math.PI * 2); ctx.fill();
+  // two little spotlights in the snow
+  for (const s of [-1, 1]) { const [lx, ly] = I(u + s * .62, v + r + .38, 0); line(ctx, lx, ly, lx, ly - 4 * z, '#2b2b36', Math.max(1, 2 * z)); circle(ctx, lx, ly - 4.5 * z, Math.max(.8, 1.6 * z), n > .3 ? '#ffe8a0' : '#cfcfd8', O, Math.max(.3, .4 * z)); }
+  ctx.restore();
+}
 const XC_M = ['#ff4d4d', '#ffd23f', '#46e08a', '#4da3ff', '#ff8fd0'];
 function drawMapDrinks(u, v) {   // advent door 8: a wooden Christmas-market hut selling hot cocoa (on the marketplace)
   const z = cam.z; if (z < .2) return; const t = S.T || 0, n = nightAmount(), O = '#1b1728', lw = Math.max(.7, 1.3 * z);
@@ -1415,10 +1479,10 @@ function tag(x, y, label, col, alpha, prog) {
 /* ===================== BENNY'S TOWN — "Find your house" ===================== */
 /* ---- DATA: update this block every day (move-in order = tenant number) ---- */
 const TOWN = {
-  day: 25,
+  day: 26,
   milestones: { park: true, townHall: true, tent: true, van: true, lights: true, cabin: true, kitten: true, plow: true, salt: true, xmasLights: true, firePit: true },   // 500 followers = park, 1,000 followers = town hall + market (switch on after the video)
   startDate: '2026-11-14',   // date of Day 1 (move-in dates are counted from here)
-  bankCents: 37080,         // Benny's bank in cents (e.g. 210 = €2.10)
+  bankCents: 37150,         // Benny's bank in cents (e.g. 210 = €2.10)
   ogLimit: 100,           // first X tenants get the OG crown
   tiktokUrl: 'https://www.tiktok.com/@bennys.town',
   // optional per tenant: color: cream | lightblue | pink | mint | sand | grey | yellowpurple | blue | red | lavender | peach | white
@@ -8083,6 +8147,13 @@ const TOWN = {
     { name: "attila3547", day: 25, nick: "Attila" },
     { name: "n_west020", day: 25, nick: "n_west020" },
     { name: "clavdokatik", day: 25, nick: "clavdokatik.mpg" },
+    { name: "kristiqn.cenkov", day: 26, nick: "Kristiqn Cenkov" },
+    { name: "letsdotheodyssey", day: 26, nick: "That quintuplet" },
+    { name: "bandiuga2013", day: 26, nick: "Gubby >:3" },
+    { name: "craftykid1", day: 26, nick: "craftykid" },
+    { name: "brodie.hutchinson6", day: 26, nick: "Brodie Hutchinson" },
+    { name: "neitans6", day: 26, nick: "Neitans" },
+    { name: "stevie.coggin", day: 26, nick: "crazy dave" },
   ],
 };
 
@@ -8455,7 +8526,8 @@ const SKI_C = [C2[0] + Math.cos(-1.0) * 190, C2[1] + Math.sin(-1.0) * 190], SKI_
 // District 2: island = snowman + fire pit · the promenade around the canal = the rest, spaced out
 const XMAS = (() => { const D2 = (a, r) => [C2[0] + Math.cos(a) * r, C2[1] + Math.sin(a) * r];
   return { snowman: [[2.35, 3.75], D2(2.35, 1.75)], fire: [[3.8, 2.3], D2(5.49, 1.75)], drinks: [[-21.4, -15.4], D2(.555, 4.75)], cookies: [[-21.55, -14.15], D2(1.255, 4.75)],
-    music: [[-17.0, -21.9], D2(2.126, 4.75)], sleigh: [[3.05, 17.2], D2(3.697, 4.75)], ice: [[13.4, 5.6], D2(5.268, 4.75)] }; })();
+    music: [[-17.0, -21.9], D2(2.126, 4.75)], sleigh: [[3.05, 17.2], D2(3.697, 4.75)], ice: [[13.4, 5.6], D2(5.268, 4.75)],
+    reindeer: [[G1[0] - 4.2, G1[1] + 2.9], [G2[0] + 4.2, G2[1] - 2.9]] }; })();
 const MID = [(G1[0] + G2[0]) / 2, (G1[1] + G2[1]) / 2], NRM = [0, 1];
 const RIVER = []; for (let s = -170; s <= 170; s += 1.5) { const off = Math.sin(s * .045) * 7 + Math.sin(s * .11) * 2.5; RIVER.push([MID[0] + off, MID[1] + s]); }
 // the same river, but on and on to the horizon (only drawn on the map; the boats and the 3D streets use the part above)
@@ -8801,7 +8873,7 @@ function worldObjs(objs, movers) {
   // every district gets the advent gifts too (District 2 island square)
   // advent gifts + poll buys in every district (positions: XMAS table above)
   for (const [key, on, fn, dd] of [['snowman', adventDay() >= 1, drawMapSnowman, .2], ['fire', TOWN.milestones.firePit, drawMapFirePit, .2], ['cookies', adventDay() >= 2, drawMapCookies, .2], ['music', adventDay() >= 4, drawMapMusic, .3],
-    ['sleigh', adventDay() >= 6, drawMapSleigh, .3], ['ice', adventDay() >= 7, drawMapIce, .3], ['drinks', adventDay() >= 8, drawMapDrinks, .5]]) if (on) for (const [u, v] of XMAS[key]) objs.push({ d: u + v + dd, f: () => fn(u, v) });
+    ['sleigh', adventDay() >= 6, drawMapSleigh, .3], ['ice', adventDay() >= 7, drawMapIce, .3], ['drinks', adventDay() >= 8, drawMapDrinks, .5], ['reindeer', adventDay() >= 9, drawMapReindeer, .4]]) if (on) for (const [u, v] of XMAS[key]) objs.push({ d: u + v + dd, f: () => fn(u, v) });
   objs.push({ d: SKI_C[0] + SKI_C[1] + 12, f: drawSkiHill });
   bridgeObjs(objs);
   // the Old Town centre — the same objects as the live site
@@ -9363,6 +9435,12 @@ function W3DModels() {
   M.music = (B, x, z) => { B.box(x - .12, 0, z - .1, x + .12, .14, z + .1, '#7a4a24'); B.tube([x + .03, .14, z], [x + .08, .3, z], .015, '#c9a227', { n: 4 }); B.cone(x + .14, z, .1, .02, .42, .3, 10, '#e8c547'); };
   M.sleigh = (B, x, z) => { B.box(x - .25, .06, z - .12, x + .2, .26, z + .12, '#c0392b'); B.tube([x - .3, .03, z - .12], [x + .3, .03, z - .12], .015, '#c9a227', { n: 4 }); B.tube([x - .3, .03, z + .12], [x + .3, .03, z + .12], .015, '#c9a227', { n: 4 });
     B.sphere(x - .05, .34, z, .12, '#8a5a32', { detail: 1 }); B.box(x + .05, .26, z - .08, x + .17, .38, z + .04, '#2e8b57'); };
+  M.reindeer = (B, x, z) => { const br = '#a8713a', dk = '#7d5129', lt = '#c99858'; B.box(x - .48, 0, z - .48, x + .48, .06, z + .48, '#8a8f9c'); B.box(x - .36, .06, z - .36, x + .36, .3, z + .36, '#9ba1ae'); B.box(x - .37, .3, z - .37, x + .37, .33, z + .37, '#f4f8ff');
+    const y0 = .33; for (const [dx, dz] of [[-.16, -.07], [-.16, .07], [.14, -.07], [.14, .07]]) B.cyl(x + dx, z + dz, .028, y0, y0 + .2, 6, dk);
+    B.sphere(x - .01, y0 + .28, z, .125, br, { s: [1.9, 1, 1.05], detail: 2 }); B.sphere(x - .24, y0 + .33, z, .035, lt, { detail: 1 });
+    B.tube([x + .15, y0 + .3, z], [x + .25, y0 + .5, z], .05, br, { n: 6 }); B.box(x + .15, y0 + .35, z - .06, x + .24, y0 + .41, z + .06, '#e43b4f');
+    B.sphere(x + .3, y0 + .53, z, .065, lt, { s: [1.5, 1, 1], detail: 2 }); B.sphere(x + .4, y0 + .515, z, .027, '#ff2a2a', { detail: 1 });
+    for (const s of [-1, 1]) { B.tube([x + .26, y0 + .58, z + s * .04], [x + .22, y0 + .8, z + s * .13], .013, lt, { n: 4 }); B.tube([x + .24, y0 + .68, z + s * .08], [x + .33, y0 + .76, z + s * .1], .011, lt, { n: 4 }); B.tube([x + .23, y0 + .75, z + s * .11], [x + .14, y0 + .83, z + s * .16], .011, lt, { n: 4 }); } };
   M.ice = (B, x, z) => { B.box(x - .1, 0, z - .1, x + .1, .14, z + .1, '#dfe8f5'); for (let k = 0; k < 3; k++) { const a = k * Math.PI / 3; B.tube([x + Math.cos(a) * .2, .38 + Math.sin(a) * .2, z], [x - Math.cos(a) * .2, .38 - Math.sin(a) * .2, z], .035, '#a8d8ff', { n: 4 }); } };
   M.drinks = (B, x, z) => { B.box(x - .25, 0, z - .14, x + .25, .3, z + .14, '#8a5a32'); for (const dx of [-.23, .23]) B.cyl(x + dx, z - .12, .02, .3, .58, 6, '#5a3a1e'); B.box(x - .29, .58, z - .2, x + .29, .62, z + .16, '#e03a3a');
     for (const dx of [-.12, 0, .12]) B.cyl(x + dx, z - .1, .03, .3, .38, 8, '#ffffff'); };
@@ -9694,7 +9772,7 @@ function build3D() {
   const faceTo = (x, z, tx, tz) => Math.atan2(tx - x, tz - z);
   for (const [u, v] of [[1.9, 4.2], [4.2, 1.9]]) { MD.bench(S1, u, v, faceTo(u, v, 3, 3)); circ(u, v, .2); }
   for (const [key, on, m, cr] of [['snowman', adventDay() >= 1, 'snowman', .22], ['fire', TOWN.milestones.firePit, 'firePit', .4], ['cookies', adventDay() >= 2, 'cookies', .2], ['music', adventDay() >= 4, 'music', .3],
-    ['sleigh', adventDay() >= 6, 'sleigh', .35], ['ice', adventDay() >= 7, 'ice', .3], ['drinks', adventDay() >= 8, 'drinks', .55]]) if (on) for (const [u, v] of W.XMAS[key]) { MD[m](S1, u, v); circ(u, v, cr); }
+    ['sleigh', adventDay() >= 6, 'sleigh', .35], ['ice', adventDay() >= 7, 'ice', .3], ['drinks', adventDay() >= 8, 'drinks', .55], ['reindeer', adventDay() >= 9, 'reindeer', .5]]) if (on) for (const [u, v] of W.XMAS[key]) { MD[m](S1, u, v); circ(u, v, cr); }
   { const [su, sv] = W.SKI_C, R = W.SKI_R; S1.sphere(su, -R * .35, sv, R, '#f4f7fb', { s: [1, .62, 1], detail: 4, hull: O * .4 }); circ(su, sv, R * .97); }
   const TH = MD.townHall(S1, TQS); addClocks(TH.clocks, TH.clockR); rect(1.15, 14.55, 4.85, 16.85);
   [[0.95, 16.95, '#ff8a3d'], [2.0, 16.95, '#4da3ff'], [4.1, 16.95, '#3ddc84'], [5.15, 16.95, '#e2483a']].forEach(([u, v, c]) => { MD.hallStall(S1, u, v, c); rect(u - .17, v - .12, u + .17, v + .16); });
