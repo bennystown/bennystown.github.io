@@ -566,3 +566,10 @@ Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
 - Haus des Tages bisher: yopmonster, gordeybilokur, reubenclark16, mahlapakk0, gojoooomyboyyy2, waltuhred, bananachiwawa.
 
 - **09.12. Regel Erklärung:** Nicht jedes Video braucht die lange Erklärung („I'm Benny, I was homeless…“). Abwechseln: oft nur kurz „follow = you get a house“, manchmal länger. Nicht jedes Mal lang.
+
+## 09.12.2026 – Folge 30 (Morgen, 1:00) „Rentier + Hügel hochlaufen“
+- Website: Tür 9 🦌 Bronze-Rentier (rote Nase, Benny-Schal, Schild „WELCOME HOME“) direkt innerhalb des Tors JEDES Bezirks (XMAS.reindeer = G1−4.2/+2.9 bzw. G2+4.2/−2.9), 2D drawMapReindeer + 3D M.reindeer.
+- 7 neue Mieter (day 26) aus bt_followers_auto_2026-12-08_21h.json → 6.667, Bank €371,50. Achtung: Tracker/Chrome lief seit 8.12. 21h nicht – Follower über Nacht fehlen evtl.
+- Video: Hook „runter 9 Sek / hoch 40 Min“ → Tür 9 → Rentier am Tor (Karte) → neue Nachbarn + 6.667 (nur KURZE Erklärung „Follow = this could be your house“) → alle laufen hoch, Mittens „NOPE“, springt auf Bennys Kopf → Umfrage.
+- **Umfrage:** 🚡 Real ski lift €90 · 🪢 Rope tow €30 · 🛻 Snowmobile taxi €50 · 🚶 Keep walking €0.
+- Pipeline `video/day26-ep30-reindeer/`.
