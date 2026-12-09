@@ -1,0 +1,11 @@
+import json
+raw="""You 0 .24|voted, .32 1.04|and 1.12 1.2|it 1.28 1.36|wasn't 1.44 1.68|even 1.76 1.92|close. 2.0 2.64|85% 3.12 4.08|said: 4.16 4.48|real 4.8 5.04|ski 5.12 5.36|lift! 5.44 5.84|€90 6.4 7.12|out 7.2 7.28|of 7.36 7.4|the 7.44 7.48|bank… 7.52 8.24|and 8.32 8.48|here 8.56 8.8|it 8.84 8.88|is! 8.96 9.56|A 9.76 9.84|real 10.0 10.24|chairlift, 10.4 11.28|all 11.4 11.52|the 11.6 11.64|way 11.68 11.84|to 11.92 12.0|the 12.08 12.24|top 12.32 12.56|of 12.6 12.64|the 12.72 12.8|giant 12.96 13.28|hill. 13.36 13.96|Mittens 14.24 14.56|took 14.64 14.8|the 14.84 14.88|very 15.04 15.28|first 15.44 15.68|ride, 15.76 16.08|of 16.16 16.24|course. 16.32 16.8|And 17.2 17.28|for 17.36 17.44|the 17.52 17.6|first 17.72 17.84|time, 17.92 18.64|nobody 18.8 19.28|had 19.36 19.44|to 19.52 19.6|walk 19.68 19.92|up. 20.0 20.32|Up 20.8 21.04|in 21.2 21.28|one 21.44 21.6|minute. 21.68 22.08|Down 22.56 22.88|in 23.04 23.12|nine 23.28 23.52|seconds. 23.68 24.24|And 24.72 24.8|now, 24.88 25.28|the 25.52 25.6|house 25.76 26.0|of 26.08 26.16|the 26.2 26.24|day! 26.32 26.72|Random 27.12 27.44|pick… 27.52 28.4|it's 28.48 28.64|Nick! 28.72 29.12|A 29.6 29.68|neighbor 29.76 30.08|since 30.16 30.4|day 30.48 30.72|three, 30.88 31.44|with 31.52 31.6|flowers, 31.68 32.48|a 32.52 32.56|garden, 32.72 33.36|a 33.4 33.44|lantern 33.52 34.0|and 34.16 34.32|a 34.36 34.4|bench. 34.48 34.96|Nice 35.36 35.6|house, 35.72 35.92|Nick! 36.04 36.24|Want 36.64 36.8|to 36.84 36.88|be 36.96 37.0|house 37.04 37.2|of 37.28 37.36|the 37.4 37.44|day? 37.52 37.84|Follow, 38.24 38.72|and 38.8 38.88|you 38.96 39.04|get 39.12 39.2|your 39.28 39.44|own 39.52 39.68|house 39.84 40.0|in 40.08 40.16|Benny's 40.24 40.56|Town. 40.64 41.28"""
+w=[[a,round(float(b)+.3,3),round(float(c)+.3,3)] for a,b,c in (x.split() for x in raw.split('|'))]
+json.dump(w,open('words.json','w'),ensure_ascii=False)
+def at(word,after=0):
+    for x in w:
+        if x[0].strip('.,!?:…').lower()==word.lower() and x[1]>=after: return x[1]
+    raise Exception(word)
+keys=[('eighty','85%',0),('ninety','€90',0),('here','here',0),('mittens','Mittens',0),('first','And',17),('up','Up',20.8),('down','Down',0),('hod','And',24),('pick',"it's",28),('since','A',29),('want','Want',0),('follow','Follow',0)]
+T={k:at(a,b) for k,a,b in keys}; T['dur']=round(41.28+.3+2.0,2)
+json.dump(T,open('T.json','w')); print(T)

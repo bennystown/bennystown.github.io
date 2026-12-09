@@ -579,3 +579,9 @@ Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
 - Heute erreichte Stufen: 13× 🌷 (Tag 23), 32× 🏡 (Tag 19), 149× 💡 (Tag 12) = 194. Teaser 2. Stock (30 Tage): 14.12. 35 Häuser (Tag 1), 15.12. 2.122 (Tag 2), 16.12. 2.505 (Tag 3) → **am 14.12. 2. Stock in 2D noch prüfen/einbauen!**
 - Kurze Erklärung nur „the longer you follow, the nicer your house gets“ + Follow-CTA. Pipeline `video/day26-ep31-upgrade-wed/` (nutzt grownHouse aus intro-pinned).
 - **v2 (Kieran):** Upgrade-Videos zeigen die ECHTEN Häuser auf der Karte (Bezirk 2: alle 194 als Pins, dann Zoom auf je ein Beispielhaus mit @Name + Ringe) und sagen „Check it on the website, link in bio“. Hinweis: neue Häuser in Bezirk 2 sind über den ganzen Außenring verteilt, nicht als Block. 0:45.
+
+## 09.12.2026 – Folge 32 (Abend, 0:44) „Skilift + Haus des Tages“
+- Umfrage: 🚡 Real ski lift 85 %, Rope tow 15 %, Rest 0 % → Skilift gekauft, −€90 → Bank **€282,10**.
+- Website: `TOWN.milestones.skiLift` → Sessellift auf dem Riesenhügel (vordere linke Seite, Tal- + Bergstation, 4 Masten, Sessel mit Nachbarn) in 2D (`drawSkiLift`) und 3D.
+- Video: Ergebnis-Balken → Bank → Lift wird Mast für Mast gebaut → Mittens + Benny erste Fahrt hoch, Schlittenabfahrt → HOD **@itz_not._nick** (Tag 3, Zufall).
+- Bisherige HODs: yopmonster, gordeybilokur, reubenclark16, mahlapakk0, gojoooomyboyyy2, waltuhred, bananachiwawa, itz_not._nick.
