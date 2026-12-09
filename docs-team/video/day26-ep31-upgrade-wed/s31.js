@@ -27,15 +27,25 @@ function sceneHook(t) {
   vstamp('⬆️ UPGRADE WEDNESDAY', 540, 300, t, 0, T.longer - .2, 74, '#ffd23f', -.02, 'rgba(10,12,26,.92)');
   vstamp('⏳ FOLLOW LONGER = NICER HOUSE', 540, 300, t, T.longer - .2, T.today - .3, 52, '#ffffff', .02, 'rgba(10,12,26,.92)');
 }
+function camKeys(t, keys) { let c = keys[0]; for (let q = 1; q < keys.length; q++) { const [tk] = keys[q], p = ss(vprog(t, tk - .9, tk)); if (p > 0) { const A = c, B = keys[q]; c = [tk, lerp(A[1], B[1], p), lerp(A[2], B[2], p), Math.exp(lerp(Math.log(A[3]), Math.log(B[3]), p))]; } } return c; }
 function sceneToday(t) {
-  bgSnow(t, { seed: 5, n: 40 });
-  const k = eBack(vprog(t, T.today - .3, T.today + .1)), n = Math.round(194 * ss(vprog(t, T.today, T.today + 1.4)));
-  ctx.save(); ctx.translate(540, 360); ctx.scale(k, k); panel(-400, -120, 800, 240, 40, 'rgba(10,12,26,.93)', '#ffd23f', 5); otxt(String(n), 0, -20, 130, '#ffd23f', 12, '#2a1a00'); txt('HOUSES UPGRADED TODAY', 0, 78, 40, '#ffffff', 'center', 'middle'); ctx.restore();
-  [[T.f13, 1, '🌷 13', 'FLOWERS'], [T.f32, 2, '🏡 32', 'FENCE + GARDEN'], [T.f149, 3, '💡 149', 'LANTERN + BENCH']].forEach(([tt, tier, a, b], i) => {
-    if (t < tt - .2) return; const kk = eBack(vprog(t, tt - .2, tt + .15)), y = 860 + i * 290;
-    ctx.save(); ctx.translate(540, y - 90); ctx.scale(kk, kk); panel(-500, -130, 1000, 250, 34, 'rgba(255,255,255,.75)', 'rgba(27,23,40,.2)', 3); ctx.restore();
-    ctx.save(); ctx.translate(310, y + 20); ctx.scale(kk, kk); grownHouse(0, 0, .42, tier, t); ctx.restore();
-    ctx.save(); ctx.translate(640, y - 90); ctx.scale(kk, kk); otxt(a, 0, -30, 76, '#ffffff', 9); txt(b, 0, 50, 34, '#1b1728', 'center', 'middle'); ctx.restore(); sparkleBurst(310, y - 60, t, tt - .1, 150); });
+  const G = P.grp, ov = [0, P.d2C[0], P.d2C[1], P.d2Z], ex = G.map(g => { const p = isoW(g.ex.i, g.ex.j); return [p[0], p[1] - 60, 1.5]; });
+  const keys = [ov, [T.f13, ex[0][0], ex[0][1], ex[0][2]], [T.f32, ex[1][0], ex[1][1], ex[1][2]], [T.f149, ex[2][0], ex[2][1], ex[2][2]], [T.check, ov[1], ov[2], ov[3]]];
+  const [, cx, cy, z] = camKeys(t, keys); mapAt(t, cx, cy, z, 'hour=12.5&weather=snow&advday=9');
+  withCtx(OC, () => {
+    const big = cam.z > .9;
+    G.forEach((g, gi) => g.hs.forEach((h, q) => { const tq = T.today + .4 + gi * .5 + q * .004; if (t < tq) return; const [x, y] = uvS(h.i, h.j); if (x < -60 || x > 1140 || y < -60 || y > 1980) return;
+      const kk = eBack(vprog(t, tq, tq + .3)); ctx.save(); ctx.translate(x, y); ctx.scale(kk, kk);
+      if (big) { const pu = 1 + .06 * Math.sin(t * 5 + q); ctx.beginPath(); ctx.ellipse(0, 0, 70 * pu, 36 * pu, 0, 0, Math.PI * 2); ctx.strokeStyle = '#ffd23f'; ctx.lineWidth = 7; ctx.stroke(); }
+      else { circle(ctx, 0, 0, 13, '#ffd23f', '#1b1728', 3); emoji(ctx, g.e, 0, -28, 30); } ctx.restore(); }));
+    G.forEach((g, gi) => { const a = [T.f13, T.f32, T.f149][gi] - .2, b2 = [T.f32, T.f149, T.check][gi] - .6; if (!vin(t, a, b2 + .4)) return; const [x, y] = uvS(g.ex.i, g.ex.j), kk = eBack(vprog(t, a, a + .3)) * (1 - ss(vprog(t, b2, b2 + .4)));
+      ctx.save(); ctx.translate(x, y - 190); ctx.scale(2.2 * kk, 2.2 * kk); tag(0, 0, '@' + trunc(g.ex.name, 16), '#ffd23f', 1); ctx.restore(); emoji(ctx, g.e, x, y - 300, 90 * kk); });
+    const k = eBack(vprog(t, T.today - .3, T.today + .1)), n = Math.round(194 * ss(vprog(t, T.today, T.today + 1.4)));
+    if (t < T.f13 - .3) { ctx.save(); ctx.translate(540, 360); ctx.scale(k, k); panel(-400, -120, 800, 240, 40, 'rgba(10,12,26,.93)', '#ffd23f', 5); otxt(String(n), 0, -20, 130, '#ffd23f', 12, '#2a1a00'); txt('UPGRADED TODAY · DISTRICT 2', 0, 78, 38, '#ffffff', 'center', 'middle'); ctx.restore(); }
+    [[T.f13, '🌷 13 GOT FLOWERS', T.f32], [T.f32, '🏡 32 GOT FENCE + GARDEN', T.f149], [T.f149, '💡 149 GOT LANTERN + BENCH', T.check]].forEach(([a, s, b2]) => vstamp(s, 540, 330, t, a - .3, b2 - .3, 58, '#ffd23f', -.02, 'rgba(10,12,26,.92)'));
+    if (t > T.check - .3) { const kk = eBack(vprog(t, T.check - .3, T.check + .1)); ctx.save(); ctx.translate(540, 360); ctx.scale(kk, kk); panel(-470, -140, 940, 280, 40, 'rgba(10,12,26,.95)', '#8fd3ff', 5);
+      otxt('🔍 IS YOURS ONE OF THEM?', 0, -70, 54, '#ffd23f', 7); rrect(ctx, -400, -10, 800, 76, 38); ctx.fillStyle = '#ffffff'; ctx.fill(); txt('🌐 bennystown.github.io', 0, 28, 44, '#1b1728', 'center', 'middle'); txt('LINK IN BIO 👆', 0, 108, 36, '#ffffff', 'center', 'middle'); ctx.restore(); }
+  });
 }
 function sceneBig(t) {
   bgSnow(t, { seed: 7, n: 50 });

@@ -578,3 +578,4 @@ Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
 - +6 Mieter (day 26, Datei 12h) → **6.673**, Bank €372,10.
 - Heute erreichte Stufen: 13× 🌷 (Tag 23), 32× 🏡 (Tag 19), 149× 💡 (Tag 12) = 194. Teaser 2. Stock (30 Tage): 14.12. 35 Häuser (Tag 1), 15.12. 2.122 (Tag 2), 16.12. 2.505 (Tag 3) → **am 14.12. 2. Stock in 2D noch prüfen/einbauen!**
 - Kurze Erklärung nur „the longer you follow, the nicer your house gets“ + Follow-CTA. Pipeline `video/day26-ep31-upgrade-wed/` (nutzt grownHouse aus intro-pinned).
+- **v2 (Kieran):** Upgrade-Videos zeigen die ECHTEN Häuser auf der Karte (Bezirk 2: alle 194 als Pins, dann Zoom auf je ein Beispielhaus mit @Name + Ringe) und sagen „Check it on the website, link in bio“. Hinweis: neue Häuser in Bezirk 2 sind über den ganzen Außenring verteilt, nicht als Block. 0:45.

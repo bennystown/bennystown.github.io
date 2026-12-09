@@ -1,5 +1,5 @@
 import numpy as np, wave
-SR = 44100; DUR = 40.46; N = int(SR * DUR)
+SR = 44100; DUR = 45.26; N = int(SR * DUR)
 rng = np.random.default_rng(7)
 L = np.zeros(N); R = np.zeros(N)
 t_all = np.arange(N) / SR
@@ -108,6 +108,7 @@ for k in ['longer', 'nicer']: chime(T[k] + .4 if k == 'longer' else T[k], [659.2
 chime(T['nicer'] + 1.0, [659.25, 830.61, 987.77], .12)
 add(whoosh(.6), T['today'] - .3, .25); add(register(), T['today'] + 1.4, .16)
 for k in ['f13', 'f32', 'f149']: add(popfx(), T[k] - .2, .18); chime(T[k], [783.99, 987.77, 1174.7], .1)
+add(popfx(), T['check'] - .3, .18); chime(T['check'] + 1.2, [783.99, 987.77, 1174.7], .1)
 add(whoosh(.6), T['big'] - .3, .25); add(thump(), T['five'] - .2, .2)
 chime(T['floor'], [523.25, 659.25, 783.99, 1046.5, 1318.5], .2, .06)
 for k in ['after', 'then']: add(popfx(), T[k], .16)
