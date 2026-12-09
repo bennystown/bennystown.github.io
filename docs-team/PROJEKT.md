@@ -573,3 +573,8 @@ Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
 - Video: Hook „runter 9 Sek / hoch 40 Min“ → Tür 9 → Rentier am Tor (Karte) → neue Nachbarn + 6.667 (nur KURZE Erklärung „Follow = this could be your house“) → alle laufen hoch, Mittens „NOPE“, springt auf Bennys Kopf → Umfrage.
 - **Umfrage:** 🚡 Real ski lift €90 · 🪢 Rope tow €30 · 🛻 Snowmobile taxi €50 · 🚶 Keep walking €0.
 - Pipeline `video/day26-ep30-reindeer/`.
+
+## 09.12.2026 – Folge 31 (Mittag, 0:40) „Upgrade-Mittwoch“
+- +6 Mieter (day 26, Datei 12h) → **6.673**, Bank €372,10.
+- Heute erreichte Stufen: 13× 🌷 (Tag 23), 32× 🏡 (Tag 19), 149× 💡 (Tag 12) = 194. Teaser 2. Stock (30 Tage): 14.12. 35 Häuser (Tag 1), 15.12. 2.122 (Tag 2), 16.12. 2.505 (Tag 3) → **am 14.12. 2. Stock in 2D noch prüfen/einbauen!**
+- Kurze Erklärung nur „the longer you follow, the nicer your house gets“ + Follow-CTA. Pipeline `video/day26-ep31-upgrade-wed/` (nutzt grownHouse aus intro-pinned).
