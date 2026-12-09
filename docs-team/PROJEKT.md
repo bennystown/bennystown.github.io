@@ -564,3 +564,5 @@ Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
 - Ablauf: Ergebnis → Erklärung → Schlitten-Laster („SLED EXPRESS“), Stapel Schlitten → Kameraflug zum Riesenhügel → Rennen (Schlitten folgen der Hang-Tangente, Schneestaub, Countdown) – Benny führt, Mittens überholt auf Mini-Schlitten und gewinnt 🏆 → „37 % ski lift… so close, maybe one day“ → Haus des Tages @bananachiwawa (Zufall) → Follow.
 - Szenenwechsel jetzt mit weicher Überblendung (0,35 s) statt Blitz.
 - Haus des Tages bisher: yopmonster, gordeybilokur, reubenclark16, mahlapakk0, gojoooomyboyyy2, waltuhred, bananachiwawa.
+
+- **09.12. Regel Erklärung:** Nicht jedes Video braucht die lange Erklärung („I'm Benny, I was homeless…“). Abwechseln: oft nur kurz „follow = you get a house“, manchmal länger. Nicht jedes Mal lang.
