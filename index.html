@@ -1398,6 +1398,33 @@ function drawSkiHill() {   // 8.12.: giant snow hill in District 2 (no lift yet)
   ctx.strokeStyle = 'rgba(170,195,230,.55)'; ctx.lineWidth = Math.max(1, 6 * z); for (let k = 0; k < 7; k++) { const a = -.9 + k * .3; ctx.beginPath(); ctx.moveTo(cx + Math.sin(a) * w * .1, cy - H * .96); ctx.quadraticCurveTo(cx + Math.sin(a) * w * .55, cy - H * .45, cx + Math.sin(a) * w * .95, cy + hb * .6); ctx.stroke(); }
   for (let k = 0; k < 40; k++) { const rx = Math.sin(k * 12.9898) * 43758.5453 % 1, ry = Math.sin(k * 78.233) * 12345.678 % 1; circle(ctx, cx + rx * w * .85, cy - H * .5 + ry * H * .5, Math.max(.8, 3 * z), 'rgba(255,255,255,.9)'); }
   ctx.restore(); ctx.restore();
+  if (TOWN.milestones.skiLift) drawSkiLift(cx, cy, w, hb, H, z);
+}
+function drawSkiLift(cx, cy, w, hb, H, z) {   // 9.12.: the poll bought a real chairlift (bottom station at the foot, top station on the summit)
+  const O = '#1b1728', t = S.T || 0, n = nightAmount(), U = H / 30, A = [cx - w * .5, cy + hb * .45], B = [cx - w * .04, cy - H * .975];
+  const G = f => [lerp(A[0], B[0], f) - Math.sin(f * Math.PI) * w * .07, lerp(A[1], B[1], f)];   // ground line on the front-left face
+  const hT = 3.2 * U, off = .55 * U, lw = Math.max(.6, .45 * U);
+  ctx.save(); ctx.lineJoin = 'round'; ctx.lineCap = 'round';
+  // groomed lift track in the snow
+  ctx.strokeStyle = 'rgba(160,185,225,.5)'; ctx.lineWidth = 1.6 * U; ctx.beginPath(); for (let k = 0; k <= 20; k++) { const p = G(k / 20); k ? ctx.lineTo(p[0], p[1]) : ctx.moveTo(p[0], p[1]); } ctx.stroke();
+  const FT = [0, .2, .4, .6, .8, 1], top = f => { const p = G(f); return [p[0], p[1] - lerp(2.4 * U, hT, Math.min(1, Math.min(f, 1 - f) * 5))]; };
+  // towers (steel, with a cross arm)
+  for (const f of FT.slice(1, -1)) { const [gx, gy] = G(f), [tx, ty] = top(f); line(ctx, gx, gy, tx, ty, O, lw * 2.6); line(ctx, gx, gy, tx, ty, '#8a93a6', lw * 1.4); line(ctx, tx - off * 1.3, ty, tx + off * 1.3, ty, O, lw * 2.4); line(ctx, tx - off * 1.3, ty, tx + off * 1.3, ty, '#b8c0d0', lw * 1.1); ellipse(ctx, gx, gy, 1.2 * U, .5 * U, 'rgba(40,60,90,.25)'); }
+  // two cables (up = left, down = right)
+  for (const s of [-1, 1]) { ctx.strokeStyle = O; ctx.lineWidth = Math.max(.6, lw * .7); ctx.beginPath(); for (let k = 0; k <= 30; k++) { const f = k / 30, [tx, ty] = top(f), sag = Math.sin((f * 5 % 1) * Math.PI) * .5 * U; k ? ctx.lineTo(tx + s * off, ty + sag) : ctx.moveTo(tx + s * off, ty + sag); } ctx.stroke(); }
+  // chairs: going up carry neighbours, coming down are empty
+  const NC = 9, cols = ['#e43b4f', '#3f8ae0', '#2e8b57', '#ffd23f', '#8e44ad', '#e67e22'];
+  for (let q = 0; q < NC * 2; q++) { const up = q < NC, f = ((q % NC) / NC + t * .035 * (up ? 1 : -1) + 10) % 1; if (f < .04 || f > .96) continue;
+    const [tx, ty] = top(f), sag = Math.sin((f * 5 % 1) * Math.PI) * .5 * U, x = tx + (up ? -off : off), y = ty + sag;
+    line(ctx, x, y, x, y + 1.3 * U, O, lw * .8); rrect(ctx, x - .6 * U, y + 1.3 * U, 1.2 * U, .32 * U, .1 * U); ctx.fillStyle = '#3b3f4f'; ctx.fill();
+    if (up && q % 3 !== 2) { const c = cols[q % cols.length]; circle(ctx, x, y + .95 * U, .38 * U, c, O, Math.max(.4, lw * .5)); circle(ctx, x, y + .45 * U, .3 * U, '#f2c9a0', O, Math.max(.4, lw * .5)); } }
+  // stations
+  const hut = (x, y, s, sign) => { const W = 3.4 * U * s, Hh = 2.2 * U * s; poly(ctx, [[x - W / 2, y], [x + W / 2, y], [x + W / 2, y - Hh], [x - W / 2, y - Hh]], '#c96a3a', O, lw);
+    poly(ctx, [[x - W / 2 - .3 * U, y - Hh], [x + W / 2 + .3 * U, y - Hh], [x + W / 2 - .4 * U, y - Hh - 1.2 * U * s], [x - W / 2 + .4 * U, y - Hh - 1.2 * U * s]], '#f4f8ff', O, lw);
+    rrect(ctx, x - W * .3, y - Hh * .75, W * .6, Hh * .45, .2 * U); ctx.fillStyle = n > .3 ? '#ffe08a' : '#cfe3ff'; ctx.fill(); ctx.strokeStyle = O; ctx.lineWidth = lw * .6; ctx.stroke();
+    if (sign && z > .12) { rrect(ctx, x - 2.2 * U, y - Hh - 2.9 * U, 4.4 * U, 1.3 * U, .3 * U); ctx.fillStyle = '#e43b4f'; ctx.fill(); ctx.strokeStyle = O; ctx.lineWidth = lw * .7; ctx.stroke(); txt('🚡 SKI LIFT', x, y - Hh - 2.25 * U, Math.max(3, .85 * U), '#fff', 'center', 'middle'); } };
+  hut(A[0], A[1] + .4 * U, 1, true); hut(B[0], B[1] + 1.3 * U, .75, false);
+  ctx.restore();
 }
 function drawMapKitten(u, v) {
   const z = cam.z, [x, y] = uvS(u, v), s = z * .45, ph = (S.T || 0);
@@ -1480,9 +1507,9 @@ function tag(x, y, label, col, alpha, prog) {
 /* ---- DATA: update this block every day (move-in order = tenant number) ---- */
 const TOWN = {
   day: 26,
-  milestones: { park: true, townHall: true, tent: true, van: true, lights: true, cabin: true, kitten: true, plow: true, salt: true, xmasLights: true, firePit: true },   // 500 followers = park, 1,000 followers = town hall + market (switch on after the video)
+  milestones: { park: true, townHall: true, tent: true, van: true, lights: true, cabin: true, kitten: true, plow: true, salt: true, xmasLights: true, firePit: true, skiLift: true },   // 500 followers = park, 1,000 followers = town hall + market (switch on after the video)
   startDate: '2026-11-14',   // date of Day 1 (move-in dates are counted from here)
-  bankCents: 37210,         // Benny's bank in cents (e.g. 210 = €2.10)
+  bankCents: 28210,         // Benny's bank in cents (e.g. 210 = €2.10)
   ogLimit: 100,           // first X tenants get the OG crown
   tiktokUrl: 'https://www.tiktok.com/@bennys.town',
   // optional per tenant: color: cream | lightblue | pink | mint | sand | grey | yellowpurple | blue | red | lavender | peach | white
@@ -9780,6 +9807,15 @@ function build3D() {
   for (const [key, on, m, cr] of [['snowman', adventDay() >= 1, 'snowman', .22], ['fire', TOWN.milestones.firePit, 'firePit', .4], ['cookies', adventDay() >= 2, 'cookies', .2], ['music', adventDay() >= 4, 'music', .3],
     ['sleigh', adventDay() >= 6, 'sleigh', .35], ['ice', adventDay() >= 7, 'ice', .3], ['drinks', adventDay() >= 8, 'drinks', .55], ['reindeer', adventDay() >= 9, 'reindeer', .5]]) if (on) for (const [u, v] of W.XMAS[key]) { MD[m](S1, u, v); circ(u, v, cr); }
   { const [su, sv] = W.SKI_C, R = W.SKI_R; S1.sphere(su, -R * .35, sv, R, '#f4f7fb', { s: [1, .62, 1], detail: 4, hull: O * .4 }); circ(su, sv, R * .97); }
+  if (TOWN.milestones.skiLift) { const [su, sv] = W.SKI_C, R = W.SKI_R, gy = (u, v) => Math.max(0, -R * .35 + .62 * Math.sqrt(Math.max(0, R * R - (u - su) ** 2 - (v - sv) ** 2)));   // 9.12. chairlift up the front face
+    const A = [su - .05 * R, sv + .93 * R], Bp = [su, sv + .02 * R], P = f => [lerp(A[0], Bp[0], f), lerp(A[1], Bp[1], f)], N = 6, tops = [];
+    for (let k = 0; k <= N; k++) { const f = k / N, [u, v] = P(f), y0 = gy(u, v), h = k === 0 || k === N ? .9 : 1.6; tops.push([u, y0 + h, v]);
+      if (k > 0 && k < N) { S1.cyl(u, v, .07, y0, y0 + h, 6, '#8a93a6'); S1.box(u - .7, y0 + h - .05, v - .05, u + .7, y0 + h + .05, v + .05, '#b8c0d0'); } }
+    for (const [u, v, s] of [[A[0], A[1], 1], [Bp[0], Bp[1], .8]]) { const y0 = gy(u, v); S1.box(u - 1.1 * s, y0, v - .8 * s, u + 1.1 * s, y0 + .9 * s, v + .8 * s, '#c96a3a'); S1.box(u - 1.25 * s, y0 + .9 * s, v - .95 * s, u + 1.25 * s, y0 + 1.1 * s, v + .95 * s, '#f4f8ff'); }
+    for (const sx of [-.6, .6]) for (let k = 0; k < N; k++) { const a = tops[k], b = tops[k + 1]; S1.tube([a[0] + sx, a[1], a[2]], [b[0] + sx, b[1], b[2]], .025, '#1b1728', { n: 4 }); }
+    const cols = ['#e43b4f', '#3f8ae0', '#2e8b57', '#ffd23f', '#8e44ad'];
+    for (let q = 0; q < 14; q++) { const f = (q + .5) / 14, k = Math.min(N - 1, Math.floor(f * N)), ff = f * N - k, a = tops[k], b = tops[k + 1], x = lerp(a[0], b[0], ff) + (q % 2 ? .6 : -.6), y = lerp(a[1], b[1], ff), z = lerp(a[2], b[2], ff);
+      S1.box(x - .015, y - .55, z - .015, x + .015, y, z + .015, '#1b1728'); S1.box(x - .25, y - .6, z - .12, x + .25, y - .52, z + .12, '#3b3f4f'); if (q % 2 === 0) S1.sphere(x, y - .38, z, .13, cols[q % 5], { detail: 1 }); } }
   const TH = MD.townHall(S1, TQS); addClocks(TH.clocks, TH.clockR); rect(1.15, 14.55, 4.85, 16.85);
   [[0.95, 16.95, '#ff8a3d'], [2.0, 16.95, '#4da3ff'], [4.1, 16.95, '#3ddc84'], [5.15, 16.95, '#e2483a']].forEach(([u, v, c]) => { MD.hallStall(S1, u, v, c); rect(u - .17, v - .12, u + .17, v + .16); });
   MD.swing(S1, 14.0, 7.2, Math.PI / 4); rect(13.75, 7.0, 14.25, 7.4);
