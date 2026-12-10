@@ -1074,7 +1074,10 @@ function drawCabin(u, v, o) {
       const dA = [lerp(L[0], B[0], .42), lerp(L[1], B[1], .42)], dB = [lerp(L[0], B[0], .62), lerp(L[1], B[1], .62)];
       poly(ctx, [dA, dB, [dB[0], dB[1] - H * .62], [dA[0], dA[1] - H * .62]], '#4a2f22', ol, olw * .8);
       const wA = [lerp(B[0], R[0], .35), lerp(B[1], R[1], .35)], wB = [lerp(B[0], R[0], .65), lerp(B[1], R[1], .65)], lit = dk;
-      poly(ctx, [[wA[0], wA[1] - H * .38], [wB[0], wB[1] - H * .38], [wB[0], wB[1] - H * .72], [wA[0], wA[1] - H * .72]], lit > 0 ? `rgb(${Math.round(lerp(58, 255, lit))},${Math.round(lerp(64, 214, lit))},${Math.round(lerp(90, 110, lit))})` : '#3a4060', ol, olw * .8);
+      poly(ctx, [[wA[0], wA[1] - H * .38], [wB[0], wB[1] - H * .38], [wB[0], wB[1] - H * .72], [wA[0], wA[1] - H * .72]], lit > 0 ? (TOWN.milestones.livingRoom ? `rgb(255,${Math.round(lerp(150, 178, lit))},${Math.round(lerp(60, 90, lit))})` : `rgb(${Math.round(lerp(58, 255, lit))},${Math.round(lerp(64, 214, lit))},${Math.round(lerp(90, 110, lit))})`) : '#3a4060', ol, olw * .8);
+      if (TOWN.milestones.livingRoom && lit > 0) {   // 10.12. poll: cozy living room -> warm orange window with curtains + glow
+        const cx = (wA[0] + wB[0]) / 2, cy = (wA[1] + wB[1]) / 2 - H * .55, G = ctx.createRadialGradient(cx, cy, 0, cx, cy, H * .9); G.addColorStop(0, `rgba(255,150,60,${.35 * lit})`); G.addColorStop(1, 'rgba(255,150,60,0)'); ctx.fillStyle = G; ctx.fillRect(cx - H, cy - H, 2 * H, 2 * H);
+        for (const f of [[0, .18], [.82, 1]]) poly(ctx, [[lerp(wA[0], wB[0], f[0]), lerp(wA[1], wB[1], f[0]) - H * .38], [lerp(wA[0], wB[0], f[1]), lerp(wA[1], wB[1], f[1]) - H * .38], [lerp(wA[0], wB[0], f[1]), lerp(wA[1], wB[1], f[1]) - H * .72], [lerp(wA[0], wB[0], f[0]), lerp(wA[1], wB[1], f[0]) - H * .72]], '#b5452e', ol, olw * .5); }
     }
   }
   if (rk > 0) {
@@ -1534,9 +1537,9 @@ function tag(x, y, label, col, alpha, prog) {
 /* ---- DATA: update this block every day (move-in order = tenant number) ---- */
 const TOWN = {
   day: 27,
-  milestones: { park: true, townHall: true, tent: true, van: true, lights: true, cabin: true, kitten: true, plow: true, salt: true, xmasLights: true, firePit: true, skiLift: true },   // 500 followers = park, 1,000 followers = town hall + market (switch on after the video)
+  milestones: { park: true, townHall: true, tent: true, van: true, lights: true, cabin: true, kitten: true, plow: true, salt: true, xmasLights: true, firePit: true, skiLift: true, livingRoom: true },   // 500 followers = park, 1,000 followers = town hall + market (switch on after the video)
   startDate: '2026-11-14',   // date of Day 1 (move-in dates are counted from here)
-  bankCents: 28350,         // Benny's bank in cents (e.g. 210 = €2.10)
+  bankCents: 25350,         // Benny's bank in cents (e.g. 210 = €2.10)
   ogLimit: 100,           // first X tenants get the OG crown
   tiktokUrl: 'https://www.tiktok.com/@bennys.town',
   // optional per tenant: color: cream | lightblue | pink | mint | sand | grey | yellowpurple | blue | red | lavender | peach | white
@@ -10950,7 +10953,7 @@ function goBenny() {
   $('cardOg').style.display = 'none';
   $('cardStats').innerHTML = [['€' + (TOWN.bankCents / 100).toFixed(2), 'BANK'], [N.toLocaleString('en-US'), 'TENANTS'], ['Day ' + TOWN.day, 'TODAY']].map(([b, sp]) => '<div><b>' + b + '</b><span>' + sp + '</span></div>').join('');
   $('cardStats').classList.add('on'); $('cardUp').classList.remove('on'); $('view3d').classList.remove('on');
-  $('cardMsg').textContent = (TOWN.milestones.cabin ? 'Lives in his own wooden cabin with his kitten Mittens 🏡🐱' : TOWN.milestones.van ? (SNOWY ? 'Sleeps in his campervan 🚐 but it’s freezing ❄️' : 'Has a campervan with tires now 🚐') : TOWN.milestones.tent ? 'Finally sleeps in a tent ⛺' : 'Still sleeping on cardboard.') + ' Vote on TikTok for what he buys next 👇';
+  $('cardMsg').textContent = (TOWN.milestones.cabin ? (TOWN.milestones.livingRoom ? 'Lives in his own wooden cabin with a cozy living room and his kitten Mittens 🏡🛋️🐱' : 'Lives in his own wooden cabin with his kitten Mittens 🏡🐱') : TOWN.milestones.van ? (SNOWY ? 'Sleeps in his campervan 🚐 but it’s freezing ❄️' : 'Has a campervan with tires now 🚐') : TOWN.milestones.tent ? 'Finally sleeps in a tent ⛺' : 'Still sleeping on cardboard.') + ' Vote on TikTok for what he buys next 👇';
   $('card').classList.add('on'); $('card').classList.remove('miss');
 }
 let hintT = 0;
