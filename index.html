@@ -1331,6 +1331,33 @@ function drawMapReindeer(u, v) {   // advent door 9: a bronze reindeer statue th
   for (const s of [-1, 1]) { const [lx, ly] = I(u + s * .62, v + r + .38, 0); line(ctx, lx, ly, lx, ly - 4 * z, '#2b2b36', Math.max(1, 2 * z)); circle(ctx, lx, ly - 4.5 * z, Math.max(.8, 1.6 * z), n > .3 ? '#ffe8a0' : '#cfcfd8', O, Math.max(.3, .4 * z)); }
   ctx.restore();
 }
+function drawMapXmasTree(u, v) {   // advent door 10: a big decorated Christmas tree in every district (Old Town: town-hall square, District 2: the clock-tower island)
+  const z = cam.z; if (z < .12) return; const t = S.T || 0, n = nightAmount(), O = '#1b1728', [bx, by] = uvS(u, v), k = z;
+  ctx.save(); ctx.lineJoin = 'round';
+  ctx.beginPath(); ctx.ellipse(bx, by, 62 * k, 30 * k, 0, 0, Math.PI * 2); ctx.fillStyle = 'rgba(30,30,50,.22)'; ctx.fill();
+  // little round fence + stone ring
+  ctx.beginPath(); ctx.ellipse(bx, by, 48 * k, 24 * k, 0, 0, Math.PI * 2); ctx.fillStyle = '#c9c2b6'; ctx.fill(); ctx.strokeStyle = O; ctx.lineWidth = Math.max(.6, 1.2 * k); ctx.stroke();
+  // trunk
+  rrect(ctx, bx - 7 * k, by - 22 * k, 14 * k, 22 * k, 2 * k); ctx.fillStyle = '#6b4226'; ctx.fill(); ctx.strokeStyle = O; ctx.stroke();
+  // 4 layered tiers
+  const H = 170 * k, tiers = [[0, 52], [.26, 42], [.5, 31], [.72, 19]];
+  tiers.forEach(([f, w], i) => { const yb = by - 18 * k - f * H, yt = yb - H * .4; ctx.beginPath(); ctx.moveTo(bx - w * k, yb); ctx.quadraticCurveTo(bx, yb + 10 * k, bx + w * k, yb); ctx.lineTo(bx, yt); ctx.closePath();
+    ctx.fillStyle = ['#1f5e3f', '#24694a', '#2a7553', '#31815c'][i]; ctx.fill(); ctx.strokeStyle = O; ctx.lineWidth = Math.max(.6, 1.2 * k); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(bx - w * k * .9, yb - 1 * k); ctx.quadraticCurveTo(bx, yb + 8 * k, bx + w * k * .9, yb - 1 * k); ctx.strokeStyle = 'rgba(244,248,255,.9)'; ctx.lineWidth = Math.max(1, 3 * k); ctx.stroke(); });
+  // garland of lights (twinkling, brighter at night)
+  const cols = ['#ffd56b', '#ff5a5a', '#7fd0ff', '#ffffff'];
+  for (let g = 0; g < 4; g++) { const f = .1 + g * .2, yb = by - 18 * k - f * H - 8 * k, w = (50 - g * 9) * k; for (let q = 0; q < 9; q++) { const s = q / 8 - .5, x = bx + s * 2 * w * .85, y = yb - H * .12 + Math.abs(s) * -8 * k + s * 14 * k; const tw = .6 + .4 * Math.sin(t * 3 + q * 1.3 + g * 2);
+    if (n > .2) { const G = ctx.createRadialGradient(x, y, 0, x, y, 7 * k); G.addColorStop(0, `rgba(255,230,150,${.5 * n * tw})`); G.addColorStop(1, 'rgba(255,230,150,0)'); ctx.fillStyle = G; ctx.fillRect(x - 7 * k, y - 7 * k, 14 * k, 14 * k); }
+    circle(ctx, x, y, Math.max(.8, 2.1 * k), cols[(q + g) % 4]); } }
+  // baubles
+  for (let q = 0; q < 10; q++) { const f = (q % 5) / 5 * .75 + .05, w = (46 - f * 44) * k, x = bx + ((Math.sin(q * 91.7) * 4375.5 % 1 + 1) % 1 - .5) * w * 1.4, y = by - 18 * k - f * H - 14 * k; circle(ctx, x, y, Math.max(.9, 3.4 * k), ['#e43b4f', '#ffd23f', '#3f8ae0', '#c0c6d6'][q % 4], O, Math.max(.4, .7 * k)); }
+  // star on top
+  const sy = by - 18 * k - H * 1.12, sr = 11 * k; if (n > .1) { const G = ctx.createRadialGradient(bx, sy, 0, bx, sy, 40 * k); G.addColorStop(0, `rgba(255,220,100,${.6 * n})`); G.addColorStop(1, 'rgba(255,220,100,0)'); ctx.fillStyle = G; ctx.fillRect(bx - 40 * k, sy - 40 * k, 80 * k, 80 * k); }
+  ctx.beginPath(); for (let q = 0; q < 10; q++) { const a = -Math.PI / 2 + q * Math.PI / 5, r = q % 2 ? sr * .45 : sr; ctx.lineTo(bx + Math.cos(a) * r, sy + Math.sin(a) * r); } ctx.closePath(); ctx.fillStyle = '#ffd23f'; ctx.fill(); ctx.strokeStyle = O; ctx.lineWidth = Math.max(.6, 1.2 * k); ctx.stroke();
+  // presents at the base
+  [[-30, 6, '#e43b4f'], [24, 4, '#3f8ae0'], [-8, 14, '#2e8b57'], [36, 14, '#ffd23f']].forEach(([dx, dy, c]) => { const x = bx + dx * k, y = by + dy * k, s = 9 * k; rrect(ctx, x - s, y - s * 1.5, s * 2, s * 1.5, 1.5 * k); ctx.fillStyle = c; ctx.fill(); ctx.strokeStyle = O; ctx.lineWidth = Math.max(.5, k); ctx.stroke(); line(ctx, x, y - s * 1.5, x, y, '#fff', Math.max(.6, 1.6 * k)); });
+  ctx.restore();
+}
 const XC_M = ['#ff4d4d', '#ffd23f', '#46e08a', '#4da3ff', '#ff8fd0'];
 function drawMapDrinks(u, v) {   // advent door 8: a wooden Christmas-market hut selling hot cocoa (on the marketplace)
   const z = cam.z; if (z < .2) return; const t = S.T || 0, n = nightAmount(), O = '#1b1728', lw = Math.max(.7, 1.3 * z);
@@ -1506,10 +1533,10 @@ function tag(x, y, label, col, alpha, prog) {
 /* ===================== BENNY'S TOWN — "Find your house" ===================== */
 /* ---- DATA: update this block every day (move-in order = tenant number) ---- */
 const TOWN = {
-  day: 26,
+  day: 27,
   milestones: { park: true, townHall: true, tent: true, van: true, lights: true, cabin: true, kitten: true, plow: true, salt: true, xmasLights: true, firePit: true, skiLift: true },   // 500 followers = park, 1,000 followers = town hall + market (switch on after the video)
   startDate: '2026-11-14',   // date of Day 1 (move-in dates are counted from here)
-  bankCents: 28210,         // Benny's bank in cents (e.g. 210 = €2.10)
+  bankCents: 28350,         // Benny's bank in cents (e.g. 210 = €2.10)
   ogLimit: 100,           // first X tenants get the OG crown
   tiktokUrl: 'https://www.tiktok.com/@bennys.town',
   // optional per tenant: color: cream | lightblue | pink | mint | sand | grey | yellowpurple | blue | red | lavender | peach | white
@@ -8187,6 +8214,20 @@ const TOWN = {
     { name: "supreme0112", day: 26, nick: "Supreme_011" },
     { name: "baloch.bacha336", day: 26, nick: "Baloch bacha 04" },
     { name: "oldmicrowave", day: 26, nick: "Yanisthebestcat" },
+    { name: "exp_08217", day: 27, nick: "˙✧˖°🐼 ⋆｡˚|ησяα" },
+    { name: "leoandsurya", day: 27, nick: "‧˚꒰🐾୭ ˚. ᵎᵎ" },
+    { name: "its_tolatetoturnback", day: 27, nick: "jomver" },
+    { name: "user5949403043662", day: 27, nick: "dantheman" },
+    { name: "cas_plastic_plane", day: 27, nick: "✈️🇷🇴Cas_plastic_plane🇷🇴🎄" },
+    { name: "dxter_editz", day: 27, nick: "ᴅɪʀᴇ | dxter" },
+    { name: "bianchiraniero_", day: 27, nick: "dio" },
+    { name: "hugosan182", day: 27, nick: "Hugosan" },
+    { name: "jamietartt83", day: 27, nick: "Jamie tartt" },
+    { name: "diegomiranda000", day: 27, nick: "Diego -." },
+    { name: "erizo1006", day: 27, nick: "Erizo" },
+    { name: "user5543750179377", day: 27, nick: "ΔΗΜΑΡΑΚΗΣ ΠΑΝΑΓΙΩΤΗΣwwwwwwwwww" },
+    { name: "liam.opazo", day: 27, nick: "꧁乂✰𝑂𝑟𝒂𝑛𝑔𝐞✰乂꧂" },
+    { name: "tts.deadlineprofessional", day: 27, nick: "deadline professionals" },
   ],
 };
 
@@ -8560,7 +8601,8 @@ const SKI_C = [C2[0] + Math.cos(-1.0) * 190, C2[1] + Math.sin(-1.0) * 190], SKI_
 const XMAS = (() => { const D2 = (a, r) => [C2[0] + Math.cos(a) * r, C2[1] + Math.sin(a) * r];
   return { snowman: [[2.35, 3.75], D2(2.35, 1.75)], fire: [[3.8, 2.3], D2(5.49, 1.75)], drinks: [[-21.4, -15.4], D2(.555, 4.75)], cookies: [[-21.55, -14.15], D2(1.255, 4.75)],
     music: [[-17.0, -21.9], D2(2.126, 4.75)], sleigh: [[3.05, 17.2], D2(3.697, 4.75)], ice: [[13.4, 5.6], D2(5.268, 4.75)],
-    reindeer: [[G1[0] - 4.2, G1[1] + 2.9], [G2[0] + 4.2, G2[1] - 2.9]] }; })();
+    reindeer: [[G1[0] - 4.2, G1[1] + 2.9], [G2[0] + 4.2, G2[1] - 2.9]],
+    tree: [[5.6, 15.0], D2(4.3, 3.15)] }; })();
 const MID = [(G1[0] + G2[0]) / 2, (G1[1] + G2[1]) / 2], NRM = [0, 1];
 const RIVER = []; for (let s = -170; s <= 170; s += 1.5) { const off = Math.sin(s * .045) * 7 + Math.sin(s * .11) * 2.5; RIVER.push([MID[0] + off, MID[1] + s]); }
 // the same river, but on and on to the horizon (only drawn on the map; the boats and the 3D streets use the part above)
@@ -8906,7 +8948,7 @@ function worldObjs(objs, movers) {
   // every district gets the advent gifts too (District 2 island square)
   // advent gifts + poll buys in every district (positions: XMAS table above)
   for (const [key, on, fn, dd] of [['snowman', adventDay() >= 1, drawMapSnowman, .2], ['fire', TOWN.milestones.firePit, drawMapFirePit, .2], ['cookies', adventDay() >= 2, drawMapCookies, .2], ['music', adventDay() >= 4, drawMapMusic, .3],
-    ['sleigh', adventDay() >= 6, drawMapSleigh, .3], ['ice', adventDay() >= 7, drawMapIce, .3], ['drinks', adventDay() >= 8, drawMapDrinks, .5], ['reindeer', adventDay() >= 9, drawMapReindeer, .4]]) if (on) for (const [u, v] of XMAS[key]) objs.push({ d: u + v + dd, f: () => fn(u, v) });
+    ['sleigh', adventDay() >= 6, drawMapSleigh, .3], ['ice', adventDay() >= 7, drawMapIce, .3], ['drinks', adventDay() >= 8, drawMapDrinks, .5], ['reindeer', adventDay() >= 9, drawMapReindeer, .4], ['tree', adventDay() >= 10, drawMapXmasTree, .6]]) if (on) for (const [u, v] of XMAS[key]) objs.push({ d: u + v + dd, f: () => fn(u, v) });
   objs.push({ d: SKI_C[0] + SKI_C[1] + 12, f: drawSkiHill });
   bridgeObjs(objs);
   // the Old Town centre — the same objects as the live site
@@ -9474,6 +9516,11 @@ function W3DModels() {
     B.tube([x + .15, y0 + .3, z], [x + .25, y0 + .5, z], .05, br, { n: 6 }); B.box(x + .15, y0 + .35, z - .06, x + .24, y0 + .41, z + .06, '#e43b4f');
     B.sphere(x + .3, y0 + .53, z, .065, lt, { s: [1.5, 1, 1], detail: 2 }); B.sphere(x + .4, y0 + .515, z, .027, '#ff2a2a', { detail: 1 });
     for (const s of [-1, 1]) { B.tube([x + .26, y0 + .58, z + s * .04], [x + .22, y0 + .8, z + s * .13], .013, lt, { n: 4 }); B.tube([x + .24, y0 + .68, z + s * .08], [x + .33, y0 + .76, z + s * .1], .011, lt, { n: 4 }); B.tube([x + .23, y0 + .75, z + s * .11], [x + .14, y0 + .83, z + s * .16], .011, lt, { n: 4 }); } };
+  M.tree = (B, x, z) => { B.cyl(x, z, .55, 0, .06, 14, '#c9c2b6'); B.cyl(x, z, .09, .06, .4, 8, '#6b4226');   // advent door 10
+    [[.35, .62], [.85, .5], [1.3, .38], [1.7, .25]].forEach(([y, r], i) => B.cone(x, z, r, 0, y, y + .75, 10, ['#1f5e3f', '#24694a', '#2a7553', '#31815c'][i]));
+    for (let q = 0; q < 16; q++) { const a = q * 2.39, h = .45 + (q % 8) * .21, r = .58 - (h - .35) * .23; B.sphere(x + Math.cos(a) * r, h, z + Math.sin(a) * r, .055, ['#e43b4f', '#ffd23f', '#3f8ae0', '#c0c6d6'][q % 4], { detail: 1 }); }
+    B.sphere(x, 2.55, z, .12, '#fff2a8', { detail: 1 });
+    [[-.35, .3, '#e43b4f'], [.3, .35, '#3f8ae0'], [.05, -.42, '#2e8b57']].forEach(([dx, dz, c]) => B.box(x + dx - .1, .06, z + dz - .1, x + dx + .1, .24, z + dz + .1, c)); };
   M.ice = (B, x, z) => { B.box(x - .1, 0, z - .1, x + .1, .14, z + .1, '#dfe8f5'); for (let k = 0; k < 3; k++) { const a = k * Math.PI / 3; B.tube([x + Math.cos(a) * .2, .38 + Math.sin(a) * .2, z], [x - Math.cos(a) * .2, .38 - Math.sin(a) * .2, z], .035, '#a8d8ff', { n: 4 }); } };
   M.drinks = (B, x, z) => { B.box(x - .25, 0, z - .14, x + .25, .3, z + .14, '#8a5a32'); for (const dx of [-.23, .23]) B.cyl(x + dx, z - .12, .02, .3, .58, 6, '#5a3a1e'); B.box(x - .29, .58, z - .2, x + .29, .62, z + .16, '#e03a3a');
     for (const dx of [-.12, 0, .12]) B.cyl(x + dx, z - .1, .03, .3, .38, 8, '#ffffff'); };
@@ -9805,7 +9852,7 @@ function build3D() {
   const faceTo = (x, z, tx, tz) => Math.atan2(tx - x, tz - z);
   for (const [u, v] of [[1.9, 4.2], [4.2, 1.9]]) { MD.bench(S1, u, v, faceTo(u, v, 3, 3)); circ(u, v, .2); }
   for (const [key, on, m, cr] of [['snowman', adventDay() >= 1, 'snowman', .22], ['fire', TOWN.milestones.firePit, 'firePit', .4], ['cookies', adventDay() >= 2, 'cookies', .2], ['music', adventDay() >= 4, 'music', .3],
-    ['sleigh', adventDay() >= 6, 'sleigh', .35], ['ice', adventDay() >= 7, 'ice', .3], ['drinks', adventDay() >= 8, 'drinks', .55], ['reindeer', adventDay() >= 9, 'reindeer', .5]]) if (on) for (const [u, v] of W.XMAS[key]) { MD[m](S1, u, v); circ(u, v, cr); }
+    ['sleigh', adventDay() >= 6, 'sleigh', .35], ['ice', adventDay() >= 7, 'ice', .3], ['drinks', adventDay() >= 8, 'drinks', .55], ['reindeer', adventDay() >= 9, 'reindeer', .5], ['tree', adventDay() >= 10, 'tree', .7]]) if (on) for (const [u, v] of W.XMAS[key]) { MD[m](S1, u, v); circ(u, v, cr); }
   { const [su, sv] = W.SKI_C, R = W.SKI_R; S1.sphere(su, -R * .35, sv, R, '#f4f7fb', { s: [1, .62, 1], detail: 4, hull: O * .4 }); circ(su, sv, R * .97); }
   if (TOWN.milestones.skiLift) { const [su, sv] = W.SKI_C, R = W.SKI_R, gy = (u, v) => Math.max(0, -R * .35 + .62 * Math.sqrt(Math.max(0, R * R - (u - su) ** 2 - (v - sv) ** 2)));   // 9.12. chairlift up the front face
     const A = [su - .05 * R, sv + .93 * R], Bp = [su, sv + .02 * R], P = f => [lerp(A[0], Bp[0], f), lerp(A[1], Bp[1], f)], N = 6, tops = [];
