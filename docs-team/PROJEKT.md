@@ -594,3 +594,9 @@ Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
 - **Kieran-Regel (10.12.):** Vor neuen Animationen erst eine Vorschau zeigen. Innenräume NICHT frontal mit einem Fenster, sondern Blick in die Ecke (cozy.js: P3(a,b,z)-Raum, warmes Orange-Licht, Lampen, Deko an den Wänden). Kamin: komplette Steinfläche, dann Öffnung (keine fehlenden Steine). Vorschau-Animationen für alle 4 Optionen in `preview-options.js` (Abendvideo nutzt die).
 
 - **Platzierungs-Regel (10.12., Kieran):** Neue Objekte NIE an den Rand eines Platzes/an die Straße stellen. Vorher Blockgrenzen prüfen (blk(): u0/u1/v0/v1 = Block ±.38/5.62, Gebäude-Box abziehen) und ganz auf freie Pflasterfläche setzen; Screenshot in zwei Zoomstufen prüfen.
+
+## 10.12.2026 – Folge 34 (Abend, 0:53) „Wohnzimmer + erste Nacht“
+- Umfrage: 🛋️ Cozy living room 40 %, Fireplace 33 %, Second floor 20 %, Humble 7 % → Wohnzimmer, −€30 → Bank **€253,50**.
+- Website: `TOWN.milestones.livingRoom` → Hüttenfenster nachts warm-orange mit Vorhängen + Schein; Benny-Karte „…with a cozy living room…“.
+- Video: Ergebnis → Bank → Eckansicht (cozy.js) kalt → Teppich, Samtsofa, Lampe, Lichterkette (warm), Bilder, Regal/Kerzen, Kakao → Nacht: Benny + Mittens auf dem Sofa („first real living room“) → HOD **@kingallvanyyy** (Tag 5).
+- Bisherige HODs: … itz_not._nick, kingallvanyyy.
