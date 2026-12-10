@@ -585,3 +585,10 @@ Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
 - Website: `TOWN.milestones.skiLift` → Sessellift auf dem Riesenhügel (vordere linke Seite, Tal- + Bergstation, 4 Masten, Sessel mit Nachbarn) in 2D (`drawSkiLift`) und 3D.
 - Video: Ergebnis-Balken → Bank → Lift wird Mast für Mast gebaut → Mittens + Benny erste Fahrt hoch, Schlittenabfahrt → HOD **@itz_not._nick** (Tag 3, Zufall).
 - Bisherige HODs: yopmonster, gordeybilokur, reubenclark16, mahlapakk0, gojoooomyboyyy2, waltuhred, bananachiwawa, itz_not._nick.
+
+## 10.12.2026 – Folge 33 (Morgen, 0:51) „Das kleinste Haus ist meins“
+- +14 Mieter (day 27, Datei 12h; u. a. cas_plastic_plane) → **6.687**, Bank **€283,50**.
+- Website: Tür 10 🎄 großer Weihnachtsbaum (Lichterkette, Kugeln, Stern, Geschenke) – Altstadt auf dem Rathausplatz [5.6, 15.0], Bezirk 2 auf der Uhrturm-Insel D2(4.3, 3.15); 2D drawMapXmasTree + 3D M.tree.
+- Video: Hook 6.687 Häuser → Schwenk auf Bennys winzige Hütte → Tür 10 → Baum auf der Karte (Abend) → neue Nachbarn (kurz) → innen kalt/leer, Mittens „😾…“ → Umfrage.
+- **Umfrage:** 🛋️ Cozy living room €30 · 🔥 Stone fireplace €40 · 🏠 Second floor €250 · 😇 Keep it humble €0.
+- **Kieran-Regel (10.12.):** Vor neuen Animationen erst eine Vorschau zeigen. Innenräume NICHT frontal mit einem Fenster, sondern Blick in die Ecke (cozy.js: P3(a,b,z)-Raum, warmes Orange-Licht, Lampen, Deko an den Wänden). Kamin: komplette Steinfläche, dann Öffnung (keine fehlenden Steine). Vorschau-Animationen für alle 4 Optionen in `preview-options.js` (Abendvideo nutzt die).
