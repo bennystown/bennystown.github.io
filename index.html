@@ -8602,7 +8602,7 @@ const XMAS = (() => { const D2 = (a, r) => [C2[0] + Math.cos(a) * r, C2[1] + Mat
   return { snowman: [[2.35, 3.75], D2(2.35, 1.75)], fire: [[3.8, 2.3], D2(5.49, 1.75)], drinks: [[-21.4, -15.4], D2(.555, 4.75)], cookies: [[-21.55, -14.15], D2(1.255, 4.75)],
     music: [[-17.0, -21.9], D2(2.126, 4.75)], sleigh: [[3.05, 17.2], D2(3.697, 4.75)], ice: [[13.4, 5.6], D2(5.268, 4.75)],
     reindeer: [[G1[0] - 4.2, G1[1] + 2.9], [G2[0] + 4.2, G2[1] - 2.9]],
-    tree: [[5.6, 15.0], D2(4.3, 3.15)] }; })();
+    tree: [[3.0, 13.35], D2(4.3, 3.15)] }; })();
 const MID = [(G1[0] + G2[0]) / 2, (G1[1] + G2[1]) / 2], NRM = [0, 1];
 const RIVER = []; for (let s = -170; s <= 170; s += 1.5) { const off = Math.sin(s * .045) * 7 + Math.sin(s * .11) * 2.5; RIVER.push([MID[0] + off, MID[1] + s]); }
 // the same river, but on and on to the horizon (only drawn on the map; the boats and the 3D streets use the part above)
