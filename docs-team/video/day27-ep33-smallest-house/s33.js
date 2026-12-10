@@ -67,7 +67,7 @@ function sceneDoor(t) {
 /* ---------- S3 the tree on the map (town-hall square) ---------- */
 function sceneTree(t) {
   const R = W3.XMAS.tree[0], k = ss(vprog(t, T.tree - .3, T.fourteen - .3)), [hx, hy] = isoW(R[0], R[1]);
-  mapAt(t, hx, hy - 85, Math.exp(lerp(Math.log(2.2), Math.log(3.6), k)), 'hour=17.5&weather=snow&advday=10');
+  mapAt(t, hx, hy - 85, Math.exp(lerp(Math.log(2.2), Math.log(3.6), k)), 'hour=19&weather=snow&advday=10');
   withCtx(OC, () => {
     vstamp('🎄 A GIANT TREE IN EVERY DISTRICT', 540, 300, t, T.tree - .2, T.lights - .2, 50, '#ffd23f', -.02, 'rgba(10,12,26,.92)');
     vstamp('✨ LIGHTS · 🔴 ORNAMENTS · ⭐ STAR', 540, 300, t, T.lights - .2, T.fourteen - .3, 48, '#ffffff', .02, 'rgba(10,12,26,.92)');

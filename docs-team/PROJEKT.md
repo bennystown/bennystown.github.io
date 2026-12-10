@@ -588,7 +588,9 @@ Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
 
 ## 10.12.2026 – Folge 33 (Morgen, 0:51) „Das kleinste Haus ist meins“
 - +14 Mieter (day 27, Datei 12h; u. a. cas_plastic_plane) → **6.687**, Bank **€283,50**.
-- Website: Tür 10 🎄 großer Weihnachtsbaum (Lichterkette, Kugeln, Stern, Geschenke) – Altstadt auf dem Rathausplatz [5.6, 15.0], Bezirk 2 auf der Uhrturm-Insel D2(4.3, 3.15); 2D drawMapXmasTree + 3D M.tree.
+- Website: Tür 10 🎄 großer Weihnachtsbaum (Lichterkette, Kugeln, Stern, Geschenke) – Altstadt auf dem gepflasterten Rathausplatz [3.0, 13.35] (erst [5.6,15] = halb auf der Straße → Kieran sauer), Bezirk 2 auf der Uhrturm-Insel D2(4.3, 3.15); 2D drawMapXmasTree + 3D M.tree.
 - Video: Hook 6.687 Häuser → Schwenk auf Bennys winzige Hütte → Tür 10 → Baum auf der Karte (Abend) → neue Nachbarn (kurz) → innen kalt/leer, Mittens „😾…“ → Umfrage.
 - **Umfrage:** 🛋️ Cozy living room €30 · 🔥 Stone fireplace €40 · 🏠 Second floor €250 · 😇 Keep it humble €0.
 - **Kieran-Regel (10.12.):** Vor neuen Animationen erst eine Vorschau zeigen. Innenräume NICHT frontal mit einem Fenster, sondern Blick in die Ecke (cozy.js: P3(a,b,z)-Raum, warmes Orange-Licht, Lampen, Deko an den Wänden). Kamin: komplette Steinfläche, dann Öffnung (keine fehlenden Steine). Vorschau-Animationen für alle 4 Optionen in `preview-options.js` (Abendvideo nutzt die).
+
+- **Platzierungs-Regel (10.12., Kieran):** Neue Objekte NIE an den Rand eines Platzes/an die Straße stellen. Vorher Blockgrenzen prüfen (blk(): u0/u1/v0/v1 = Block ±.38/5.62, Gebäude-Box abziehen) und ganz auf freie Pflasterfläche setzen; Screenshot in zwei Zoomstufen prüfen.
